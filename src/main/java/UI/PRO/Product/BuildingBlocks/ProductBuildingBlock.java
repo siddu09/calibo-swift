@@ -1972,4 +1972,13 @@ public class ProductBuildingBlock {
                 records.count(), initiallyEmpty);
     }
 
+    @Step("Select the configured existing portfolio for a Feature scenario")
+    public void selectExistingFeaturePortfolio(ProductData data) {
+        String name = data.getPortfolioName();
+        Locator option = searchProductPortfolio(name);
+        assertThat(option).hasText(name);
+        option.click();
+        executionData.setPortfolioName(name);
+    }
+
 }

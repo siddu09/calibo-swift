@@ -58,4 +58,112 @@ public final class FeatureValidation {
                 featureData.getStatus()
         );
     }
+
+    public static void validateAllFieldMilestones(Page page,
+            UI.PRO.datahelper.FeatureScenarioData.AdditionalDetails data) {
+        var details = new pages.PRO.Features.Feature.FeatureAdditionalDetailsPage(page);
+        data.getMilestones().forEach((name, expected) ->
+                assertThat(details.milestoneTimeline(name)).hasValue(expected.getValue()));
+    }
+
+    public static void validateAllFieldCustomDefaults(Page page,
+            UI.PRO.datahelper.FeatureScenarioData.AdditionalDetails data) {
+        var fields = new pages.PRO.Product.ProductAdditionalDetailsCustomFieldsTabPage(page);
+        data.getCustomFields().forEach((label, expected) -> {
+            if (expected.getOptions() != null) {
+                assertThat(fields.selectedValue(label)).hasText(expected.getValue());
+            } else if (expected.getValue().isEmpty() && expected.getEnteredValue() == null) {
+                assertThat(fields.richText(label + data.getLabels().get("optionalSuffix"))).hasText("");
+            } else {
+                assertThat(fields.valueInput(label)).hasValue(expected.getValue());
+            }
+        });
+    }
+
+
+    public static void validateDefineOnlySelection(Page page, UI.PRO.datahelper.FeatureScenarioData data) {
+        var form = new pages.PRO.Features.Feature.DefineOnlyFeaturePage(page);
+        var unselected = java.util.regex.Pattern.compile(".*default-card.*", java.util.regex.Pattern.DOTALL);
+        for (String phase : data.getAvailablePhases()) {
+            if (data.getFeature().getPhases().contains(phase)) {
+                assertThat(form.phaseCard(phase)).not().hasClass(unselected);
+            } else {
+                assertThat(form.phaseCard(phase)).hasClass(unselected);
+            }
+        }
+    }
+
+    public static void validateDefineOnlyDetails(Page page, UI.PRO.datahelper.FeatureScenarioData data) {
+        var details = new pages.PRO.Features.Feature.DefineOnlyFeatureDetailsPage(page);
+        assertThat(details.fieldValue("Priority", "p")).hasText(data.getExpectedPriority());
+    }
+
+    public static void validateEditedFeatureOverview(Page page, UI.PRO.datahelper.FeatureScenarioData data, String name) {
+        var form = new pages.PRO.Features.Feature.FeatureEditPage(page);
+        var edit = data.getEdit();
+        assertThat(form.overviewInput("stream.title", "Name", "input")).hasValue(name);
+        assertThat(form.overviewInput("stream.description", "Description", "textarea")).hasValue(edit.getFeature().getDescription());
+        var selected = java.util.regex.Pattern.compile(".*\\bnps-card\\b.*", java.util.regex.Pattern.DOTALL);
+        for (String phase : data.getAvailablePhases()) {
+            if (edit.getFeature().getPhases().contains(phase)) assertThat(form.phase(phase)).hasClass(selected);
+            else assertThat(form.phase(phase)).not().hasClass(selected);
+        }
+        var details = new pages.PRO.Features.Feature.FeatureAdditionalDetailsPage(page);
+        assertThat(details.selectedDropdownValues("Feature Status")).hasText(edit.getFeature().getStatus());
+        assertThat(details.selectedDropdownValues("Priority")).hasText(edit.getPriority());
+    }
+
+    public static void validateEditedFeatureMilestone(Page page, UI.PRO.datahelper.FeatureScenarioData data, boolean removed) {
+        var form = new pages.PRO.Features.Feature.FeatureEditPage(page);
+        if (removed) assertThat(form.localRow("MILESTONES", data.getEdit().getMilestoneName())).hasCount(0);
+        else assertThat(new pages.PRO.Features.Feature.FeatureAdditionalDetailsPage(page)
+                .milestoneTimeline(data.getEdit().getMilestoneName())).hasValue(data.getEdit().getMilestoneTimeline());
+    }
+
+    public static void validateEditedFeatureCustomField(Page page, UI.PRO.datahelper.FeatureScenarioData data, boolean removed) {
+        var form = new pages.PRO.Features.Feature.FeatureEditPage(page);
+        if (removed) assertThat(form.localRow("CUSTOM_FIELDS", data.getEdit().getCustomFieldName())).hasCount(0);
+        else assertThat(form.localValue(data.getEdit().getCustomFieldName())).hasValue(data.getEdit().getCustomFieldValue());
+    }
+
+    public static void validateEditedFeatureKpis(Page page, UI.PRO.datahelper.FeatureScenarioData data, boolean removed) {
+        var form = new pages.PRO.Features.Feature.FeatureEditPage(page);
+        for (String name : java.util.List.of(data.getEdit().getInitialKpiName(), data.getEdit().getAddedKpiName())) {
+            assertThat(form.kpiRows(name)).hasCount(removed ? 0 : 1);
+        }
+    }
+
+    public static void validateEditedFeatureOthers(Page page, UI.PRO.datahelper.FeatureScenarioData data) {
+        assertThat(new pages.PRO.Features.Feature.FeatureEditPage(page).chips("OTHERS")).hasCount(0);
+        String persistedValue = new pages.PRO.Features.Feature.FeatureAdditionalDetailsPage(page).valueInput().inputValue();
+        if (!persistedValue.isEmpty()) {
+            String failure = "Cleared Feature Others monetary value was not saved: expected empty, received " + persistedValue;
+            if (!data.getEdit().getValidationFailures().contains(failure)) data.getEdit().getValidationFailures().add(failure);
+            data.getEdit().getCoverage().put("Others monetary value", "FAILED: " + failure);
+        } else {
+            data.getEdit().getCoverage().put("Others monetary value", "Cleared and verified after reopening");
+        }
+    }
+
+    public static void validateEditedFeatureTeam(Page page, UI.PRO.datahelper.FeatureScenarioData data, boolean removed) {
+        String team = data.getEdit().getSelectedTeam();
+        if (team != null) {
+            var chip = new pages.PRO.Features.Feature.FeatureEditPage(page).chips("TEAM")
+                    .filter(new com.microsoft.playwright.Locator.FilterOptions().setHasText(team));
+            assertThat(chip).hasCount(removed ? 0 : 1);
+        }
+    }
+
+    public static void assertFeatureEditResults(UI.PRO.datahelper.FeatureScenarioData data) {
+        org.testng.Assert.assertTrue(data.getEdit().getValidationFailures().isEmpty(),
+                String.join("; ", data.getEdit().getValidationFailures()));
+    }
+
+    public static void validateFeatureMandatoryMessages(Page page, UI.PRO.datahelper.FeatureScenarioData data) {
+        var form = new pages.PRO.Features.Feature.DefineOnlyFeaturePage(page);
+        assertThat(form.mandatoryWarnings()).hasText(data.getMandatoryMessages().toArray(String[]::new));
+        assertThat(form.title()).hasValue("");
+        assertThat(form.description()).hasValue("");
+        assertThat(form.create()).isVisible();
+    }
 }

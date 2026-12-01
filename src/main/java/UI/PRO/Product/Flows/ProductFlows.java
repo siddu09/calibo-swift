@@ -720,4 +720,22 @@ public class ProductFlows {
         productBuildingBlock.validateTeamBaselinedAssessmentsPageNavigation(data);
     }
 
+
+    @Step("Create a private product for a Feature scenario")
+    public void createPrivateProductForFeature(ProductData data) {
+        productBuildingBlock.openNewProductFromProducts();
+        productBuildingBlock.selectProductType(data.getProductType());
+        productBuildingBlock.selectExistingFeaturePortfolio(data);
+        productBuildingBlock.createNewProduct(data);
+        ProValidation.validateSuccessMessage(page, data.getProductCreatedMessage());
+        productBuildingBlock.saveOrSkipProductAdditionalDetails(data.getSkipButton());
+        productBuildingBlock.chooseFeatureCreationOption();
+        ProductValidation.validateProductDetails(page, executionData, data);
+    }
+
+
+    @Step("Create private product with Develop and Deploy phases and mandatory fields")
+    public void createPrivateProductWithDevelopAndDeployPhase() {
+        createPrivateProductWithMandatoryFields(ProTestData.getProduct("createPrivateProductWithDevelopAndDeployPhase"));
+    }
 }

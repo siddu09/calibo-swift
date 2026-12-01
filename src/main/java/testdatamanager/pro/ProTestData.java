@@ -23,10 +23,10 @@ public final class ProTestData {
             environmentDataFile("maturityAssement");
 
     private static final String FEATURE_FILE =
-            "testdata/files/Pro/feature.json";
+            environmentDataFile("feature");
 
     private static final String DESIGN_FILE =
-            "testdata/files/Pro/design.json";
+            environmentDataFile("design");
 
     private static final String DEFINE_FILE =
             environmentDataFile("define");

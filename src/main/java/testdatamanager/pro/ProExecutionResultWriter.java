@@ -392,4 +392,73 @@ public final class ProExecutionResultWriter {
     private static String nonBlank(String value) {
         return value == null || value.isBlank() ? "" : value;
     }
+
+    public static synchronized void write(UI.PRO.datahelper.FeatureScenarioData data,
+                                         String testCase, ProExecutionData executionData) {
+        ensureColumns(data.getExecutionDataFile(), data.getResultSheet(), List.of("ProductId", "FeatureId"));
+        Map<String, String> values = buildValues(executionData, data.getProduct(), data.getFeature(), null);
+        values.put("ProductId", nonBlank(executionData.getProductId()));
+        values.put("FeatureId", nonBlank(executionData.getFeatureId()));
+        String query = rowExists(data.getExecutionDataFile(), data.getResultSheet(), testCase)
+                ? buildUpdateQuery(data.getResultSheet(), testCase, values)
+                : buildInsertQuery(data.getResultSheet(), testCase, values);
+        FilloUtil.executeUpdate(data.getExecutionDataFile(), query);
+        var rows = FilloUtil.getRows(data.getExecutionDataFile(), "SELECT * FROM "
+                + data.getResultSheet() + " WHERE TestCase='" + escape(testCase) + "'");
+        Assert.assertEquals(rows.size(), 1, data.getMissingFeatureIdMessage());
+        for (var entry : values.entrySet()) {
+            String stored = rows.getFirst().entrySet().stream()
+                    .filter(cell -> cell.getKey().equalsIgnoreCase(entry.getKey()))
+                    .map(Map.Entry::getValue).findFirst().orElse("");
+            Assert.assertEquals(stored, entry.getValue(), data.getMissingFeatureIdMessage());
+        }
+    }
+
+
+    public static synchronized void writeFeatureWithAllFields(UI.PRO.datahelper.FeatureScenarioData data,
+                                                               String testCase, ProExecutionData executionData) {
+        write(data, testCase, executionData);
+        ensureColumns(data.getExecutionDataFile(), data.getResultSheet(), List.of("KpiName", "KpiTimeHorizon", "KpiType", "KpiStatus"));
+        var kpi = data.getAdditionalDetails().getKpi();
+        Map<String, String> values = Map.of("KpiName", kpi.getCreatedName(),
+                "KpiTimeHorizon", kpi.getSelections().get("Time Horizon"),
+                "KpiType", kpi.getSelections().get("Type"), "KpiStatus", kpi.getSelections().get("Status"));
+        FilloUtil.executeUpdate(data.getExecutionDataFile(), buildUpdateQuery(data.getResultSheet(), testCase, values));
+        var rows = FilloUtil.getRows(data.getExecutionDataFile(), "SELECT * FROM " + data.getResultSheet()
+                + " WHERE TestCase='" + escape(testCase) + "'");
+        Assert.assertEquals(rows.size(), 1, data.getMissingFeatureIdMessage());
+        values.forEach((column, expected) -> Assert.assertEquals(rows.getFirst().entrySet().stream()
+                .filter(cell -> cell.getKey().equalsIgnoreCase(column)).map(Map.Entry::getValue)
+                .findFirst().orElse(""), expected, column));
+    }
+
+    public static synchronized void writeFeatureWithOnlyDefinePhase(
+            UI.PRO.datahelper.FeatureScenarioData data, String testCase, ProExecutionData executionData) {
+        write(data, testCase, executionData);
+    }
+
+    public static synchronized void writeFeatureWithDefineAndDesignPhases(
+            UI.PRO.datahelper.FeatureScenarioData data, String testCase, ProExecutionData executionData) {
+        write(data, testCase, executionData);
+    }
+
+    public static synchronized void writeFeatureWithDevelopAndDeployPhases(
+            UI.PRO.datahelper.FeatureScenarioData data, String testCase, ProExecutionData executionData) {
+        write(data, testCase, executionData);
+    }
+
+    public static synchronized void writeEditedFeature(UI.PRO.datahelper.FeatureScenarioData data,
+                                                      String testCase, ProExecutionData executionData) {
+        write(data, testCase, executionData);
+        ensureColumns(data.getExecutionDataFile(), data.getResultSheet(), List.of("EditedPriority", "EditCoverage"));
+        var values = Map.of("EditedPriority", data.getEdit().getPriority(),
+                "EditCoverage", data.getEdit().getCoverage().toString());
+        FilloUtil.executeUpdate(data.getExecutionDataFile(), buildUpdateQuery(data.getResultSheet(), testCase, values));
+        var rows = FilloUtil.getRows(data.getExecutionDataFile(), "SELECT * FROM " + data.getResultSheet()
+                + " WHERE TestCase='" + escape(testCase) + "'");
+        Assert.assertEquals(rows.size(), 1, data.getMissingFeatureIdMessage());
+        values.forEach((column, expected) -> Assert.assertEquals(rows.getFirst().entrySet().stream()
+                .filter(cell -> cell.getKey().equalsIgnoreCase(column)).map(Map.Entry::getValue)
+                .findFirst().orElse(""), expected, column));
+    }
 }

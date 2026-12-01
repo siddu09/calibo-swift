@@ -14,4 +14,6 @@ public final class Constants {
     public static final String PRO_RELEASE_TRAIN = "PRO_ReleaseTrain";
     public static final String PRO_E2E = "PRO_E2E";
     public static final String PRO_DEFINE = "PRO_Define";
+    public static final String PRO_FEATURE = "PRO_Feature";
+
 }

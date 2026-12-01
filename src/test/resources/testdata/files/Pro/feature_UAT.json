@@ -1,0 +1,1104 @@
+{
+  "createFeature": {
+    "product": "createProduct",
+    "title": "Automation Feature",
+    "description": "Automation test feature used for automation scripts.",
+    "status": "Not Started",
+    "phases": [
+      "Define",
+      "Design",
+      "Develop",
+      "Deploy"
+    ]
+  },
+  "CreateNewFeatureWithMandatoryFields": {
+    "product": {
+      "productNavigationTimeoutMs": 30000,
+      "portfolioName": "portfolio_1747",
+      "title": "Automation Product",
+      "description": "Automation test product used for automation testing.",
+      "businessGroup": "Product Engineering",
+      "phases": [
+        "Define",
+        "Design",
+        "Develop",
+        "Deploy"
+      ],
+      "portfolioNamePrefix": "AutomationPortfolio",
+      "portfolioDescription": "Automation test data for portfolio automation scripts.",
+      "productType": "Productize",
+      "createPageTitle": "Create Product",
+      "newProductButton": "New Product",
+      "newPortfolioButton": "New Product Portfolio",
+      "noPortfolioOptionsText": "No options",
+      "portfolioCreatedMessage": "Product Portfolio created successfully.",
+      "productCreatedMessage": "Product created successfully.",
+      "skipButton": "Skip for now",
+      "saveButton": "Save",
+      "confirmationMessage": "Are you sure you want to cancel?",
+      "confirmButton": "Yes",
+      "featurePrompt": "Do you want to create a feature for this product?",
+      "featureChoice": "No",
+      "resultSheet": "ProE2E",
+      "publicProduct": false,
+      "publicLabel": "Public",
+      "missingPortfolioNameMessage": "Product portfolioName is missing",
+      "blankPortfolioNameMessage": "Product portfolioName must not be blank",
+      "dependenciesTab": "Dependencies",
+      "dependencyPortfolioPlaceholder": "Select Product Portfolio",
+      "dependencyProductPlaceholder": "Select Product",
+      "addDependencyButton": "Add",
+      "dependentOnTab": "Dependent On",
+      "productDeleteReason": "Delete the recorded automation product after verifying its linked feature has been deleted.",
+      "productDeletedMessage": "Product deleted successfully.",
+      "missingSourceProductMessage": "The prerequisite ProductName is missing from execution data.",
+      "productSearchPlaceholder": "Search Product or Idea",
+      "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+      "executionSourceTestCase": "createPrivateProductWithMandatoryFields",
+      "sourceRowCountMessage": "Expected exactly one execution-data row for the prerequisite product.",
+      "missingSourcePortfolioMessage": "The prerequisite PortfolioName is missing from execution data.",
+      "ambiguousSourceProductMessage": "The deletion prerequisite must identify exactly one product.",
+      "featuresTab": "Features",
+      "deleteAction": "Delete",
+      "featureDeletedMessage": "Feature deleted successfully.",
+      "featureDeleteReason": "Delete the automated linked feature before deleting its recorded product."
+    },
+    "feature": {
+      "product": "createProduct",
+      "title": "Automation Feature",
+      "description": "Automation test feature used for automation scripts.",
+      "status": "Not Started",
+      "phases": [
+        "Define",
+        "Design",
+        "Develop",
+        "Deploy"
+      ]
+    },
+    "skipAdditionalDetails": "No, I will add details later",
+    "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+    "resultSheet": "ProE2E",
+    "missingFeatureIdMessage": "Created feature must have a nonempty identifier."
+  },
+  "CreateNewFeatureWithAllFields": {
+    "product": {
+      "productNavigationTimeoutMs": 30000,
+      "portfolioName": "portfolio_1747",
+      "title": "Automation Product",
+      "description": "Automation test product used for automation testing.",
+      "businessGroup": "Product Engineering",
+      "phases": [
+        "Define",
+        "Design",
+        "Develop",
+        "Deploy"
+      ],
+      "portfolioNamePrefix": "AutomationPortfolio",
+      "portfolioDescription": "Automation test data for portfolio automation scripts.",
+      "productType": "Productize",
+      "createPageTitle": "Create Product",
+      "newProductButton": "New Product",
+      "newPortfolioButton": "New Product Portfolio",
+      "noPortfolioOptionsText": "No options",
+      "portfolioCreatedMessage": "Product Portfolio created successfully.",
+      "productCreatedMessage": "Product created successfully.",
+      "skipButton": "Skip for now",
+      "saveButton": "Save",
+      "confirmationMessage": "Are you sure you want to cancel?",
+      "confirmButton": "Yes",
+      "featurePrompt": "Do you want to create a feature for this product?",
+      "featureChoice": "No",
+      "resultSheet": "ProE2E",
+      "publicProduct": false,
+      "publicLabel": "Public",
+      "missingPortfolioNameMessage": "Product portfolioName is missing",
+      "blankPortfolioNameMessage": "Product portfolioName must not be blank",
+      "dependenciesTab": "Dependencies",
+      "dependencyPortfolioPlaceholder": "Select Product Portfolio",
+      "dependencyProductPlaceholder": "Select Product",
+      "addDependencyButton": "Add",
+      "dependentOnTab": "Dependent On",
+      "productDeleteReason": "Delete the recorded automation product after verifying its linked feature has been deleted.",
+      "productDeletedMessage": "Product deleted successfully.",
+      "missingSourceProductMessage": "The prerequisite ProductName is missing from execution data.",
+      "productSearchPlaceholder": "Search Product or Idea",
+      "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+      "executionSourceTestCase": "createPrivateProductWithMandatoryFields",
+      "sourceRowCountMessage": "Expected exactly one execution-data row for the prerequisite product.",
+      "missingSourcePortfolioMessage": "The prerequisite PortfolioName is missing from execution data.",
+      "ambiguousSourceProductMessage": "The deletion prerequisite must identify exactly one product.",
+      "featuresTab": "Features",
+      "deleteAction": "Delete",
+      "featureDeletedMessage": "Feature deleted successfully.",
+      "featureDeleteReason": "Delete the automated linked feature before deleting its recorded product."
+    },
+    "feature": {
+      "product": "createProduct",
+      "title": "Customer Onboarding Feature",
+      "description": "Automation test feature used for automation scripts.",
+      "status": "Not Started",
+      "phases": [
+        "Define",
+        "Design",
+        "Develop",
+        "Deploy"
+      ]
+    },
+    "skipAdditionalDetails": "Yes, I will add details now",
+    "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+    "resultSheet": "ProE2E",
+    "missingFeatureIdMessage": "Created feature must have a nonempty identifier.",
+    "additionalDetails": {
+      "priority": "High",
+      "owner": "API Automation",
+      "milestones": {
+        "Workflow Build Window": {
+          "value": "30-Nov-2026 - 04-Dec-2026"
+        },
+        "Operations Team Training": {
+          "value": "11-Dec-2026 - 11-Dec-2026"
+        },
+        "User Acceptance Testing Window": {
+          "value": "07-Dec-2026 - 10-Dec-2026"
+        },
+        "Pilot Rollout Window": {
+          "value": "15-Dec-2026 - 18-Dec-2026"
+        }
+      },
+      "customFields": {
+        "Automation Reference": {
+          "value": "ONB-AUTO-001"
+        },
+        "Feature Business Objective": {
+          "value": "Reduce manual work during customer onboarding.\n\nAutomatically create          onboarding tasks when a customer account is approved.",
+          "enteredValue": "Reduce manual work during customer onboarding.\nAutomatically create onboarding tasks when a customer account is approved."
+        },
+        "Feature Rollout Phase": {
+          "value": "Pilot",
+          "options": [
+            "Pilot",
+            "General Availability"
+          ]
+        },
+        "Target Feature Rollout Date": {
+          "value": "15-Dec-2026"
+        },
+        "Feature Documentation URL": {
+          "value": "Customer Onboarding Guide || https://example.com/docs/customer-onboarding"
+        },
+        "Feature Acceptance Criteria": {
+          "value": ""
+        }
+      },
+      "customer": "Customer_Automation",
+      "tag": "Digital",
+      "value": "2.5",
+      "saveButton": "Save",
+      "labels": {
+        "priority": "Priority",
+        "owner": "Owners",
+        "customer": "Customer(s)",
+        "tags": "Tags",
+        "value": "Value (in Million USD)",
+        "overviewTab": "Overview",
+        "milestonesTab": "Milestones",
+        "teamTab": "Team",
+        "customFieldsTab": "Custom Fields",
+        "kpisTab": "KPIs",
+        "othersTab": "Others",
+        "optionalSuffix": " (Optional)"
+      },
+      "kpi": {
+        "titlePrefix": "Onboarding Completion Rate",
+        "description": "Measure the percentage of approved customer accounts completing automated onboarding.",
+        "values": {
+          "measurementDefinition": "Percentage of approved accounts completing automated onboarding",
+          "target": "95",
+          "actual": "80"
+        },
+        "dropdowns": [
+          "Time Horizon",
+          "Type",
+          "Status"
+        ],
+        "newButton": "New KPI",
+        "createButton": "Create",
+        "selections": {
+          "Time Horizon": "Quarterly",
+          "Type": "Quality",
+          "Status": "Draft"
+        }
+      },
+      "saveFailedMessage": "Feature additional details must save successfully."
+    }
+  },
+  "createNewFeatureWithOnlyDefinePhase": {
+    "product": {
+      "productNavigationTimeoutMs": 30000,
+      "portfolioName": "portfolio_1747",
+      "title": "Automation Product",
+      "description": "Automation test product used for automation testing.",
+      "businessGroup": "Product Engineering",
+      "phases": [
+        "Define",
+        "Design",
+        "Develop",
+        "Deploy"
+      ],
+      "portfolioNamePrefix": "AutomationPortfolio",
+      "portfolioDescription": "Automation test data for portfolio automation scripts.",
+      "productType": "Productize",
+      "createPageTitle": "Create Product",
+      "newProductButton": "New Product",
+      "newPortfolioButton": "New Product Portfolio",
+      "noPortfolioOptionsText": "No options",
+      "portfolioCreatedMessage": "Product Portfolio created successfully.",
+      "productCreatedMessage": "Product created successfully.",
+      "skipButton": "Skip for now",
+      "saveButton": "Save",
+      "confirmationMessage": "Are you sure you want to cancel?",
+      "confirmButton": "Yes",
+      "featurePrompt": "Do you want to create a feature for this product?",
+      "featureChoice": "No",
+      "resultSheet": "ProE2E",
+      "publicProduct": false,
+      "publicLabel": "Public",
+      "missingPortfolioNameMessage": "Product portfolioName is missing",
+      "blankPortfolioNameMessage": "Product portfolioName must not be blank",
+      "dependenciesTab": "Dependencies",
+      "dependencyPortfolioPlaceholder": "Select Product Portfolio",
+      "dependencyProductPlaceholder": "Select Product",
+      "addDependencyButton": "Add",
+      "dependentOnTab": "Dependent On",
+      "productDeleteReason": "Delete the recorded automation product after verifying its linked feature has been deleted.",
+      "productDeletedMessage": "Product deleted successfully.",
+      "missingSourceProductMessage": "The prerequisite ProductName is missing from execution data.",
+      "productSearchPlaceholder": "Search Product or Idea",
+      "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+      "executionSourceTestCase": "createPrivateProductWithMandatoryFields",
+      "sourceRowCountMessage": "Expected exactly one execution-data row for the prerequisite product.",
+      "missingSourcePortfolioMessage": "The prerequisite PortfolioName is missing from execution data.",
+      "ambiguousSourceProductMessage": "The deletion prerequisite must identify exactly one product.",
+      "featuresTab": "Features",
+      "deleteAction": "Delete",
+      "featureDeletedMessage": "Feature deleted successfully.",
+      "featureDeleteReason": "Delete the automated linked feature before deleting its recorded product."
+    },
+    "feature": {
+      "product": "createProduct",
+      "title": "Automation Define Only Feature",
+      "description": "Automation test feature used for automation scripts.",
+      "status": "Not Started",
+      "phases": [
+        "Define"
+      ]
+    },
+    "skipAdditionalDetails": "No, I will add details later",
+    "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+    "resultSheet": "ProE2E",
+    "missingFeatureIdMessage": "Created feature must have a nonempty identifier.",
+    "availablePhases": [
+      "Define",
+      "Design",
+      "Develop",
+      "Deploy"
+    ],
+    "expectedPriority": "Medium"
+  },
+  "createNewFeatureWithDefineAndDesignPhases": {
+    "product": {
+      "productNavigationTimeoutMs": 30000,
+      "portfolioName": "portfolio_1747",
+      "title": "Automation Product",
+      "description": "Automation test product used for automation testing.",
+      "businessGroup": "Product Engineering",
+      "phases": [
+        "Define",
+        "Design",
+        "Develop",
+        "Deploy"
+      ],
+      "portfolioNamePrefix": "AutomationPortfolio",
+      "portfolioDescription": "Automation test data for portfolio automation scripts.",
+      "productType": "Productize",
+      "createPageTitle": "Create Product",
+      "newProductButton": "New Product",
+      "newPortfolioButton": "New Product Portfolio",
+      "noPortfolioOptionsText": "No options",
+      "portfolioCreatedMessage": "Product Portfolio created successfully.",
+      "productCreatedMessage": "Product created successfully.",
+      "skipButton": "Skip for now",
+      "saveButton": "Save",
+      "confirmationMessage": "Are you sure you want to cancel?",
+      "confirmButton": "Yes",
+      "featurePrompt": "Do you want to create a feature for this product?",
+      "featureChoice": "No",
+      "resultSheet": "ProE2E",
+      "publicProduct": false,
+      "publicLabel": "Public",
+      "missingPortfolioNameMessage": "Product portfolioName is missing",
+      "blankPortfolioNameMessage": "Product portfolioName must not be blank",
+      "dependenciesTab": "Dependencies",
+      "dependencyPortfolioPlaceholder": "Select Product Portfolio",
+      "dependencyProductPlaceholder": "Select Product",
+      "addDependencyButton": "Add",
+      "dependentOnTab": "Dependent On",
+      "productDeleteReason": "Delete the recorded automation product after verifying its linked feature has been deleted.",
+      "productDeletedMessage": "Product deleted successfully.",
+      "missingSourceProductMessage": "The prerequisite ProductName is missing from execution data.",
+      "productSearchPlaceholder": "Search Product or Idea",
+      "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+      "executionSourceTestCase": "createPrivateProductWithMandatoryFields",
+      "sourceRowCountMessage": "Expected exactly one execution-data row for the prerequisite product.",
+      "missingSourcePortfolioMessage": "The prerequisite PortfolioName is missing from execution data.",
+      "ambiguousSourceProductMessage": "The deletion prerequisite must identify exactly one product.",
+      "featuresTab": "Features",
+      "deleteAction": "Delete",
+      "featureDeletedMessage": "Feature deleted successfully.",
+      "featureDeleteReason": "Delete the automated linked feature before deleting its recorded product."
+    },
+    "feature": {
+      "product": "createProduct",
+      "title": "Automation Define and Design Feature",
+      "description": "Feature covering business definition and design validation.",
+      "status": "Not Started",
+      "phases": [
+        "Define",
+        "Design"
+      ]
+    },
+    "skipAdditionalDetails": "Yes, I will add details now",
+    "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+    "resultSheet": "ProE2E",
+    "missingFeatureIdMessage": "Created feature must have a nonempty identifier.",
+    "availablePhases": [
+      "Define",
+      "Design",
+      "Develop",
+      "Deploy"
+    ],
+    "expectedPriority": "High",
+    "additionalDetails": {
+      "priority": "High",
+      "saveButton": "Save",
+      "saveFailedMessage": "Feature additional details must save successfully.",
+      "labels": {
+        "priority": "Priority",
+        "overviewTab": "Overview"
+      }
+    }
+  },
+  "createNewFeatureWithDevelopAndDeployPhases": {
+    "product": {
+      "productNavigationTimeoutMs": 30000,
+      "portfolioName": "portfolio_1747",
+      "title": "Automation Product",
+      "description": "Automation test product used for automation testing.",
+      "businessGroup": "Product Engineering",
+      "phases": [
+        "Define",
+        "Design",
+        "Develop",
+        "Deploy"
+      ],
+      "portfolioNamePrefix": "AutomationPortfolio",
+      "portfolioDescription": "Automation test data for portfolio automation scripts.",
+      "productType": "Productize",
+      "createPageTitle": "Create Product",
+      "newProductButton": "New Product",
+      "newPortfolioButton": "New Product Portfolio",
+      "noPortfolioOptionsText": "No options",
+      "portfolioCreatedMessage": "Product Portfolio created successfully.",
+      "productCreatedMessage": "Product created successfully.",
+      "skipButton": "Skip for now",
+      "saveButton": "Save",
+      "confirmationMessage": "Are you sure you want to cancel?",
+      "confirmButton": "Yes",
+      "featurePrompt": "Do you want to create a feature for this product?",
+      "featureChoice": "No",
+      "resultSheet": "ProE2E",
+      "publicProduct": false,
+      "publicLabel": "Public",
+      "missingPortfolioNameMessage": "Product portfolioName is missing",
+      "blankPortfolioNameMessage": "Product portfolioName must not be blank",
+      "dependenciesTab": "Dependencies",
+      "dependencyPortfolioPlaceholder": "Select Product Portfolio",
+      "dependencyProductPlaceholder": "Select Product",
+      "addDependencyButton": "Add",
+      "dependentOnTab": "Dependent On",
+      "productDeleteReason": "Delete the recorded automation product after verifying its linked feature has been deleted.",
+      "productDeletedMessage": "Product deleted successfully.",
+      "missingSourceProductMessage": "The prerequisite ProductName is missing from execution data.",
+      "productSearchPlaceholder": "Search Product or Idea",
+      "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+      "executionSourceTestCase": "createPrivateProductWithMandatoryFields",
+      "sourceRowCountMessage": "Expected exactly one execution-data row for the prerequisite product.",
+      "missingSourcePortfolioMessage": "The prerequisite PortfolioName is missing from execution data.",
+      "ambiguousSourceProductMessage": "The deletion prerequisite must identify exactly one product.",
+      "featuresTab": "Features",
+      "deleteAction": "Delete",
+      "featureDeletedMessage": "Feature deleted successfully.",
+      "featureDeleteReason": "Delete the automated linked feature before deleting its recorded product."
+    },
+    "feature": {
+      "product": "createProduct",
+      "title": "Automation Develop and Deploy Feature",
+      "description": "Feature covering development and deployment validation.",
+      "status": "Not Started",
+      "phases": [
+        "Develop",
+        "Deploy"
+      ]
+    },
+    "skipAdditionalDetails": "Yes, I will add details now",
+    "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+    "resultSheet": "ProE2E",
+    "missingFeatureIdMessage": "Created feature must have a nonempty identifier.",
+    "availablePhases": [
+      "Define",
+      "Design",
+      "Develop",
+      "Deploy"
+    ],
+    "expectedPriority": "High",
+    "additionalDetails": {
+      "priority": "High",
+      "saveButton": "Save",
+      "saveFailedMessage": "Feature additional details must save successfully.",
+      "labels": {
+        "priority": "Priority",
+        "overviewTab": "Overview"
+      }
+    }
+  },
+  "createNewFeatureWithOnlyDefinePhaseWhenProductHasDefinePhase": {
+    "product": {
+      "productNavigationTimeoutMs": 30000,
+      "portfolioName": "portfolio_1747",
+      "title": "Automation Private Define Product",
+      "description": "Automation test product used for automation testing.",
+      "businessGroup": "Product Engineering",
+      "phases": [
+        "Define"
+      ],
+      "portfolioNamePrefix": "AutomationPortfolio",
+      "portfolioDescription": "Automation test data for portfolio automation scripts.",
+      "productType": "Productize",
+      "createPageTitle": "Create Product",
+      "newProductButton": "New Product",
+      "newPortfolioButton": "New Product Portfolio",
+      "noPortfolioOptionsText": "No options",
+      "portfolioCreatedMessage": "Product Portfolio created successfully.",
+      "productCreatedMessage": "Product created successfully.",
+      "skipButton": "Skip for now",
+      "saveButton": "Save",
+      "confirmationMessage": "Are you sure you want to cancel?",
+      "confirmButton": "Yes",
+      "featurePrompt": "Do you want to create a feature for this product?",
+      "featureChoice": "No",
+      "resultSheet": "ProE2E",
+      "publicProduct": false,
+      "publicLabel": "Public",
+      "missingPortfolioNameMessage": "Product portfolioName is missing",
+      "blankPortfolioNameMessage": "Product portfolioName must not be blank",
+      "dependenciesTab": "Dependencies",
+      "dependencyPortfolioPlaceholder": "Select Product Portfolio",
+      "dependencyProductPlaceholder": "Select Product",
+      "addDependencyButton": "Add",
+      "dependentOnTab": "Dependent On",
+      "productDeleteReason": "Delete the recorded automation product after verifying its linked feature has been deleted.",
+      "productDeletedMessage": "Product deleted successfully.",
+      "missingSourceProductMessage": "The prerequisite ProductName is missing from execution data.",
+      "productSearchPlaceholder": "Search Product or Idea",
+      "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+      "executionSourceTestCase": "createPrivateProductWithMandatoryFields",
+      "sourceRowCountMessage": "Expected exactly one execution-data row for the prerequisite product.",
+      "missingSourcePortfolioMessage": "The prerequisite PortfolioName is missing from execution data.",
+      "ambiguousSourceProductMessage": "The deletion prerequisite must identify exactly one product.",
+      "featuresTab": "Features",
+      "deleteAction": "Delete",
+      "featureDeletedMessage": "Feature deleted successfully.",
+      "featureDeleteReason": "Delete the automated linked feature before deleting its recorded product."
+    },
+    "feature": {
+      "product": "createProduct",
+      "title": "Automation Feature Under Define Only Product",
+      "description": "Validate Feature phase availability inherited from a Define-only product.",
+      "status": "Not Started",
+      "phases": [
+        "Define"
+      ]
+    },
+    "skipAdditionalDetails": "Yes, I will add details now",
+    "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+    "resultSheet": "ProE2E",
+    "missingFeatureIdMessage": "Created feature must have a nonempty identifier.",
+    "availablePhases": [
+      "Define"
+    ],
+    "expectedPriority": "High",
+    "additionalDetails": {
+      "priority": "High",
+      "saveButton": "Save",
+      "saveFailedMessage": "Feature additional details must save successfully.",
+      "labels": {
+        "priority": "Priority",
+        "overviewTab": "Overview"
+      }
+    }
+  },
+  "createNewFeatureWithOnlyDesignPhaseWhenProductHasDesignPhase": {
+    "product": {
+      "productNavigationTimeoutMs": 30000,
+      "portfolioName": "portfolio_1747",
+      "title": "Automation Private Design Product",
+      "description": "Automation test product used for automation testing.",
+      "businessGroup": "Product Engineering",
+      "phases": [
+        "Design"
+      ],
+      "portfolioNamePrefix": "AutomationPortfolio",
+      "portfolioDescription": "Automation test data for portfolio automation scripts.",
+      "productType": "Productize",
+      "createPageTitle": "Create Product",
+      "newProductButton": "New Product",
+      "newPortfolioButton": "New Product Portfolio",
+      "noPortfolioOptionsText": "No options",
+      "portfolioCreatedMessage": "Product Portfolio created successfully.",
+      "productCreatedMessage": "Product created successfully.",
+      "skipButton": "Skip for now",
+      "saveButton": "Save",
+      "confirmationMessage": "Are you sure you want to cancel?",
+      "confirmButton": "Yes",
+      "featurePrompt": "Do you want to create a feature for this product?",
+      "featureChoice": "No",
+      "resultSheet": "ProE2E",
+      "publicProduct": false,
+      "publicLabel": "Public",
+      "missingPortfolioNameMessage": "Product portfolioName is missing",
+      "blankPortfolioNameMessage": "Product portfolioName must not be blank",
+      "dependenciesTab": "Dependencies",
+      "dependencyPortfolioPlaceholder": "Select Product Portfolio",
+      "dependencyProductPlaceholder": "Select Product",
+      "addDependencyButton": "Add",
+      "dependentOnTab": "Dependent On",
+      "productDeleteReason": "Delete the recorded automation product after verifying its linked feature has been deleted.",
+      "productDeletedMessage": "Product deleted successfully.",
+      "missingSourceProductMessage": "The prerequisite ProductName is missing from execution data.",
+      "productSearchPlaceholder": "Search Product or Idea",
+      "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+      "executionSourceTestCase": "createPrivateProductWithMandatoryFields",
+      "sourceRowCountMessage": "Expected exactly one execution-data row for the prerequisite product.",
+      "missingSourcePortfolioMessage": "The prerequisite PortfolioName is missing from execution data.",
+      "ambiguousSourceProductMessage": "The deletion prerequisite must identify exactly one product.",
+      "featuresTab": "Features",
+      "deleteAction": "Delete",
+      "featureDeletedMessage": "Feature deleted successfully.",
+      "featureDeleteReason": "Delete the automated linked feature before deleting its recorded product."
+    },
+    "feature": {
+      "product": "createProduct",
+      "title": "Automation Feature Under Design Only Product",
+      "description": "Validate Feature phase availability inherited from a Design-only product.",
+      "status": "Not Started",
+      "phases": [
+        "Design"
+      ]
+    },
+    "skipAdditionalDetails": "Yes, I will add details now",
+    "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+    "resultSheet": "ProE2E",
+    "missingFeatureIdMessage": "Created feature must have a nonempty identifier.",
+    "availablePhases": [
+      "Design"
+    ],
+    "expectedPriority": "High",
+    "additionalDetails": {
+      "priority": "High",
+      "saveButton": "Save",
+      "saveFailedMessage": "Feature additional details must save successfully.",
+      "labels": {
+        "priority": "Priority",
+        "overviewTab": "Overview"
+      }
+    }
+  },
+  "createNewFeatureWithOnlyDefineAndDesignPhasesWhenProductHasDefineAndDesignPhases": {
+    "product": {
+      "productNavigationTimeoutMs": 30000,
+      "portfolioName": "portfolio_1747",
+      "title": "Automation Private Define Design Product",
+      "description": "Automation test product used for automation testing.",
+      "businessGroup": "Product Engineering",
+      "phases": [
+        "Define",
+        "Design"
+      ],
+      "portfolioNamePrefix": "AutomationPortfolio",
+      "portfolioDescription": "Automation test data for portfolio automation scripts.",
+      "productType": "Productize",
+      "createPageTitle": "Create Product",
+      "newProductButton": "New Product",
+      "newPortfolioButton": "New Product Portfolio",
+      "noPortfolioOptionsText": "No options",
+      "portfolioCreatedMessage": "Product Portfolio created successfully.",
+      "productCreatedMessage": "Product created successfully.",
+      "skipButton": "Skip for now",
+      "saveButton": "Save",
+      "confirmationMessage": "Are you sure you want to cancel?",
+      "confirmButton": "Yes",
+      "featurePrompt": "Do you want to create a feature for this product?",
+      "featureChoice": "No",
+      "resultSheet": "ProE2E",
+      "publicProduct": false,
+      "publicLabel": "Public",
+      "missingPortfolioNameMessage": "Product portfolioName is missing",
+      "blankPortfolioNameMessage": "Product portfolioName must not be blank",
+      "dependenciesTab": "Dependencies",
+      "dependencyPortfolioPlaceholder": "Select Product Portfolio",
+      "dependencyProductPlaceholder": "Select Product",
+      "addDependencyButton": "Add",
+      "dependentOnTab": "Dependent On",
+      "productDeleteReason": "Delete the recorded automation product after verifying its linked feature has been deleted.",
+      "productDeletedMessage": "Product deleted successfully.",
+      "missingSourceProductMessage": "The prerequisite ProductName is missing from execution data.",
+      "productSearchPlaceholder": "Search Product or Idea",
+      "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+      "executionSourceTestCase": "createPrivateProductWithMandatoryFields",
+      "sourceRowCountMessage": "Expected exactly one execution-data row for the prerequisite product.",
+      "missingSourcePortfolioMessage": "The prerequisite PortfolioName is missing from execution data.",
+      "ambiguousSourceProductMessage": "The deletion prerequisite must identify exactly one product.",
+      "featuresTab": "Features",
+      "deleteAction": "Delete",
+      "featureDeletedMessage": "Feature deleted successfully.",
+      "featureDeleteReason": "Delete the automated linked feature before deleting its recorded product."
+    },
+    "feature": {
+      "product": "createProduct",
+      "title": "Automation Feature Under Define and Design Product",
+      "description": "Validate Feature phases inherited from a product with Define and Design only.",
+      "status": "Not Started",
+      "phases": [
+        "Define",
+        "Design"
+      ]
+    },
+    "skipAdditionalDetails": "Yes, I will add details now",
+    "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+    "resultSheet": "ProE2E",
+    "missingFeatureIdMessage": "Created feature must have a nonempty identifier.",
+    "availablePhases": [
+      "Define",
+      "Design"
+    ],
+    "expectedPriority": "High",
+    "additionalDetails": {
+      "priority": "High",
+      "saveButton": "Save",
+      "saveFailedMessage": "Feature additional details must save successfully.",
+      "labels": {
+        "priority": "Priority",
+        "overviewTab": "Overview"
+      }
+    }
+  },
+  "createNewFeatureWithOnlyDevelopAndDeployPhasesWhenProductHasDevelopAndDeployPhases": {
+    "product": {
+      "productNavigationTimeoutMs": 30000,
+      "portfolioName": "portfolio_1747",
+      "title": "Automation Private Develop Deploy Product",
+      "description": "Automation test product used for automation testing.",
+      "businessGroup": "Product Engineering",
+      "phases": [
+        "Develop",
+        "Deploy"
+      ],
+      "portfolioNamePrefix": "AutomationPortfolio",
+      "portfolioDescription": "Automation test data for portfolio automation scripts.",
+      "productType": "Productize",
+      "createPageTitle": "Create Product",
+      "newProductButton": "New Product",
+      "newPortfolioButton": "New Product Portfolio",
+      "noPortfolioOptionsText": "No options",
+      "portfolioCreatedMessage": "Product Portfolio created successfully.",
+      "productCreatedMessage": "Product created successfully.",
+      "skipButton": "Skip for now",
+      "saveButton": "Save",
+      "confirmationMessage": "Are you sure you want to cancel?",
+      "confirmButton": "Yes",
+      "featurePrompt": "Do you want to create a feature for this product?",
+      "featureChoice": "No",
+      "resultSheet": "ProE2E",
+      "publicProduct": false,
+      "publicLabel": "Public",
+      "missingPortfolioNameMessage": "Product portfolioName is missing",
+      "blankPortfolioNameMessage": "Product portfolioName must not be blank",
+      "dependenciesTab": "Dependencies",
+      "dependencyPortfolioPlaceholder": "Select Product Portfolio",
+      "dependencyProductPlaceholder": "Select Product",
+      "addDependencyButton": "Add",
+      "dependentOnTab": "Dependent On",
+      "productDeleteReason": "Delete the recorded automation product after verifying its linked feature has been deleted.",
+      "productDeletedMessage": "Product deleted successfully.",
+      "missingSourceProductMessage": "The prerequisite ProductName is missing from execution data.",
+      "productSearchPlaceholder": "Search Product or Idea",
+      "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+      "executionSourceTestCase": "createPrivateProductWithMandatoryFields",
+      "sourceRowCountMessage": "Expected exactly one execution-data row for the prerequisite product.",
+      "missingSourcePortfolioMessage": "The prerequisite PortfolioName is missing from execution data.",
+      "ambiguousSourceProductMessage": "The deletion prerequisite must identify exactly one product.",
+      "featuresTab": "Features",
+      "deleteAction": "Delete",
+      "featureDeletedMessage": "Feature deleted successfully.",
+      "featureDeleteReason": "Delete the automated linked feature before deleting its recorded product."
+    },
+    "feature": {
+      "product": "createProduct",
+      "title": "Automation Feature Under Develop and Deploy Product",
+      "description": "Validate Feature phases inherited from a product with Develop and Deploy only.",
+      "status": "Not Started",
+      "phases": [
+        "Develop",
+        "Deploy"
+      ]
+    },
+    "skipAdditionalDetails": "Yes, I will add details now",
+    "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+    "resultSheet": "ProE2E",
+    "missingFeatureIdMessage": "Created feature must have a nonempty identifier.",
+    "availablePhases": [
+      "Develop",
+      "Deploy"
+    ],
+    "expectedPriority": "High",
+    "additionalDetails": {
+      "priority": "High",
+      "saveButton": "Save",
+      "saveFailedMessage": "Feature additional details must save successfully.",
+      "labels": {
+        "priority": "Priority",
+        "overviewTab": "Overview"
+      }
+    }
+  },
+  "editFeature": {
+    "product": {
+      "productNavigationTimeoutMs": 30000,
+      "portfolioName": "portfolio_1747",
+      "title": "Automation Product",
+      "description": "Automation test product used for automation testing.",
+      "businessGroup": "Product Engineering",
+      "phases": [
+        "Define",
+        "Design",
+        "Develop",
+        "Deploy"
+      ],
+      "portfolioNamePrefix": "AutomationPortfolio",
+      "portfolioDescription": "Automation test data for portfolio automation scripts.",
+      "productType": "Productize",
+      "createPageTitle": "Create Product",
+      "newProductButton": "New Product",
+      "newPortfolioButton": "New Product Portfolio",
+      "noPortfolioOptionsText": "No options",
+      "portfolioCreatedMessage": "Product Portfolio created successfully.",
+      "productCreatedMessage": "Product created successfully.",
+      "skipButton": "Skip for now",
+      "saveButton": "Save",
+      "confirmationMessage": "Are you sure you want to cancel?",
+      "confirmButton": "Yes",
+      "featurePrompt": "Do you want to create a feature for this product?",
+      "featureChoice": "No",
+      "resultSheet": "ProE2E",
+      "publicProduct": false,
+      "publicLabel": "Public",
+      "missingPortfolioNameMessage": "Product portfolioName is missing",
+      "blankPortfolioNameMessage": "Product portfolioName must not be blank",
+      "dependenciesTab": "Dependencies",
+      "dependencyPortfolioPlaceholder": "Select Product Portfolio",
+      "dependencyProductPlaceholder": "Select Product",
+      "addDependencyButton": "Add",
+      "dependentOnTab": "Dependent On",
+      "productDeleteReason": "Delete the recorded automation product after verifying its linked feature has been deleted.",
+      "productDeletedMessage": "Product deleted successfully.",
+      "missingSourceProductMessage": "The prerequisite ProductName is missing from execution data.",
+      "productSearchPlaceholder": "Search Product or Idea",
+      "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+      "executionSourceTestCase": "createPrivateProductWithMandatoryFields",
+      "sourceRowCountMessage": "Expected exactly one execution-data row for the prerequisite product.",
+      "missingSourcePortfolioMessage": "The prerequisite PortfolioName is missing from execution data.",
+      "ambiguousSourceProductMessage": "The deletion prerequisite must identify exactly one product.",
+      "featuresTab": "Features",
+      "deleteAction": "Delete",
+      "featureDeletedMessage": "Feature deleted successfully.",
+      "featureDeleteReason": "Delete the automated linked feature before deleting its recorded product."
+    },
+    "feature": {
+      "product": "createProduct",
+      "title": "Automation Feature To Edit",
+      "description": "Automation test feature used for automation scripts.",
+      "status": "Not Started",
+      "phases": [
+        "Define",
+        "Design",
+        "Develop",
+        "Deploy"
+      ]
+    },
+    "skipAdditionalDetails": "Yes, I will add details now",
+    "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+    "resultSheet": "ProE2E",
+    "missingFeatureIdMessage": "Created feature must have a nonempty identifier.",
+    "additionalDetails": {
+      "priority": "High",
+      "owner": "API Automation",
+      "milestones": {
+        "Workflow Build Window": {
+          "value": "30-Nov-2026 - 04-Dec-2026"
+        },
+        "Operations Team Training": {
+          "value": "11-Dec-2026 - 11-Dec-2026"
+        },
+        "User Acceptance Testing Window": {
+          "value": "07-Dec-2026 - 10-Dec-2026"
+        },
+        "Pilot Rollout Window": {
+          "value": "15-Dec-2026 - 18-Dec-2026"
+        }
+      },
+      "customFields": {
+        "Automation Reference": {
+          "value": "ONB-AUTO-001"
+        },
+        "Feature Business Objective": {
+          "value": "Reduce manual work during customer onboarding.\n\nAutomatically create          onboarding tasks when a customer account is approved.",
+          "enteredValue": "Reduce manual work during customer onboarding.\nAutomatically create onboarding tasks when a customer account is approved."
+        },
+        "Feature Rollout Phase": {
+          "value": "Pilot",
+          "options": [
+            "Pilot",
+            "General Availability"
+          ]
+        },
+        "Target Feature Rollout Date": {
+          "value": "15-Dec-2026"
+        },
+        "Feature Documentation URL": {
+          "value": "Customer Onboarding Guide || https://example.com/docs/customer-onboarding"
+        },
+        "Feature Acceptance Criteria": {
+          "value": ""
+        }
+      },
+      "customer": "Customer_Automation",
+      "tag": "Digital",
+      "value": "2.5",
+      "saveButton": "Save",
+      "labels": {
+        "priority": "Priority",
+        "owner": "Owners",
+        "customer": "Customer(s)",
+        "tags": "Tags",
+        "value": "Value (in Million USD)",
+        "overviewTab": "Overview",
+        "milestonesTab": "Milestones",
+        "teamTab": "Team",
+        "customFieldsTab": "Custom Fields",
+        "kpisTab": "KPIs",
+        "othersTab": "Others",
+        "optionalSuffix": " (Optional)"
+      },
+      "kpi": {
+        "titlePrefix": "Onboarding Completion Rate",
+        "description": "Measure the percentage of approved customer accounts completing automated onboarding.",
+        "values": {
+          "measurementDefinition": "Percentage of approved accounts completing automated onboarding",
+          "target": "95",
+          "actual": "80"
+        },
+        "dropdowns": [
+          "Time Horizon",
+          "Type",
+          "Status"
+        ],
+        "newButton": "New KPI",
+        "createButton": "Create",
+        "selections": {
+          "Time Horizon": "Quarterly",
+          "Type": "Quality",
+          "Status": "Draft"
+        }
+      },
+      "saveFailedMessage": "Feature additional details must save successfully."
+    },
+    "edit": {
+      "feature": {
+        "title": "Updated Automation Feature",
+        "description": "Updated onboarding workflow with simplified definition and design phases.",
+        "status": "In Development",
+        "phases": [
+          "Define",
+          "Design"
+        ]
+      },
+      "priority": "Low",
+      "milestonePrefix": "Edited Feature Milestone",
+      "milestoneTimeline": "30-Nov-2026 - 04-Dec-2026",
+      "customFieldPrefix": "Edited Feature Reference",
+      "customFieldValue": "EDIT-FEATURE-VERIFIED",
+      "deletionReason": "Remove the temporary automation record after verifying it was saved.",
+      "savedMessage": "Feature updated successfully."
+    },
+    "availablePhases": [
+      "Define",
+      "Design",
+      "Develop",
+      "Deploy"
+    ]
+  },
+  "validateErrorMessageWhenSavingFeatureWithoutMandatoryFields": {
+    "product": {
+      "productNavigationTimeoutMs": 30000,
+      "portfolioName": "portfolio_1747",
+      "title": "Automation Product",
+      "description": "Automation test product used for automation testing.",
+      "businessGroup": "Product Engineering",
+      "phases": [
+        "Define",
+        "Design",
+        "Develop",
+        "Deploy"
+      ],
+      "portfolioNamePrefix": "AutomationPortfolio",
+      "portfolioDescription": "Automation test data for portfolio automation scripts.",
+      "productType": "Productize",
+      "createPageTitle": "Create Product",
+      "newProductButton": "New Product",
+      "newPortfolioButton": "New Product Portfolio",
+      "noPortfolioOptionsText": "No options",
+      "portfolioCreatedMessage": "Product Portfolio created successfully.",
+      "productCreatedMessage": "Product created successfully.",
+      "skipButton": "Skip for now",
+      "saveButton": "Save",
+      "confirmationMessage": "Are you sure you want to cancel?",
+      "confirmButton": "Yes",
+      "featurePrompt": "Do you want to create a feature for this product?",
+      "featureChoice": "No",
+      "resultSheet": "ProE2E",
+      "publicProduct": false,
+      "publicLabel": "Public",
+      "missingPortfolioNameMessage": "Product portfolioName is missing",
+      "blankPortfolioNameMessage": "Product portfolioName must not be blank",
+      "dependenciesTab": "Dependencies",
+      "dependencyPortfolioPlaceholder": "Select Product Portfolio",
+      "dependencyProductPlaceholder": "Select Product",
+      "addDependencyButton": "Add",
+      "dependentOnTab": "Dependent On",
+      "productDeleteReason": "Delete the recorded automation product after verifying its linked feature has been deleted.",
+      "productDeletedMessage": "Product deleted successfully.",
+      "missingSourceProductMessage": "The prerequisite ProductName is missing from execution data.",
+      "productSearchPlaceholder": "Search Product or Idea",
+      "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+      "executionSourceTestCase": "createPrivateProductWithMandatoryFields",
+      "sourceRowCountMessage": "Expected exactly one execution-data row for the prerequisite product.",
+      "missingSourcePortfolioMessage": "The prerequisite PortfolioName is missing from execution data.",
+      "ambiguousSourceProductMessage": "The deletion prerequisite must identify exactly one product.",
+      "featuresTab": "Features",
+      "deleteAction": "Delete",
+      "featureDeletedMessage": "Feature deleted successfully.",
+      "featureDeleteReason": "Delete the automated linked feature before deleting its recorded product."
+    },
+    "feature": {
+      "product": "createProduct",
+      "title": "Automation Feature",
+      "description": "Automation test feature used for automation scripts.",
+      "status": "Not Started",
+      "phases": [
+        "Define",
+        "Design",
+        "Develop",
+        "Deploy"
+      ]
+    },
+    "skipAdditionalDetails": "No, I will add details later",
+    "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+    "resultSheet": "ProE2E",
+    "missingFeatureIdMessage": "Created feature must have a nonempty identifier.",
+    "mandatoryMessages": [
+      "At least one phase is required.",
+      "Name is required.",
+      "Description is required.",
+      "Feature Status is required."
+    ]
+  },
+  "deleteFeature": {
+    "product": {
+      "productNavigationTimeoutMs": 30000,
+      "portfolioName": "portfolio_1747",
+      "title": "Automation Product",
+      "description": "Automation test product used for automation testing.",
+      "businessGroup": "Product Engineering",
+      "phases": [
+        "Define",
+        "Design",
+        "Develop",
+        "Deploy"
+      ],
+      "portfolioNamePrefix": "AutomationPortfolio",
+      "portfolioDescription": "Automation test data for portfolio automation scripts.",
+      "productType": "Productize",
+      "createPageTitle": "Create Product",
+      "newProductButton": "New Product",
+      "newPortfolioButton": "New Product Portfolio",
+      "noPortfolioOptionsText": "No options",
+      "portfolioCreatedMessage": "Product Portfolio created successfully.",
+      "productCreatedMessage": "Product created successfully.",
+      "skipButton": "Skip for now",
+      "saveButton": "Save",
+      "confirmationMessage": "Are you sure you want to cancel?",
+      "confirmButton": "Yes",
+      "featurePrompt": "Do you want to create a feature for this product?",
+      "featureChoice": "No",
+      "resultSheet": "ProE2E",
+      "publicProduct": false,
+      "publicLabel": "Public",
+      "missingPortfolioNameMessage": "Product portfolioName is missing",
+      "blankPortfolioNameMessage": "Product portfolioName must not be blank",
+      "dependenciesTab": "Dependencies",
+      "dependencyPortfolioPlaceholder": "Select Product Portfolio",
+      "dependencyProductPlaceholder": "Select Product",
+      "addDependencyButton": "Add",
+      "dependentOnTab": "Dependent On",
+      "productDeleteReason": "Delete the recorded automation product after verifying its linked feature has been deleted.",
+      "productDeletedMessage": "Product deleted successfully.",
+      "missingSourceProductMessage": "The prerequisite ProductName is missing from execution data.",
+      "productSearchPlaceholder": "Search Product or Idea",
+      "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+      "executionSourceTestCase": "createPrivateProductWithMandatoryFields",
+      "sourceRowCountMessage": "Expected exactly one execution-data row for the prerequisite product.",
+      "missingSourcePortfolioMessage": "The prerequisite PortfolioName is missing from execution data.",
+      "ambiguousSourceProductMessage": "The deletion prerequisite must identify exactly one product.",
+      "featuresTab": "Features",
+      "deleteAction": "Delete",
+      "featureDeletedMessage": "Feature deleted successfully.",
+      "featureDeleteReason": "Delete the automated linked feature before deleting its recorded product."
+    },
+    "feature": {
+      "product": "createProduct",
+      "title": "Automation Feature To Delete",
+      "description": "Automation test feature used for automation scripts.",
+      "status": "Not Started",
+      "phases": [
+        "Define",
+        "Design",
+        "Develop",
+        "Deploy"
+      ]
+    },
+    "skipAdditionalDetails": "No, I will add details later",
+    "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+    "resultSheet": "ProE2E",
+    "missingFeatureIdMessage": "Created feature must have a nonempty identifier."
+  }
+}
