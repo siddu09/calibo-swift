@@ -738,4 +738,27 @@ public class ProductFlows {
     public void createPrivateProductWithDevelopAndDeployPhase() {
         createPrivateProductWithMandatoryFields(ProTestData.getProduct("createPrivateProductWithDevelopAndDeployPhase"));
     }
+
+    @Step("Create product with mandatory fields for DPS scenario")
+    public void createProductWithMandatoryFieldsDPS() {
+
+        productPortfolioFlows.navigateToProductsTab();
+        productPortfolioFlows.addProductToPortfolio();
+
+        ProductData productData = ProTestData.getProduct("createProduct");
+
+        productBuildingBlock.selectProductType("Productize");
+
+        productBuildingBlock.createNewProduct(productData);
+
+
+        productBuildingBlock.saveOrSkipProductAdditionalDetails("Skip for now");
+
+
+        productBuildingBlock.chooseFeatureCreationOption();
+
+        page.waitForTimeout(5000); // Wait for 2 seconds to ensure the page has loaded before validation
+
+
+    }
 }
