@@ -60,14 +60,14 @@ public final class FeatureValidation {
     }
 
     public static void validateAllFieldMilestones(Page page,
-            UI.PRO.datahelper.FeatureScenarioData.AdditionalDetails data) {
+                                                  UI.PRO.datahelper.FeatureScenarioData.AdditionalDetails data) {
         var details = new pages.PRO.Features.Feature.FeatureAdditionalDetailsPage(page);
         data.getMilestones().forEach((name, expected) ->
                 assertThat(details.milestoneTimeline(name)).hasValue(expected.getValue()));
     }
 
     public static void validateAllFieldCustomDefaults(Page page,
-            UI.PRO.datahelper.FeatureScenarioData.AdditionalDetails data) {
+                                                      UI.PRO.datahelper.FeatureScenarioData.AdditionalDetails data) {
         var fields = new pages.PRO.Product.ProductAdditionalDetailsCustomFieldsTabPage(page);
         data.getCustomFields().forEach((label, expected) -> {
             if (expected.getOptions() != null) {
