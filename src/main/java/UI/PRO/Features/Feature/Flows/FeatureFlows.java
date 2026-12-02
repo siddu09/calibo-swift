@@ -83,6 +83,15 @@ public class FeatureFlows {
     }
 
     public String createFeatureWithMandatoryFieldsAndAddDevelopOnSharedProduct(String productName) {
+        return createFeatureWithMandatoryFieldsAndAddDevelopOnSharedProduct(productName, false);
+    }
+
+    /**
+     * @param searchFeatureFirst when true, the new feature is searched for in "Search Features"
+     *                           before it is opened, instead of being clicked straight from the list.
+     */
+    public String createFeatureWithMandatoryFieldsAndAddDevelopOnSharedProduct(
+            String productName, boolean searchFeatureFirst) {
 
         productBuildingBlock.navigateToProductPage();
         productBuildingBlock.searchProduct(productName);
@@ -97,6 +106,9 @@ public class FeatureFlows {
 
         featureBuildingBlock.skipOrAddFeatureAdditionalDetails("No, I will add details later");
 
+        if (searchFeatureFirst) {
+            featureBuildingBlock.searchFeature(createdFeatureName);
+        }
         viewFeatureDetails();
         selectStage("Develop");
 
@@ -150,7 +162,7 @@ public class FeatureFlows {
         com.microsoft.playwright.Response created = page.waitForResponse(response ->
                         "POST".equals(response.request().method())
                                 && java.net.URI.create(response.url()).getPath().equals(
-                                        constants.ApiEndpoints.ApiEndpints.FEATURE),
+                                constants.ApiEndpoints.ApiEndpints.FEATURE),
                 () -> featureBuildingBlock.createFeature(data.getFeature()));
         featureBuildingBlock.skipOrAddFeatureAdditionalDetails(data.getSkipAdditionalDetails());
         viewFeatureDetails(data.getFeature());
@@ -184,7 +196,7 @@ public class FeatureFlows {
         com.microsoft.playwright.Response created = page.waitForResponse(response ->
                         "POST".equals(response.request().method())
                                 && java.net.URI.create(response.url()).getPath().equals(
-                                        constants.ApiEndpoints.ApiEndpints.FEATURE),
+                                constants.ApiEndpoints.ApiEndpints.FEATURE),
                 () -> featureBuildingBlock.createFeature(data.getFeature()));
         featureBuildingBlock.recordCreatedFeatureIdentifiers(data, created);
         featureBuildingBlock.skipOrAddFeatureAdditionalDetails(data.getSkipAdditionalDetails());
