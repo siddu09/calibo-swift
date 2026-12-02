@@ -169,6 +169,17 @@ public class FeatureBuildingBlock {
         CommonMethods.clickButton(page, action).click();
     }
 
+    /** Types the feature name into "Search Features" and waits until the feature is listed. */
+    @Step("Search feature: {name}")
+    public void searchFeature(String name) {
+        com.microsoft.playwright.Locator searchBox = featurePage.searchFeaturesInput();
+        searchBox.waitFor(new com.microsoft.playwright.Locator.WaitForOptions().setTimeout(30000));
+        searchBox.fill(name);
+        CommonMethods.waitForLoaderToDisappear(page);
+        featurePage.selectFeature(name)
+                .waitFor(new com.microsoft.playwright.Locator.WaitForOptions().setTimeout(30000));
+    }
+
     @Step("View feature details")
     public void viewFeatureDetails() {
         featurePage.selectFeature(this.featureName).click();
@@ -189,8 +200,11 @@ public class FeatureBuildingBlock {
      * The "Develop" stage heading click occasionally doesn't register (its locator can resolve to a
      * non-interactive text node during a React re-render), silently leaving the page on the previous
      * stage - "Data Pipeline Studio" then never renders and a later click on it times out. Guard
-     * against this by verifying the button becomes visible and re-clicking "Develop" if it doesn't,
-     * up to 3 attempts total, instead of trusting a single blind click + fixed sleep.
+     * against this by verifying BOTH the URL actually lands on the "/develop" route (e.g.
+     * ".../projects/develop?projectId=...") AND the button becomes visible, re-clicking "Develop" if
+     * either check fails, up to 3 attempts total, instead of trusting a single blind click + fixed
+     * sleep or the button visibility alone (a stale/leftover button from the previous stage could
+     * otherwise be mistaken for success).
      */
     private void waitForDevelopStageToLoad() {
         com.microsoft.playwright.Locator studioButton = page.getByRole(
@@ -199,17 +213,27 @@ public class FeatureBuildingBlock {
 
         for (int attempt = 1; attempt <= 3; attempt++) {
             try {
-                studioButton.waitFor(new com.microsoft.playwright.Locator.WaitForOptions()
-                        .setState(com.microsoft.playwright.options.WaitForSelectorState.VISIBLE)
-                        .setTimeout(7000));
+                // UAT can take 10-20s to navigate; a short wait followed by another click was restarting
+                // navigations that were still in flight.
+                page.waitForCondition(
+                        () -> page.url().contains("/develop") && studioButton.isVisible(),
+                        new Page.WaitForConditionOptions().setTimeout(20000));
                 return;
             } catch (Exception e) {
                 if (attempt == 3) {
                     throw e;
                 }
+                if (page.url().contains("/develop")) {
+                    // Already on the Develop route, just waiting for the Studio button - clicking Develop
+                    // again would not help, so give it another full wait.
+                    LoggerUtil.LOGGER.warn("On the Develop route but 'Data Pipeline Studio' button not visible yet "
+                            + "(attempt {}/3, URL: {}) - waiting again without re-clicking.", attempt, page.url());
+                    continue;
+                }
                 LoggerUtil.LOGGER.warn(
-                        "'Data Pipeline Studio' button not visible after selecting 'Develop' stage (attempt {}/3) - re-clicking 'Develop'.",
-                        attempt);
+                        "Did not land on 'Develop' stage or 'Data Pipeline Studio' button not visible "
+                                + "(attempt {}/3, current URL: {}) - re-clicking 'Develop'.",
+                        attempt, page.url());
                 featurePage.selectPhase("Develop").click();
                 page.waitForTimeout(2000);
             }
