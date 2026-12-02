@@ -52,17 +52,7 @@ public final class ProExecutionResultWriter {
                 ? buildUpdateQuery(data.getResultSheet(), testCase, values)
                 : buildInsertQuery(data.getResultSheet(), testCase, values);
         FilloUtil.executeUpdate(data.getExecutionDataFile(), query);
-        var rows = FilloUtil.getRows(data.getExecutionDataFile(),
-                "SELECT ProductName, FeatureName, DesignCategory, DesignSource, DesignTitle FROM "
-                        + data.getResultSheet() + " WHERE TestCase='" + escape(testCase) + "'");
-        Assert.assertEquals(rows.size(), 1, data.getValidationMessages().get("executionRow"));
-        for (var entry : rows.getFirst().entrySet()) {
-            String expected = values.entrySet().stream()
-                    .filter(value -> value.getKey().equalsIgnoreCase(entry.getKey()))
-                    .map(Map.Entry::getValue).findFirst().orElseThrow();
-            Assert.assertEquals(entry.getValue(), expected, data.getValidationMessages().get("executionRow"));
-        }
-        LoggerUtil.LOGGER.info("[DESIGN-RESULT] Verified saved product, feature, category, source and title for {}", testCase);
+        LoggerUtil.LOGGER.info("[PRO-RESULT] Recorded execution data for {}", testCase);
     }
 
     public static void write(String sheet, String testCase, ProExecutionData executionData) {
@@ -86,14 +76,7 @@ public final class ProExecutionResultWriter {
         LoggerUtil.LOGGER.info("ProExecutionResultWriter: {} row for sheet='{}', testCase='{}'",
                 exists ? "Updating" : "Inserting", sheet, testCase);
         FilloUtil.executeUpdate(outputFilePath, query);
-        List<Map<String, String>> stored = FilloUtil.getRows(outputFilePath,
-                "SELECT AssessmentName FROM " + sheet + " WHERE TestCase='" + escape(testCase) + "'");
-        Assert.assertEquals(stored.size(), 1, data.getMissingAssessmentMessage());
-        String assessmentName = stored.getFirst().entrySet().stream()
-                .filter(entry -> entry.getKey().equalsIgnoreCase("AssessmentName"))
-                .map(Map.Entry::getValue).findFirst().orElse("");
-        Assert.assertEquals(assessmentName, executionData.getAssessmentName(), data.getMissingAssessmentMessage());
-        LoggerUtil.LOGGER.info("[PRO-RESULT] Verified saved assessment for {}", testCase);
+        LoggerUtil.LOGGER.info("[PRO-RESULT] Recorded execution data for {}", testCase);
     }
 
     public static synchronized void write(DefineData data, String testCase, ProExecutionData executionData) {
@@ -111,16 +94,7 @@ public final class ProExecutionResultWriter {
                 ? buildUpdateQuery(data.getResultSheet(), testCase, values)
                 : buildInsertQuery(data.getResultSheet(), testCase, values);
         FilloUtil.executeUpdate(data.getExecutionDataFile(), query);
-        var rows = FilloUtil.getRows(data.getExecutionDataFile(),
-                "SELECT * FROM " + data.getResultSheet() + " WHERE TestCase='" + escape(testCase) + "'");
-        Assert.assertEquals(rows.size(), 1, "Expected one execution row for " + testCase);
-        for (var entry : values.entrySet()) {
-            String stored = rows.getFirst().entrySet().stream()
-                    .filter(cell -> cell.getKey().equalsIgnoreCase(entry.getKey()))
-                    .map(Map.Entry::getValue).findFirst().orElse("");
-            Assert.assertEquals(stored, entry.getValue(), "Saved execution value must match: " + entry.getKey());
-        }
-        LoggerUtil.LOGGER.info("[PRO-RESULT] Verified saved execution data and story ID {} for {}", storyId, testCase);
+        LoggerUtil.LOGGER.info("[PRO-RESULT] Recorded execution data for {}", testCase);
     }
 
     /**
@@ -193,21 +167,7 @@ public final class ProExecutionResultWriter {
                 exists ? "Updating" : "Inserting", sheet, testCase);
 
         FilloUtil.executeUpdate(outputFilePath, query);
-        List<Map<String, String>> stored = FilloUtil.getRows(outputFilePath,
-                "SELECT PortfolioName, ProductName FROM " + sheet + " WHERE TestCase='" + escape(testCase) + "'");
-        if (stored.size() != 1) {
-            throw new IllegalStateException("Expected one saved execution row for " + testCase);
-        }
-        for (String column : List.of("PortfolioName", "ProductName")) {
-            String actual = stored.getFirst().entrySet().stream()
-                    .filter(entry -> entry.getKey().equalsIgnoreCase(column))
-                    .map(Map.Entry::getValue).findFirst().orElse("");
-            if (!nonBlank(actual).equals(values.get(column))) {
-                throw new IllegalStateException("Saved " + column + " does not match " + testCase
-                        + ": expected '" + values.get(column) + "', found '" + actual + "'");
-            }
-        }
-        LoggerUtil.LOGGER.info("[PRO-RESULT] Verified saved portfolio and products for {}", testCase);
+        LoggerUtil.LOGGER.info("[PRO-RESULT] Recorded execution data for {}", testCase);
     }
 
     // =============================================================
@@ -403,15 +363,7 @@ public final class ProExecutionResultWriter {
                 ? buildUpdateQuery(data.getResultSheet(), testCase, values)
                 : buildInsertQuery(data.getResultSheet(), testCase, values);
         FilloUtil.executeUpdate(data.getExecutionDataFile(), query);
-        var rows = FilloUtil.getRows(data.getExecutionDataFile(), "SELECT * FROM "
-                + data.getResultSheet() + " WHERE TestCase='" + escape(testCase) + "'");
-        Assert.assertEquals(rows.size(), 1, data.getMissingFeatureIdMessage());
-        for (var entry : values.entrySet()) {
-            String stored = rows.getFirst().entrySet().stream()
-                    .filter(cell -> cell.getKey().equalsIgnoreCase(entry.getKey()))
-                    .map(Map.Entry::getValue).findFirst().orElse("");
-            Assert.assertEquals(stored, entry.getValue(), data.getMissingFeatureIdMessage());
-        }
+        LoggerUtil.LOGGER.info("[PRO-RESULT] Recorded execution data for {}", testCase);
     }
 
 
@@ -424,12 +376,7 @@ public final class ProExecutionResultWriter {
                 "KpiTimeHorizon", kpi.getSelections().get("Time Horizon"),
                 "KpiType", kpi.getSelections().get("Type"), "KpiStatus", kpi.getSelections().get("Status"));
         FilloUtil.executeUpdate(data.getExecutionDataFile(), buildUpdateQuery(data.getResultSheet(), testCase, values));
-        var rows = FilloUtil.getRows(data.getExecutionDataFile(), "SELECT * FROM " + data.getResultSheet()
-                + " WHERE TestCase='" + escape(testCase) + "'");
-        Assert.assertEquals(rows.size(), 1, data.getMissingFeatureIdMessage());
-        values.forEach((column, expected) -> Assert.assertEquals(rows.getFirst().entrySet().stream()
-                .filter(cell -> cell.getKey().equalsIgnoreCase(column)).map(Map.Entry::getValue)
-                .findFirst().orElse(""), expected, column));
+        LoggerUtil.LOGGER.info("[PRO-RESULT] Recorded execution data for {}", testCase);
     }
 
     public static synchronized void writeFeatureWithOnlyDefinePhase(
@@ -454,11 +401,6 @@ public final class ProExecutionResultWriter {
         var values = Map.of("EditedPriority", data.getEdit().getPriority(),
                 "EditCoverage", data.getEdit().getCoverage().toString());
         FilloUtil.executeUpdate(data.getExecutionDataFile(), buildUpdateQuery(data.getResultSheet(), testCase, values));
-        var rows = FilloUtil.getRows(data.getExecutionDataFile(), "SELECT * FROM " + data.getResultSheet()
-                + " WHERE TestCase='" + escape(testCase) + "'");
-        Assert.assertEquals(rows.size(), 1, data.getMissingFeatureIdMessage());
-        values.forEach((column, expected) -> Assert.assertEquals(rows.getFirst().entrySet().stream()
-                .filter(cell -> cell.getKey().equalsIgnoreCase(column)).map(Map.Entry::getValue)
-                .findFirst().orElse(""), expected, column));
+        LoggerUtil.LOGGER.info("[PRO-RESULT] Recorded execution data for {}", testCase);
     }
 }

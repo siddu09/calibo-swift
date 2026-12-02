@@ -18,10 +18,10 @@
   "CreatenewReleaseTrainAndaddReleaseWithAllfields" : {
     "executionDataFile" : "src/test/resources/output/pro/ProExecutionData.xlsx",
     "resultSheet" : "ProE2E",
-    "releaseTrainName" : "AutoTrain_20261120_160210_713",
-    "releaseName" : "AutoRelease_20261120_160219_102",
-    "releaseVersion" : "2026.06_20261120_160219_102",
-    "releaseId" : "AUT-RELEASE_20261120_160219_102",
+    "releaseTrainName" : "AutoTrain_20261202_101514_952",
+    "releaseName" : "AutoRelease_20261202_101525_305",
+    "releaseVersion" : "2026.06_20261202_101525_305",
+    "releaseId" : "AUT-RELEASE_20261202_101525_305",
     "tagsLabel" : "Tags",
     "tag" : "Digital",
     "trainCreatedMessage" : "Release Train created successfully",
@@ -65,29 +65,29 @@
     }
   },
   "CreatenewReleaseTrainAndAddMultipleReleases" : {
-    "releaseTrainName" : "MultiTrain_20261103_193624_306",
-    "releaseName" : "ReleaseTwo_20261103_193641_194",
-    "releaseVersion" : "2026.02_20261103_193641_194",
-    "releaseId" : "MULTI-TWO_20261103_193641_194",
-    "releaseNames" : "ReleaseOne_20261103_193632_563, ReleaseTwo_20261103_193641_194",
+    "releaseTrainName" : "MultiTrain_20261202_101531_118",
+    "releaseName" : "ReleaseTwo_20261202_101548_319",
+    "releaseVersion" : "2026.02_20261202_101548_319",
+    "releaseId" : "MULTI-TWO_20261202_101548_319",
+    "releaseNames" : "ReleaseOne_20261202_101540_126, ReleaseTwo_20261202_101548_319",
     "createdReleases" : [ {
-      "version" : "2026.01_20261103_193632_563",
-      "releaseId" : "MULTI-ONE_20261103_193632_563",
+      "version" : "2026.01_20261202_101540_130",
+      "releaseId" : "MULTI-ONE_20261202_101540_130",
       "releaseObjective" : "Deliver verified digital platform fixes - complete release acceptance",
       "releaseManager" : "ai1.automation",
       "releaseType" : "Hotfix",
       "impact" : "High",
       "risk" : "Medium",
-      "releaseName" : "ReleaseOne_20261103_193632_563"
+      "releaseName" : "ReleaseOne_20261202_101540_126"
     }, {
-      "version" : "2026.02_20261103_193641_194",
-      "releaseId" : "MULTI-TWO_20261103_193641_194",
+      "version" : "2026.02_20261202_101548_319",
+      "releaseId" : "MULTI-TWO_20261202_101548_319",
       "releaseObjective" : "Deliver verified digital platform fixes - complete release acceptance",
       "releaseManager" : "ai1.automation",
       "releaseType" : "Hotfix",
       "impact" : "High",
       "risk" : "Medium",
-      "releaseName" : "ReleaseTwo_20261103_193641_194"
+      "releaseName" : "ReleaseTwo_20261202_101548_319"
     } ],
     "expectedReleaseCount" : 2,
     "validationMessages" : {
@@ -197,7 +197,7 @@
     }
   },
   "DeleteReleaseTrain" : {
-    "releaseTrainName" : "DropTrain_20261104_203040_855",
+    "releaseTrainName" : "DropTrain_20261202_101553_316",
     "releaseName" : "",
     "releaseVersion" : "",
     "releaseId" : "",

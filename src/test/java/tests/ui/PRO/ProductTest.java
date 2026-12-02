@@ -8,11 +8,11 @@ import org.testng.annotations.Test;
 import testdatamanager.pro.ProExecutionData;
 import testdatamanager.pro.ProExecutionResultWriter;
 import testdatamanager.pro.ProTestData;
-import tests.base.BaseUITest;
+import tests.base.ProBaseUITest;
 import tests.constants.Constants;
 import utils.LoggerUtil;
 
-public class ProductTest extends BaseUITest {
+public class ProductTest extends ProBaseUITest {
 
     private ProductFlows productFlows;
     private ProExecutionData executionData;

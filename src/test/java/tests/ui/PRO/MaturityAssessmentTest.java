@@ -8,11 +8,11 @@ import org.testng.annotations.Test;
 import testdatamanager.pro.ProExecutionResultWriter;
 import testdatamanager.pro.ProExecutionData;
 import testdatamanager.pro.ProTestData;
-import tests.base.BaseUITest;
+import tests.base.ProBaseUITest;
 import tests.constants.Constants;
 import utils.LoggerUtil;
 
-public class MaturityAssessmentTest extends BaseUITest {
+public class MaturityAssessmentTest extends ProBaseUITest {
     private MaturityAssessmentFlows maturityAssessmentFlows;
     private ProExecutionData executionData;
 

@@ -9,11 +9,11 @@ import org.testng.annotations.Test;
 import testdatamanager.pro.ReleaseTrainTestData;
 import testdatamanager.pro.ProExecutionData;
 import testdatamanager.pro.ProExecutionResultWriter;
-import tests.base.BaseUITest;
+import tests.base.ProBaseUITest;
 import tests.constants.Constants;
 import utils.LoggerUtil;
 
-public class ReleaseTrainTest extends BaseUITest {
+public class ReleaseTrainTest extends ProBaseUITest {
     private ReleaseTrainFlows releaseTrainFlows;
     private ProductFlows productFlows;
     private ProExecutionData executionData;

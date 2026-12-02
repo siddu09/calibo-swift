@@ -10,11 +10,11 @@ import pages.PRO.Features.Feature.ResilientFeaturePage;
 import testdatamanager.pro.FeatureTestData;
 import testdatamanager.pro.ProExecutionData;
 import testdatamanager.pro.ProExecutionResultWriter;
-import tests.base.BaseUITest;
+import tests.base.ProBaseUITest;
 import tests.constants.Constants;
 import utils.LoggerUtil;
 
-public class FeatureTest extends BaseUITest {
+public class FeatureTest extends ProBaseUITest {
     private FeatureFlows featureFlows;
     private ProExecutionData executionData;
 

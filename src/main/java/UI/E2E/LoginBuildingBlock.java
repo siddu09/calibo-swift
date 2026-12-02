@@ -8,6 +8,37 @@ import com.microsoft.playwright.Page;
 public class LoginBuildingBlock {
 
     private final Page page;
+    private static Page authenticatedProPage;
+    private static String proStartUrl;
+
+    public static void logoutProSession() {
+        if (authenticatedProPage == null) return;
+        Page sessionPage = authenticatedProPage;
+        try {
+            if (sessionPage.isClosed()) {
+                throw new IllegalStateException("Cannot log out: the PRO session page was closed");
+            }
+            sessionPage.navigate(proStartUrl);
+            var landing = new pages.LandingPage(sessionPage);
+            landing.hoverOnNavigationBar();
+            landing.profileMenu("Profile", 10000).click();
+            landing.logoutAction().click();
+            landing.logoutConfirmation().waitFor(new com.microsoft.playwright.Locator.WaitForOptions().setTimeout(10000));
+            landing.confirmLogout().click();
+            sessionPage.waitForURL(url -> url.contains("/login")
+                            || url.startsWith("https://login.microsoftonline.com/"),
+                    new Page.WaitForURLOptions().setTimeout(30000));
+            LoggerUtil.LOGGER.info("[PRO-SESSION] Logout completed");
+        } catch (RuntimeException failure) {
+            LoggerUtil.LOGGER.error("[PRO-SESSION] Logout failed; browser will still be closed", failure);
+            throw failure;
+        }
+    }
+
+    public static void clearProSession() {
+        authenticatedProPage = null;
+        proStartUrl = null;
+    }
 
     private final String username =
             ConfigManager.getUIProperty("user.DSO");
@@ -64,6 +95,15 @@ public class LoginBuildingBlock {
         LoggerUtil.LOGGER.info("========== Login Completed ==========");
     }
     public void proLogin() {
+        if (UI.PRO.utils.ProCategorySession.owns(page) && authenticatedProPage != null) {
+            if (page != authenticatedProPage || page.isClosed()) {
+                throw new IllegalStateException("The authenticated PRO suite session is no longer available");
+            }
+            page.navigate(proStartUrl);
+            new pages.LandingPage(page).hoverOnNavigationBar();
+            LoggerUtil.LOGGER.info("[PRO-SESSION] Reusing authenticated PRO session");
+            return;
+        }
 
         LoggerUtil.LOGGER.info("========== Login Started ==========");
 
@@ -92,6 +132,11 @@ public class LoginBuildingBlock {
         );
 
         page.waitForLoadState();
+        if (UI.PRO.utils.ProCategorySession.owns(page)) {
+            new pages.LandingPage(page).hoverOnNavigationBar();
+            authenticatedProPage = page;
+            proStartUrl = page.url();
+        }
 
         LoggerUtil.LOGGER.info("========== Login Completed ==========");
     }
