@@ -1,44 +1,21 @@
 package UI.E2E;
 
+import UI.PRO.utils.ProCategorySession;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.WaitUntilState;
 import configHandler.ConfigManager;
+import pages.LandingPage;
 import pages.LoginPage;
 import utils.LoggerUtil;
-import com.microsoft.playwright.Page;
 
 public class LoginBuildingBlock {
 
+    private record ProSession(Page page, String startUrl) {}
+
+    private static final ThreadLocal<ProSession> authenticatedProSession = new ThreadLocal<>();
+
     private final Page page;
-    private static Page authenticatedProPage;
-    private static String proStartUrl;
-
-    public static void logoutProSession() {
-        if (authenticatedProPage == null) return;
-        Page sessionPage = authenticatedProPage;
-        try {
-            if (sessionPage.isClosed()) {
-                throw new IllegalStateException("Cannot log out: the PRO session page was closed");
-            }
-            sessionPage.navigate(proStartUrl);
-            var landing = new pages.LandingPage(sessionPage);
-            landing.hoverOnNavigationBar();
-            landing.profileMenu("Profile", 10000).click();
-            landing.logoutAction().click();
-            landing.logoutConfirmation().waitFor(new com.microsoft.playwright.Locator.WaitForOptions().setTimeout(10000));
-            landing.confirmLogout().click();
-            sessionPage.waitForURL(url -> url.contains("/login")
-                            || url.startsWith("https://login.microsoftonline.com/"),
-                    new Page.WaitForURLOptions().setTimeout(30000));
-            LoggerUtil.LOGGER.info("[PRO-SESSION] Logout completed");
-        } catch (RuntimeException failure) {
-            LoggerUtil.LOGGER.error("[PRO-SESSION] Logout failed; browser will still be closed", failure);
-            throw failure;
-        }
-    }
-
-    public static void clearProSession() {
-        authenticatedProPage = null;
-        proStartUrl = null;
-    }
 
     private final String username =
             ConfigManager.getUIProperty("user.DSO");
@@ -48,6 +25,15 @@ public class LoginBuildingBlock {
 
     private final String tenantName =
             ConfigManager.getUIProperty("tenantName.DSO");
+
+    private final String dpsUsername =
+            ConfigManager.getUIProperty("user.DPS");
+
+    private final String dpsPassword =
+            ConfigManager.getUIProperty("pass.DPS");
+
+    private final String dpsTenantName =
+            ConfigManager.getUIProperty("tenantName.DPS");
 
     private final String proUsername =
             ConfigManager.getUIProperty("user.PRO");
@@ -60,6 +46,22 @@ public class LoginBuildingBlock {
 
     public LoginBuildingBlock(Page page) {
         this.page = page;
+    }
+
+    /**
+     * Uses scoped DSO readiness checks. Browser contexts intentionally do not
+     * persist authentication state; each new context logs in anew.
+     */
+    public void loginDso() {
+        LoggerUtil.LOGGER.info("[LOGIN][DSO] Fresh contexts log in anew; authentication state is not persisted");
+        if (username == null || username.isBlank()) {
+            throw new IllegalStateException("AUTHENTICATION_FAILURE: Missing UI property: user.DSO");
+        }
+        if (password == null || password.isBlank()) {
+            throw new IllegalStateException("AUTHENTICATION_FAILURE: Missing UI property: pass.DSO");
+        }
+        new LoginPage(page).loginDso(username, password, tenantName);
+        LoggerUtil.LOGGER.info("[LOGIN][DSO] Login completed with verified application session");
     }
 
     public void login() {
@@ -94,6 +96,45 @@ public class LoginBuildingBlock {
 
         LoggerUtil.LOGGER.info("========== Login Completed ==========");
     }
+
+    /**
+     * Logs in using the DPS-specific credentials (user.DPS / pass.DPS /
+     * tenantName.DPS) instead of the DSO credentials used by {@link #login()}.
+     * Kept separate so DSO-based scripts elsewhere are unaffected.
+     */
+    public void loginDps() {
+
+        LoggerUtil.LOGGER.info("========== DPS Login Started ==========");
+
+        LoggerUtil.LOGGER.info(
+                "[LOGIN DEBUG] Username={} Tenant={}",
+                dpsUsername,
+                dpsTenantName
+        );
+
+        // Fail-fast if credentials missing: provide clear message rather than Playwright error
+        if (dpsUsername == null || dpsUsername.isBlank()) {
+            LoggerUtil.LOGGER.error("[LOGIN] Missing username (user.DPS). Provide via config file or -Duser.DPS=...");
+            throw new IllegalStateException("Missing UI property: user.DPS");
+        }
+        if (dpsPassword == null || dpsPassword.isBlank()) {
+            LoggerUtil.LOGGER.error("[LOGIN] Missing password (pass.DPS). Provide via config file or -Dpass.DPS=...");
+            throw new IllegalStateException("Missing UI property: pass.DPS");
+        }
+
+        LoginPage loginPage = new LoginPage(page);
+
+        loginPage.login(
+                dpsUsername,
+                dpsPassword,
+                dpsTenantName
+        );
+
+        page.waitForLoadState();
+
+        LoggerUtil.LOGGER.info("========== DPS Login Completed ==========");
+    }
+
     public void proLogin() {
         RuntimeException firstFailure;
         try {
@@ -103,11 +144,11 @@ public class LoginBuildingBlock {
             firstFailure = failure;
             LoggerUtil.LOGGER.warn("[LOGIN-RETRY] PRO login failed; retrying once", failure);
         }
+
         try {
             clearProSession();
             page.navigate(ConfigManager.getUIProperty("baseUrl") + "/login",
-                    new Page.NavigateOptions().setWaitUntil(
-                            com.microsoft.playwright.options.WaitUntilState.DOMCONTENTLOADED));
+                    new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
             proLoginAttempt();
         } catch (RuntimeException finalFailure) {
             finalFailure.addSuppressed(firstFailure);
@@ -116,12 +157,14 @@ public class LoginBuildingBlock {
     }
 
     private void proLoginAttempt() {
-        if (UI.PRO.utils.ProCategorySession.owns(page) && authenticatedProPage != null) {
-            if (page != authenticatedProPage || page.isClosed()) {
+        boolean ownsCategorySession = ProCategorySession.owns(page);
+        ProSession session = authenticatedProSession.get();
+        if (ownsCategorySession && session != null) {
+            if (page != session.page() || page.isClosed()) {
                 throw new IllegalStateException("The authenticated PRO suite session is no longer available");
             }
-            page.navigate(proStartUrl);
-            new pages.LandingPage(page).hoverOnNavigationBar();
+            page.navigate(session.startUrl());
+            new LandingPage(page).hoverOnNavigationBar();
             LoggerUtil.LOGGER.info("[PRO-SESSION] Reusing authenticated PRO session");
             return;
         }
@@ -153,13 +196,44 @@ public class LoginBuildingBlock {
         );
 
         page.waitForLoadState();
-        if (UI.PRO.utils.ProCategorySession.owns(page)) {
-            new pages.LandingPage(page).hoverOnNavigationBar();
-            authenticatedProPage = page;
-            proStartUrl = page.url();
+        if (ownsCategorySession) {
+            new LandingPage(page).hoverOnNavigationBar();
+            authenticatedProSession.set(new ProSession(page, page.url()));
         }
 
         LoggerUtil.LOGGER.info("========== Login Completed ==========");
+    }
+
+    public static void logoutProSession() {
+        ProSession session = authenticatedProSession.get();
+        if (session == null) {
+            return;
+        }
+
+        Page sessionPage = session.page();
+        try {
+            if (sessionPage.isClosed()) {
+                throw new IllegalStateException("Cannot log out: the PRO session page was closed");
+            }
+            sessionPage.navigate(session.startUrl());
+            LandingPage landing = new LandingPage(sessionPage);
+            landing.hoverOnNavigationBar();
+            landing.profileMenu("Profile", 10000).click();
+            landing.logoutAction().click();
+            landing.logoutConfirmation().waitFor(new Locator.WaitForOptions().setTimeout(10000));
+            landing.confirmLogout().click();
+            sessionPage.waitForURL(url -> url.contains("/login")
+                            || url.startsWith("https://login.microsoftonline.com/"),
+                    new Page.WaitForURLOptions().setTimeout(30000));
+            LoggerUtil.LOGGER.info("[PRO-SESSION] Logout completed");
+        } catch (RuntimeException failure) {
+            LoggerUtil.LOGGER.error("[PRO-SESSION] Logout failed; browser will still be closed", failure);
+            throw failure;
+        }
+    }
+
+    public static void clearProSession() {
+        authenticatedProSession.remove();
     }
 
     public void login(String tenantOverride) {
