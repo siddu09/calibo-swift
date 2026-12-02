@@ -109,12 +109,18 @@ public class FeaturePage {
                 .byXPath("//button[@type='submit']")
                 .resolve();
     }
+    /** The "Search Features" box on the product's Features tab. */
+    public Locator searchFeaturesInput() {
+        return page.locator("input#search[placeholder='Search Features']");
+    }
+
     public Locator selectFeature(String featureName) {
         return page.getByText(featureName, new Page.GetByTextOptions().setExact(true)).last();
     }
 
     public Locator selectPhase(String phase) {
         return new ResilientLocator(page, "Select Phase")
+                .byXPath("//div[contains(@class,'cursor-pointer')][.//h4[normalize-space(text())='"+phase+"']]")
                 .byXPath("//h4[text()='"+phase+"']")
                 .byXPath("//h3[text()='"+phase+"']")
                 .byText(phase)
