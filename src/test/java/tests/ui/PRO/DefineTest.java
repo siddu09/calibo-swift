@@ -16,7 +16,7 @@ public class DefineTest extends ProBaseUITest {
     private DefineFlows defineFlows;
     private ProExecutionData executionData;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     @Step("Login and initialize Define flows")
     public void setUp() {
         new LoginBuildingBlock(page).proLogin();

@@ -27,7 +27,7 @@ public class ProBaseUITest extends BaseUITest {
     }
 
     @Override
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setup() {
         if (!reuseCategorySession) {
             super.setup();

@@ -18,7 +18,7 @@ public class PortfolioTest extends ProBaseUITest {
     private ProductFlows productFlows;
     private ProExecutionData executionData;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     @Step("Setup: Login and Initialize ProductPortfolioFlows")
     public void setUp(java.lang.reflect.Method testMethod) {
         LoggerUtil.LOGGER.info("[Portfolio test] START {}", testMethod.getName());

@@ -18,7 +18,7 @@ public class ProductTest extends ProBaseUITest {
     private ProExecutionData executionData;
 
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     @Step("Setup: Login and initialize Productflow")
     public void setUp() {
         LoginBuildingBlock loginBuildingBlock = new LoginBuildingBlock(page);

@@ -16,7 +16,7 @@ public class DesignTest extends ProBaseUITest {
     private DesignFlows designFlows;
     private ProExecutionData executionData;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     @Step("Login and initialize Design flows")
     public void setUp() {
         new LoginBuildingBlock(page).proLogin();

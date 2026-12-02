@@ -95,6 +95,27 @@ public class LoginBuildingBlock {
         LoggerUtil.LOGGER.info("========== Login Completed ==========");
     }
     public void proLogin() {
+        RuntimeException firstFailure;
+        try {
+            proLoginAttempt();
+            return;
+        } catch (RuntimeException failure) {
+            firstFailure = failure;
+            LoggerUtil.LOGGER.warn("[LOGIN-RETRY] PRO login failed; retrying once", failure);
+        }
+        try {
+            clearProSession();
+            page.navigate(ConfigManager.getUIProperty("baseUrl") + "/login",
+                    new Page.NavigateOptions().setWaitUntil(
+                            com.microsoft.playwright.options.WaitUntilState.DOMCONTENTLOADED));
+            proLoginAttempt();
+        } catch (RuntimeException finalFailure) {
+            finalFailure.addSuppressed(firstFailure);
+            throw finalFailure;
+        }
+    }
+
+    private void proLoginAttempt() {
         if (UI.PRO.utils.ProCategorySession.owns(page) && authenticatedProPage != null) {
             if (page != authenticatedProPage || page.isClosed()) {
                 throw new IllegalStateException("The authenticated PRO suite session is no longer available");

@@ -16,7 +16,7 @@ public class MaturityAssessmentTest extends ProBaseUITest {
     private MaturityAssessmentFlows maturityAssessmentFlows;
     private ProExecutionData executionData;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     @Step("Login and initialize maturity assessment flows")
     public void setUp() {
         new LoginBuildingBlock(page).proLogin();
