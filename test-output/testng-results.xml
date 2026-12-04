@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="13" total="14" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-02T21:54:40 IST" name="UI Suite" finished-at="2026-12-02T21:57:29 IST" duration-ms="169256">
+    <groups>
+    </groups>
+    <test started-at="2026-12-02T21:54:40 IST" name="UI Automation" finished-at="2026-12-02T21:57:29 IST" duration-ms="169256">
+      <class name="tests.ui.PRO.CustomerDomProbe">
+        <test-method is-config="true" signature="configureCategorySession(org.testng.ITestContext)[pri:0, instance:tests.ui.PRO.CustomerDomProbe@3972a855]" started-at="2026-12-02T21:54:40 IST" name="configureCategorySession" finished-at="2026-12-02T21:54:40 IST" duration-ms="8" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[org.testng.TestRunner@50ab56e2]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- configureCategorySession -->
+        <test-method is-config="true" signature="setup()[pri:0, instance:tests.ui.PRO.CustomerDomProbe@3972a855]" started-at="2026-12-02T21:54:40 IST" name="setup" finished-at="2026-12-02T21:54:45 IST" duration-ms="5560" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.ui.PRO.CustomerDomProbe@3972a855]" started-at="2026-12-02T21:54:45 IST" name="setUp" finished-at="2026-12-02T21:56:09 IST" duration-ms="84162" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="inspectCustomer()[pri:0, instance:tests.ui.PRO.CustomerDomProbe@3972a855]" started-at="2026-12-02T21:56:09 IST" name="inspectCustomer" finished-at="2026-12-02T21:57:15 IST" duration-ms="65416" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- inspectCustomer -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.ui.PRO.CustomerDomProbe@3972a855]" started-at="2026-12-02T21:57:15 IST" name="tearDown" finished-at="2026-12-02T21:57:15 IST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="closeCategorySession()[pri:0, instance:tests.ui.PRO.CustomerDomProbe@3972a855]" started-at="2026-12-02T21:57:15 IST" name="closeCategorySession" finished-at="2026-12-02T21:57:29 IST" duration-ms="14046" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeCategorySession -->
+      </class> <!-- tests.ui.PRO.CustomerDomProbe -->
+    </test> <!-- UI Automation -->
+  </suite> <!-- UI Suite -->
+</testng-results>

@@ -21,6 +21,7 @@ public class FeatureFlows {
     private final Page page;
     private final ProExecutionData executionData;
     private final ProductFlows productFlows;
+    private String releaseFeaturesUrl;
 
 
     public FeatureFlows(
@@ -154,6 +155,147 @@ public class FeatureFlows {
     }
 
 
+    @Step("Create a fresh product and feature, add a customer tag and verify persistence")
+    public void validateUserCanAddTagsWithoutEditing(UI.PRO.datahelper.FeatureScenarioData data) {
+        createNewFeatureWithMandatoryFields(data);
+        featureBuildingBlock.addCustomerTagWithoutEditing(data);
+        FeatureValidation.validateCustomerTag(page, data);
+        page.reload();
+        productBuildingBlock.openProduct(executionData.getPrimaryProduct().getProductName(), data.getProduct());
+        productBuildingBlock.navigateToFeatureTab();
+        featureBuildingBlock.viewFeatureDetails();
+        FeatureValidation.validateCustomerTag(page, data);
+    }
+
+    @Step("Create a Feature and verify an added comment on its details page")
+    public void validateUserCanAddCommentsOnFeatureDetailsPage(UI.PRO.datahelper.FeatureScenarioData data) {
+        createNewFeatureWithMandatoryFields(data);
+        featureBuildingBlock.addCommentOnFeatureDetails(data);
+        FeatureValidation.validateAddedFeatureComment(page, data);
+    }
+
+    @Step("Add product-allocated teams and members inline on Feature details")
+    public void validateUserCanAddTeamsAndMembersWithoutEditingFeature(UI.PRO.datahelper.FeatureScenarioData data) {
+        ProductData allocations = testdatamanager.pro.ProTestData.getProduct(data.getProductAllocationScenario());
+        productFlows.addTeamsToProductForFeature(allocations);
+        productBuildingBlock.navigateToFeatureTab();
+        com.microsoft.playwright.Response created = page.waitForResponse(response ->
+                        "POST".equals(response.request().method())
+                                && java.net.URI.create(response.url()).getPath().equals(constants.ApiEndpoints.ApiEndpints.FEATURE),
+                () -> createFeatureWithMandatoryFields(data.getFeature()));
+        featureBuildingBlock.recordCreatedFeatureIdentifiers(data, created);
+        featureBuildingBlock.viewFeatureDetails();
+        featureBuildingBlock.addTeamsAndMembersInline(data, allocations);
+        FeatureValidation.validateInlineTeamsAndMembers(page, data, allocations);
+    }
+
+    @Step("Create Feature with an image in Acceptance Criteria and view its saved image")
+    public void createNewFeatureWithImageInRichTextCustomField(UI.PRO.datahelper.FeatureScenarioData data) {
+        productFlows.createPrivateProductForFeature(data.getProduct());
+        productBuildingBlock.openProduct(executionData.getPrimaryProduct().getProductName(), data.getProduct());
+        productBuildingBlock.navigateToFeatureTab();
+        com.microsoft.playwright.Response created = page.waitForResponse(response ->
+                        "POST".equals(response.request().method())
+                                && java.net.URI.create(response.url()).getPath().equals(
+                                constants.ApiEndpoints.ApiEndpints.FEATURE),
+                () -> featureBuildingBlock.createFeatureWithRichTextImage(data));
+        featureBuildingBlock.recordCreatedFeatureIdentifiers(data, created);
+        featureBuildingBlock.skipOrAddFeatureAdditionalDetails(data.getSkipAdditionalDetails());
+        featureBuildingBlock.viewFeatureDetails();
+        featureBuildingBlock.openFullFeatureDetails();
+        FeatureValidation.validateRichTextImageVisible(page, data);
+    }
+
+    @Step("Create Feature with formatted Acceptance Criteria and verify saved formatting")
+    public void createNewFeatureWithTextFormattingInRichTextCustomField(UI.PRO.datahelper.FeatureScenarioData data) {
+        productFlows.createPrivateProductForFeature(data.getProduct());
+        productBuildingBlock.openProduct(executionData.getPrimaryProduct().getProductName(), data.getProduct());
+        productBuildingBlock.navigateToFeatureTab();
+        com.microsoft.playwright.Response created = page.waitForResponse(response ->
+                        "POST".equals(response.request().method())
+                                && java.net.URI.create(response.url()).getPath().equals(
+                                constants.ApiEndpoints.ApiEndpints.FEATURE),
+                () -> featureBuildingBlock.createFeatureWithFormattedRichText(data));
+        featureBuildingBlock.recordCreatedFeatureIdentifiers(data, created);
+        featureBuildingBlock.skipOrAddFeatureAdditionalDetails(data.getSkipAdditionalDetails());
+        featureBuildingBlock.viewFeatureDetails();
+        featureBuildingBlock.openFullFeatureDetails();
+        FeatureValidation.validateRichTextFormatting(page, data);
+    }
+
+    @Step("Create Feature with aligned Acceptance Criteria and verify saved alignment")
+    public void createNewFeatureWithTextAlignmentOptionsInRichTextCustomField(UI.PRO.datahelper.FeatureScenarioData data) {
+        productFlows.createPrivateProductForFeature(data.getProduct());
+        productBuildingBlock.openProduct(executionData.getPrimaryProduct().getProductName(), data.getProduct());
+        productBuildingBlock.navigateToFeatureTab();
+        com.microsoft.playwright.Response created = page.waitForResponse(response ->
+                        "POST".equals(response.request().method())
+                                && java.net.URI.create(response.url()).getPath().equals(
+                                constants.ApiEndpoints.ApiEndpints.FEATURE),
+                () -> featureBuildingBlock.createFeatureWithAlignedRichText(data));
+        featureBuildingBlock.recordCreatedFeatureIdentifiers(data, created);
+        featureBuildingBlock.skipOrAddFeatureAdditionalDetails(data.getSkipAdditionalDetails());
+        featureBuildingBlock.viewFeatureDetails();
+        featureBuildingBlock.openFullFeatureDetails();
+        FeatureValidation.validateRichTextAlignment(page, data);
+    }
+
+    @Step("Create Feature with Acceptance Criteria code block and verify saved code")
+    public void createNewFeatureWithCodeBlockInRichTextCustomField(UI.PRO.datahelper.FeatureScenarioData data) {
+        productFlows.createPrivateProductForFeature(data.getProduct());
+        productBuildingBlock.openProduct(executionData.getPrimaryProduct().getProductName(), data.getProduct());
+        productBuildingBlock.navigateToFeatureTab();
+        com.microsoft.playwright.Response created = page.waitForResponse(response ->
+                        "POST".equals(response.request().method())
+                                && java.net.URI.create(response.url()).getPath().equals(
+                                constants.ApiEndpoints.ApiEndpints.FEATURE),
+                () -> featureBuildingBlock.createFeatureWithCodeBlock(data));
+        featureBuildingBlock.recordCreatedFeatureIdentifiers(data, created);
+        featureBuildingBlock.skipOrAddFeatureAdditionalDetails(data.getSkipAdditionalDetails());
+        featureBuildingBlock.viewFeatureDetails();
+        featureBuildingBlock.openFullFeatureDetails();
+        FeatureValidation.validateRichTextCodeBlock(page, data);
+    }
+
+    @Step("Create Feature with Acceptance Criteria Undo and Redo and verify saved text")
+    public void createNewFeatureWithUndoRedoInRichTextCustomField(UI.PRO.datahelper.FeatureScenarioData data) {
+        productFlows.createPrivateProductForFeature(data.getProduct());
+        productBuildingBlock.openProduct(executionData.getPrimaryProduct().getProductName(), data.getProduct());
+        productBuildingBlock.navigateToFeatureTab();
+        com.microsoft.playwright.Response created = page.waitForResponse(response ->
+                        "POST".equals(response.request().method())
+                                && java.net.URI.create(response.url()).getPath().equals(
+                                constants.ApiEndpoints.ApiEndpints.FEATURE),
+                () -> featureBuildingBlock.createFeatureWithUndoRedo(data));
+        featureBuildingBlock.recordCreatedFeatureIdentifiers(data, created);
+        featureBuildingBlock.skipOrAddFeatureAdditionalDetails(data.getSkipAdditionalDetails());
+        featureBuildingBlock.viewFeatureDetails();
+        featureBuildingBlock.openFullFeatureDetails();
+        FeatureValidation.validateSavedUndoRedoText(page, data);
+    }
+
+    @Step("Create Feature with Acceptance Criteria table operations and remove the saved table")
+    public void createNewFeatureWithTableOperationsInRichTextCustomField(UI.PRO.datahelper.FeatureScenarioData data) {
+        productFlows.createPrivateProductForFeature(data.getProduct());
+        productBuildingBlock.openProduct(executionData.getPrimaryProduct().getProductName(), data.getProduct());
+        productBuildingBlock.navigateToFeatureTab();
+        com.microsoft.playwright.Response created = page.waitForResponse(response ->
+                        "POST".equals(response.request().method())
+                                && java.net.URI.create(response.url()).getPath().equals(
+                                constants.ApiEndpoints.ApiEndpints.FEATURE),
+                () -> featureBuildingBlock.createFeatureWithRichTextTable(data));
+        featureBuildingBlock.recordCreatedFeatureIdentifiers(data, created);
+        featureBuildingBlock.skipOrAddFeatureAdditionalDetails(data.getSkipAdditionalDetails());
+        featureBuildingBlock.viewFeatureDetails();
+        featureBuildingBlock.openFullFeatureDetails();
+        FeatureValidation.validateRichTextTable(page, data);
+        openRecordedFeatureEditor(data);
+        featureBuildingBlock.removeRichTextTable(data);
+        openRecordedFeatureEditor(data);
+        featureBuildingBlock.featureEditTab("Custom Fields");
+        FeatureValidation.validateRichTextTableRemoved(page, data);
+    }
+
     @Step("Create a new product and feature with mandatory fields")
     public void createNewFeatureWithMandatoryFields(UI.PRO.datahelper.FeatureScenarioData data) {
         productFlows.createPrivateProductForFeature(data.getProduct());
@@ -167,6 +309,44 @@ public class FeatureFlows {
         featureBuildingBlock.skipOrAddFeatureAdditionalDetails(data.getSkipAdditionalDetails());
         viewFeatureDetails(data.getFeature());
         featureBuildingBlock.recordCreatedFeatureIdentifiers(data, created);
+    }
+
+    @Step("Create a new feature from a linked release and validate its saved details")
+    public void createNewFeatureUnderRelease(UI.PRO.datahelper.FeatureScenarioData data) {
+        new UI.PRO.ReleaseTrain.Flows.ReleaseTrainFlows(page, executionData)
+                .addProductToRelease(productFlows);
+        com.microsoft.playwright.Response created = page.waitForResponse(response ->
+                        "POST".equals(response.request().method())
+                                && java.net.URI.create(response.url()).getPath().equals(
+                                constants.ApiEndpoints.ApiEndpints.FEATURE),
+                () -> featureBuildingBlock.createFeatureUnderRelease(data));
+        featureBuildingBlock.recordCreatedFeatureIdentifiers(data, created);
+        featureBuildingBlock.skipOrAddFeatureAdditionalDetails(data.getSkipAdditionalDetails());
+        releaseFeaturesUrl = page.url();
+        page.reload();
+        new pages.PRO.ReleaseTrain.ReleaseFeaturePage(page).featuresTab().click();
+        viewFeatureDetails(data.getFeature());
+        FeatureValidation.validateDefineOnlyDetails(page, data);
+        utils.LoggerUtil.LOGGER.info("[FEATURE-RELEASE] Verified feature={} id={} under release={} at {}",
+                featureBuildingBlock.featureName, executionData.getFeatureId(),
+                executionData.getReleaseName(), releaseFeaturesUrl);
+    }
+
+    @Step("Delete the release-created feature and its product")
+    public void deleteReleaseFeatureScenarioResources(UI.PRO.datahelper.FeatureScenarioData data) {
+        page.navigate(releaseFeaturesUrl);
+        var releasePage = new pages.PRO.ReleaseTrain.ReleaseFeaturePage(page);
+        releasePage.featuresTab().click();
+        featureBuildingBlock.viewFeatureDetails();
+        deleteFeature(data.getProduct());
+        page.navigate(releaseFeaturesUrl);
+        releasePage.featuresTab().click();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                page.getByText(featureBuildingBlock.featureName,
+                        new Page.GetByTextOptions().setExact(true))).hasCount(0);
+        productBuildingBlock.openProduct(executionData.getPrimaryProduct().getProductName(), data.getProduct());
+        productFlows.deleteProduct(data.getProduct());
+        productBuildingBlock.validateRecordedProductDeleted(data.getProduct());
     }
 
     @Step("Delete the created feature followed by its product")
@@ -202,6 +382,19 @@ public class FeatureFlows {
         featureBuildingBlock.skipOrAddFeatureAdditionalDetails(data.getSkipAdditionalDetails());
     }
 
+
+    @Step("Create Feature with all fields and open its documentation URL")
+    public void validateUserCanNavigateToAddedUrlOnFeatureDetailsPage(UI.PRO.datahelper.FeatureScenarioData data) {
+        createNewFeatureWithAllFields(data);
+        productBuildingBlock.openProduct(executionData.getPrimaryProduct().getProductName(), data.getProduct());
+        productBuildingBlock.navigateToFeatureTab();
+        featureBuildingBlock.viewFeatureDetails();
+        String[] documentation = data.getAdditionalDetails().getCustomFields()
+                .get("Feature Documentation URL").getValue().split("\\|\\|", 2);
+        com.microsoft.playwright.Page opened = featureBuildingBlock.openDocumentationLink(documentation[0].trim());
+        FeatureValidation.validateDocumentationNavigation(opened, documentation[1].trim());
+        opened.close();
+    }
 
     @Step("Create a new Feature with all fields and a KPI")
     public void createNewFeatureWithAllFields(UI.PRO.datahelper.FeatureScenarioData data) {

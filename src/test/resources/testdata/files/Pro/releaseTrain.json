@@ -306,12 +306,12 @@
     }
   },
   "AddProductToRelease" : {
-    "releaseTrainName" : "Digital_20261123_124949_723",
-    "releaseName" : "Digital Platform Hotfix_20261123_124959_258",
+    "releaseTrainName" : "Digital_20261202_212742_619",
+    "releaseName" : "Digital Platform Hotfix_20261202_212751_766",
     "releaseVersion" : "",
     "releaseId" : "",
     "portfolioName" : "AutomationPortfolio_20260921_1747",
-    "productName" : "Automation Private Release Product_20261123_125015_866",
+    "productName" : "Automation Private Release Product_20261202_212800_919",
     "productsTab" : "Products",
     "expectedProductCount" : 1,
     "validationMessages" : {

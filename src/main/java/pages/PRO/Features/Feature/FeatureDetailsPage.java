@@ -12,6 +12,36 @@ public class FeatureDetailsPage {
         this.page = page;
     }
 
+    public Locator commentInput(String placeholder) {
+        return new ResilientLocator(page, "Feature comment input")
+                .byPlaceholder(placeholder)
+                .byCss("[data-tour='reactour__release-comment'] input[type='text']")
+                .byCss(".comments-common-block input.form-control")
+                .byXPath("//div[contains(@class,'comments-common-block')]//input[@autocomplete='off']")
+                .custom("Textbox in comments card", () -> page.locator(".comments-common-block").getByRole(AriaRole.TEXTBOX))
+                .resolve();
+    }
+
+    public Locator submitComment(String label) {
+        return new ResilientLocator(page, "Submit Feature comment")
+                .byRole(AriaRole.BUTTON, label)
+                .byCss("[data-tour='reactour__release-comment'] button[type='button']")
+                .byCss(".comments-common-block .float-right button")
+                .custom("Button in comments card", () -> page.locator(".comments-common-block")
+                        .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(label).setExact(true)))
+                .byXPath("//div[contains(@class,'comments-common-block')]//button[normalize-space()='" + label + "']")
+                .resolve();
+    }
+
+    public Locator addedComment(String text) {
+        return page.getByText(text, new Page.GetByTextOptions().setExact(true));
+    }
+
+    public Locator viewMoreDetails() {
+        return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
+                .setName("View More Details").setExact(true));
+    }
+
     public Locator fetchFeatureName() {
 
         return new ResilientLocator(

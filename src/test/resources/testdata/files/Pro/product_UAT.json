@@ -869,5 +869,26 @@
       "Develop",
       "Deploy"
     ]
-  }
+  },
+  "addTeamsToProductForFeature" : {
+    "title": "Automation Private Team Allocation Product",
+    "publicProduct": false,
+    "teamsTab": "Teams",
+    "allocationRoleLabel": "Role",
+    "addMemberTeamButton": "Add Member/Team",
+    "addAllocationButton": "Add",
+    "allocations": [
+        {
+            "category": "Teams",
+            "name": "Product Engineering Team",
+            "startDate": "01-Jan-2026",
+            "endDate": "31-Dec-2027",
+            "allocation": "75",
+            "comments": "Allocate the Product Engineering Team to deliver product development and release milestones.",
+            "expectedAllocation": "75 %",
+            "expectedPeriod": "Jan 01, 2026 - Dec 31, 2027",
+            "successMessage": "Member or team added successfully."
+        }
+    ]
+}
 }

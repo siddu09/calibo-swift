@@ -40,6 +40,38 @@ public class FeatureBuildingBlock {
         this.featurePage = featurePage;
     }
 
+    @Step("Add customer tag directly on feature details")
+    public void addCustomerTagWithoutEditing(UI.PRO.datahelper.FeatureScenarioData data) {
+        var customerPage = new pages.PRO.Features.Feature.FeatureCustomerPage(page);
+        customerPage.editCustomer(data.getCustomerLabel()).click();
+        var input = customerPage.customerInput(data.getCustomerLabel());
+        input.fill(data.getCustomerTag());
+        input.press("Enter");
+        customerPage.saveCustomer(data.getCustomerLabel()).click();
+        assertThat(customerPage.editCustomer(data.getCustomerLabel())).isVisible();
+    }
+
+    @Step("Open the linked release and create a feature with four phase choices")
+    public void createFeatureUnderRelease(UI.PRO.datahelper.FeatureScenarioData data) {
+        var releasePage = new pages.PRO.ReleaseTrain.ProductReleasePage(page);
+        releasePage.release(executionData.getReleaseName()).click();
+        var form = new pages.PRO.ReleaseTrain.ReleaseFeaturePage(page);
+        form.featuresTab().click();
+        form.addNewFeature().click();
+        FeatureValidation.validateReleaseFeaturePhases(page, data);
+        for (String phase : data.getFeature().getPhases()) {
+            if (!"Deploy".equals(phase)) form.phaseCard(phase).click();
+        }
+        featureName = CommonMethods.generateUniqueTitle(data.getFeature().getTitle());
+        Allure.parameter("Feature name", featureName);
+        form.title().fill(featureName);
+        form.description().fill(data.getFeature().getDescription());
+        form.selectFeatureStatus(data.getFeature().getStatus());
+        form.create().click();
+        CommonMethods.waitForLoaderToDisappear(page);
+        storeFeatureExecutionData(featureName);
+    }
+
     @Step("Select feature phases: {phases}")
     public void selectPhases(List<String> phases) {
 
@@ -67,6 +99,156 @@ public class FeatureBuildingBlock {
                         );
             }
         }
+    }
+
+    @Step("Create feature with uploaded Acceptance Criteria image")
+    public void createFeatureWithRichTextImage(UI.PRO.datahelper.FeatureScenarioData data) {
+        featurePage.addNewFeature().click();
+        selectPhases(data.getFeature().getPhases());
+        featureName = CommonMethods.generateUniqueTitle(data.getFeature().getTitle());
+        Allure.parameter("Feature name", featureName);
+        featurePage.title().fill(featureName);
+        featurePage.description().fill(data.getFeature().getDescription());
+        featurePage.selectFeatureStatus(data.getFeature().getStatus());
+        var richText = new pages.PRO.Features.Feature.FeatureRichTextPage(page);
+        page.waitForFileChooser(() -> richText.imageButton(data.getRichTextFieldLabel()).click())
+                .setFiles(java.nio.file.Path.of(data.getRichTextImagePath()));
+        richText.editorImage(data.getRichTextFieldLabel()).waitFor();
+        featurePage.create().click();
+        CommonMethods.waitForLoaderToDisappear(page);
+        storeFeatureExecutionData(featureName);
+    }
+
+    @Step("Create feature with Acceptance Criteria table")
+    public void createFeatureWithRichTextTable(UI.PRO.datahelper.FeatureScenarioData data) {
+        featurePage.addNewFeature().click();
+        selectPhases(data.getFeature().getPhases());
+        featureName = CommonMethods.generateUniqueTitle(data.getFeature().getTitle());
+        Allure.parameter("Feature name", featureName);
+        featurePage.title().fill(featureName);
+        featurePage.description().fill(data.getFeature().getDescription());
+        featurePage.selectFeatureStatus(data.getFeature().getStatus());
+        addRichTextTable(data);
+        featurePage.create().click();
+        CommonMethods.waitForLoaderToDisappear(page);
+        storeFeatureExecutionData(featureName);
+    }
+
+    @Step("Create feature with bold, italic, underline and strikethrough Acceptance Criteria")
+    public void createFeatureWithFormattedRichText(UI.PRO.datahelper.FeatureScenarioData data) {
+        featurePage.addNewFeature().click();
+        selectPhases(data.getFeature().getPhases());
+        featureName = CommonMethods.generateUniqueTitle(data.getFeature().getTitle());
+        Allure.parameter("Feature name", featureName);
+        featurePage.title().fill(featureName);
+        featurePage.description().fill(data.getFeature().getDescription());
+        featurePage.selectFeatureStatus(data.getFeature().getStatus());
+        var rich = new pages.PRO.Features.Feature.FeatureRichTextPage(page);
+        var editor = rich.richEditor(data.getRichTextFieldLabel()).locator(".tiptap");
+        editor.click();
+        data.getFormattedTexts().forEach((format, text) -> {
+            rich.formatButton(data.getRichTextFieldLabel(), format).click();
+            page.keyboard().insertText(text);
+            rich.formatButton(data.getRichTextFieldLabel(), format).click();
+            editor.press("Enter");
+        });
+        featurePage.create().click();
+        CommonMethods.waitForLoaderToDisappear(page);
+        storeFeatureExecutionData(featureName);
+    }
+
+    @Step("Create feature with right, center, left and justified Acceptance Criteria")
+    public void createFeatureWithAlignedRichText(UI.PRO.datahelper.FeatureScenarioData data) {
+        featurePage.addNewFeature().click();
+        selectPhases(data.getFeature().getPhases());
+        featureName = CommonMethods.generateUniqueTitle(data.getFeature().getTitle());
+        Allure.parameter("Feature name", featureName);
+        featurePage.title().fill(featureName);
+        featurePage.description().fill(data.getFeature().getDescription());
+        featurePage.selectFeatureStatus(data.getFeature().getStatus());
+        var rich = new pages.PRO.Features.Feature.FeatureRichTextPage(page);
+        var editor = rich.richEditor(data.getRichTextFieldLabel()).locator(".tiptap");
+        editor.click();
+        data.getAlignedTexts().forEach((format, text) -> {
+            page.keyboard().insertText(text);
+            rich.alignmentButton(data.getRichTextFieldLabel(), format).click();
+            editor.press("Enter");
+        });
+        featurePage.create().click();
+        CommonMethods.waitForLoaderToDisappear(page);
+        storeFeatureExecutionData(featureName);
+    }
+
+    @Step("Create feature with Acceptance Criteria code block")
+    public void createFeatureWithCodeBlock(UI.PRO.datahelper.FeatureScenarioData data) {
+        featurePage.addNewFeature().click();
+        selectPhases(data.getFeature().getPhases());
+        featureName = CommonMethods.generateUniqueTitle(data.getFeature().getTitle());
+        Allure.parameter("Feature name", featureName);
+        featurePage.title().fill(featureName);
+        featurePage.description().fill(data.getFeature().getDescription());
+        featurePage.selectFeatureStatus(data.getFeature().getStatus());
+        var rich = new pages.PRO.Features.Feature.FeatureRichTextPage(page);
+        var editor = rich.richEditor(data.getRichTextFieldLabel()).locator(".tiptap");
+        editor.click();
+        page.keyboard().insertText(data.getCodeBlockText());
+        rich.codeBlockButton(data.getRichTextFieldLabel()).click();
+        featurePage.create().click();
+        CommonMethods.waitForLoaderToDisappear(page);
+        storeFeatureExecutionData(featureName);
+    }
+
+    @Step("Create feature after verifying Acceptance Criteria Undo and Redo")
+    public void createFeatureWithUndoRedo(UI.PRO.datahelper.FeatureScenarioData data) {
+        featurePage.addNewFeature().click();
+        selectPhases(data.getFeature().getPhases());
+        featureName = CommonMethods.generateUniqueTitle(data.getFeature().getTitle());
+        Allure.parameter("Feature name", featureName);
+        featurePage.title().fill(featureName);
+        featurePage.description().fill(data.getFeature().getDescription());
+        featurePage.selectFeatureStatus(data.getFeature().getStatus());
+        var rich = new pages.PRO.Features.Feature.FeatureRichTextPage(page);
+        var editor = rich.richEditor(data.getRichTextFieldLabel()).locator(".tiptap");
+        editor.click();
+        page.keyboard().insertText(data.getUndoRedoText());
+        FeatureValidation.validateUndoRedoEditorText(page, data, data.getUndoRedoText());
+        rich.historyButton(data.getRichTextFieldLabel(), "Undo").click();
+        FeatureValidation.validateUndoRedoEditorText(page, data, "");
+        rich.historyButton(data.getRichTextFieldLabel(), "Redo").click();
+        FeatureValidation.validateUndoRedoEditorText(page, data, data.getUndoRedoText());
+        featurePage.create().click();
+        CommonMethods.waitForLoaderToDisappear(page);
+        storeFeatureExecutionData(featureName);
+    }
+
+    @Step("Add Acceptance Criteria table, an extra row and column, and sample cell text")
+    public void addRichTextTable(UI.PRO.datahelper.FeatureScenarioData data) {
+        var rich = new pages.PRO.Features.Feature.FeatureRichTextPage(page);
+        String label = data.getRichTextFieldLabel();
+        var content = rich.richEditor(label).locator(".tiptap");
+        content.click();
+        rich.tableTool(label, "Table").click();
+        rich.tableCells(label).first().click();
+        rich.tableTool(label, "Add Row").click();
+        rich.tableCells(label).first().click();
+        rich.tableTool(label, "Add Column").click();
+        var cells = rich.tableCells(label);
+        for (int i = 0; i < cells.count(); i++) {
+            cells.nth(i).click();
+            page.keyboard().type(data.getTableCellPrefix() + " " + (i + 1));
+        }
+    }
+
+    @Step("Remove the Acceptance Criteria table using its toolbar button and save")
+    public void removeRichTextTable(UI.PRO.datahelper.FeatureScenarioData data) {
+        featureEditTab("Custom Fields");
+        var rich = new pages.PRO.Features.Feature.FeatureRichTextPage(page);
+        rich.tableCells(data.getRichTextFieldLabel()).filter(new com.microsoft.playwright.Locator.FilterOptions()
+                .setHasText(data.getTableCellPrefix() + " 1")).first().click();
+        rich.tableTool(data.getRichTextFieldLabel(), "Remove Table").click();
+        assertThat(rich.editorTable(data.getRichTextFieldLabel())).hasCount(0);
+        new pages.PRO.Features.Feature.FeatureAdditionalDetailsPage(page).saveButton().click();
+        CommonMethods.waitForLoaderToDisappear(page);
     }
 
     @Step("Create feature")
@@ -178,6 +360,41 @@ public class FeatureBuildingBlock {
         CommonMethods.waitForLoaderToDisappear(page);
         featurePage.selectFeature(name)
                 .waitFor(new com.microsoft.playwright.Locator.WaitForOptions().setTimeout(30000));
+    }
+
+    @Step("Select allocated teams and members without opening the Feature editor")
+    public void addTeamsAndMembersInline(UI.PRO.datahelper.FeatureScenarioData data, ProductData allocations) {
+        var inline = new pages.PRO.Features.Feature.FeatureTeamsPage(page);
+        new FeatureDetailsPage(page).viewMoreDetails().click();
+        for (var allocation : allocations.getAllocations()) {
+            inline.search(data.getTeamsAndMembersLabel()).fill(allocation.getName());
+            inline.option(allocation.getName()).click();
+            inline.search(data.getTeamsAndMembersLabel()).fill("");
+            assertThat(inline.selected(data.getTeamsAndMembersLabel(), allocation.getName()))
+                    .isVisible(new com.microsoft.playwright.assertions.LocatorAssertions.IsVisibleOptions().setTimeout(30000));
+        }
+
+    }
+
+    @Step("Add a comment on Feature details")
+    public void addCommentOnFeatureDetails(UI.PRO.datahelper.FeatureScenarioData data) {
+        var details = new FeatureDetailsPage(page);
+        details.viewMoreDetails().click();
+        details.commentInput(data.getCommentPlaceholder()).fill(data.getComment());
+        details.submitComment(data.getCommentButton()).click();
+    }
+
+    @Step("Click Feature documentation link")
+    public Page openDocumentationLink(String text) {
+        new FeatureDetailsPage(page).viewMoreDetails().click();
+        return page.waitForPopup(() -> new pages.PRO.Product.ProductDetailsPage(page)
+                .documentationLink(text).click());
+    }
+
+    @Step("Open full Feature details")
+    public void openFullFeatureDetails() {
+        new FeatureDetailsPage(page).viewMoreDetails().click();
+        CommonMethods.waitForLoaderToDisappear(page);
     }
 
     @Step("View feature details")

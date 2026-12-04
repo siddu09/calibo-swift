@@ -144,6 +144,16 @@ public class ProductFlows {
         }
     }
 
+    @Step("Add teams to a private product for feature verification")
+    public void addTeamsToProductForFeature(ProductData data) {
+        createPrivateProductWithMandatoryFields(data);
+        productBuildingBlock.navigateToTeamsTab(data);
+        for (ProductAllocationData allocation : data.getAllocations()) {
+            productBuildingBlock.addProductAllocation(data, allocation);
+            ProductValidation.validateProductAllocation(page, allocation);
+        }
+    }
+
     @Step("Create public product with all fields")
     public void createPublicProductWithAllFields() {
         createPublicProductWithAllFields(ProTestData.getProduct("createPublicProduct"));

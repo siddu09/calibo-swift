@@ -5,6 +5,20 @@ import lombok.Data;
 @Data
 public class FeatureScenarioData {
     private java.util.List<String> mandatoryMessages;
+    private String teamsAndMembersLabel;
+    private String productAllocationScenario;
+    private java.util.LinkedHashMap<String, String> alignedTexts;
+    private java.util.LinkedHashMap<String, String> formattedTexts;
+    private String undoRedoText;
+    private String codeBlockText;
+    private String tableCellPrefix;
+    private String richTextFieldLabel;
+    private String richTextImagePath;
+    private String comment;
+    private String commentButton;
+    private String commentPlaceholder;
+    private String customerLabel;
+    private String customerTag;
     private String expectedPriority;
     private java.util.List<String> availablePhases;
     private ProductData product;

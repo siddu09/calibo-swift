@@ -148,4 +148,116 @@ public class FeatureTest extends ProBaseUITest {
         featureFlows.deleteFeatureScenarioResources(data);
         LoggerUtil.LOGGER.info("[FEATURE-TEST] Completed deleteFeature");
     }
+    @Step("Create a new feature under a release")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_FEATURE})
+    public void createNewFeatureUnderRelease() {
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Starting createNewFeatureUnderRelease");
+        FeatureScenarioData data = FeatureTestData.getScenario(FeatureTestData.CREATE_NEW_FEATURE_UNDER_RELEASE);
+        featureFlows.createNewFeatureUnderRelease(data);
+        ProExecutionResultWriter.write(data, FeatureTestData.CREATE_NEW_FEATURE_UNDER_RELEASE, executionData);
+        featureFlows.deleteReleaseFeatureScenarioResources(data);
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Completed createNewFeatureUnderRelease");
+    }
+    @Step("Validate that user can add tags without editing")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_FEATURE})
+    public void validateUserCanAddTagsWithoutEditing() {
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Starting validateUserCanAddTagsWithoutEditing");
+        FeatureScenarioData data = FeatureTestData.getScenario(FeatureTestData.VALIDATE_USER_CAN_ADD_TAGS_WITHOUT_EDITING);
+        featureFlows.validateUserCanAddTagsWithoutEditing(data);
+        ProExecutionResultWriter.write(data, FeatureTestData.VALIDATE_USER_CAN_ADD_TAGS_WITHOUT_EDITING, executionData);
+        featureFlows.deleteFeatureScenarioResources(data);
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Completed validateUserCanAddTagsWithoutEditing");
+    }
+    @Step("Validate documentation URL opens from Feature details")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_FEATURE})
+    public void validateUserCanNavigateToAddedUrlOnFeatureDetailsPage() {
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Starting validateUserCanNavigateToAddedUrlOnFeatureDetailsPage");
+        FeatureScenarioData data = FeatureTestData.getScenario(FeatureTestData.VALIDATE_USER_CAN_NAVIGATE_TO_ADDED_URL_ON_FEATURE_DETAILS_PAGE);
+        featureFlows.validateUserCanNavigateToAddedUrlOnFeatureDetailsPage(data);
+        ProExecutionResultWriter.write(data, FeatureTestData.VALIDATE_USER_CAN_NAVIGATE_TO_ADDED_URL_ON_FEATURE_DETAILS_PAGE, executionData);
+        featureFlows.deleteFeatureScenarioResources(data);
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Completed validateUserCanNavigateToAddedUrlOnFeatureDetailsPage");
+    }
+    @Step("Validate that user can add comments on Feature details page")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_FEATURE})
+    public void validateUserCanAddCommentsOnFeatureDetailsPage() {
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Starting validateUserCanAddCommentsOnFeatureDetailsPage");
+        FeatureScenarioData data = FeatureTestData.getScenario(FeatureTestData.VALIDATE_USER_CAN_ADD_COMMENTS_ON_FEATURE_DETAILS_PAGE);
+        featureFlows.validateUserCanAddCommentsOnFeatureDetailsPage(data);
+        ProExecutionResultWriter.write(data, FeatureTestData.VALIDATE_USER_CAN_ADD_COMMENTS_ON_FEATURE_DETAILS_PAGE, executionData);
+        featureFlows.deleteFeatureScenarioResources(data);
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Completed validateUserCanAddCommentsOnFeatureDetailsPage");
+    }
+    @Step("Validate that user can add teams and members without editing feature")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_FEATURE})
+    public void validateUserCanAddTeamsAndMembersWithoutEditingFeature() {
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Starting validateUserCanAddTeamsAndMembersWithoutEditingFeature");
+        FeatureScenarioData data = FeatureTestData.getScenario(FeatureTestData.VALIDATE_USER_CAN_ADD_TEAMS_AND_MEMBERS_WITHOUT_EDITING_FEATURE);
+        featureFlows.validateUserCanAddTeamsAndMembersWithoutEditingFeature(data);
+        ProExecutionResultWriter.write(data, FeatureTestData.VALIDATE_USER_CAN_ADD_TEAMS_AND_MEMBERS_WITHOUT_EDITING_FEATURE, executionData);
+        featureFlows.deleteFeatureScenarioResources(data);
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Completed validateUserCanAddTeamsAndMembersWithoutEditingFeature");
+    }
+    @Step("Create a new feature with image in rich text custom field")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_FEATURE})
+    public void createNewFeatureWithImageInRichTextCustomField() {
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Starting createNewFeatureWithImageInRichTextCustomField");
+        FeatureScenarioData data = FeatureTestData.getScenario(FeatureTestData.CREATE_NEW_FEATURE_WITH_IMAGE_IN_RICH_TEXT_CUSTOM_FIELD);
+        featureFlows.createNewFeatureWithImageInRichTextCustomField(data);
+        ProExecutionResultWriter.write(data, FeatureTestData.CREATE_NEW_FEATURE_WITH_IMAGE_IN_RICH_TEXT_CUSTOM_FIELD, executionData);
+        featureFlows.deleteFeatureScenarioResources(data);
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Completed createNewFeatureWithImageInRichTextCustomField");
+    }
+
+    @Step("Create Feature with table operations in rich text, verify details, then edit and remove table")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_FEATURE})
+    public void createNewFeatureWithTableOperationsInRichTextCustomField() {
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Starting createNewFeatureWithTableOperationsInRichTextCustomField");
+        FeatureScenarioData data = FeatureTestData.getScenario(FeatureTestData.CREATE_NEW_FEATURE_WITH_TABLE_OPERATIONS_IN_RICH_TEXT_CUSTOM_FIELD);
+        featureFlows.createNewFeatureWithTableOperationsInRichTextCustomField(data);
+        ProExecutionResultWriter.write(data, FeatureTestData.CREATE_NEW_FEATURE_WITH_TABLE_OPERATIONS_IN_RICH_TEXT_CUSTOM_FIELD, executionData);
+        featureFlows.deleteFeatureScenarioResources(data);
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Completed createNewFeatureWithTableOperationsInRichTextCustomField");
+    }
+    @Step("Create Feature with bold, italic, underline and strikethrough rich text and verify saved formatting")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_FEATURE})
+    public void createNewFeatureWithTextFormattingInRichTextCustomField() {
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Starting createNewFeatureWithTextFormattingInRichTextCustomField");
+        FeatureScenarioData data = FeatureTestData.getScenario(FeatureTestData.CREATE_NEW_FEATURE_WITH_TEXT_FORMATTING_IN_RICH_TEXT_CUSTOM_FIELD);
+        featureFlows.createNewFeatureWithTextFormattingInRichTextCustomField(data);
+        ProExecutionResultWriter.write(data, FeatureTestData.CREATE_NEW_FEATURE_WITH_TEXT_FORMATTING_IN_RICH_TEXT_CUSTOM_FIELD, executionData);
+        featureFlows.deleteFeatureScenarioResources(data);
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Completed createNewFeatureWithTextFormattingInRichTextCustomField");
+    }
+    @Step("Create Feature with text alignment options in rich text and verify saved alignment")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_FEATURE})
+    public void createNewFeatureWithTextAlignmentOptionsInRichTextCustomField() {
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Starting createNewFeatureWithTextAlignmentOptionsInRichTextCustomField");
+        FeatureScenarioData data = FeatureTestData.getScenario(FeatureTestData.CREATE_NEW_FEATURE_WITH_TEXT_ALIGNMENT_OPTIONS_IN_RICH_TEXT_CUSTOM_FIELD);
+        featureFlows.createNewFeatureWithTextAlignmentOptionsInRichTextCustomField(data);
+        ProExecutionResultWriter.write(data, FeatureTestData.CREATE_NEW_FEATURE_WITH_TEXT_ALIGNMENT_OPTIONS_IN_RICH_TEXT_CUSTOM_FIELD, executionData);
+        featureFlows.deleteFeatureScenarioResources(data);
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Completed createNewFeatureWithTextAlignmentOptionsInRichTextCustomField");
+    }
+
+    @Step("Create Feature with a code block in rich text and verify saved code")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_FEATURE})
+    public void createNewFeatureWithCodeBlockInRichTextCustomField() {
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Starting createNewFeatureWithCodeBlockInRichTextCustomField");
+        FeatureScenarioData data = FeatureTestData.getScenario(FeatureTestData.CREATE_FEATURE_CODE_BLOCK);
+        featureFlows.createNewFeatureWithCodeBlockInRichTextCustomField(data);
+        ProExecutionResultWriter.write(data, FeatureTestData.CREATE_FEATURE_CODE_BLOCK, executionData);
+        featureFlows.deleteFeatureScenarioResources(data);
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Completed createNewFeatureWithCodeBlockInRichTextCustomField");
+    }
+    @Step("Create Feature with rich text Undo and Redo and verify saved text")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_FEATURE})
+    public void createNewFeatureWithUndoRedoInRichTextCustomField() {
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Starting createNewFeatureWithUndoRedoInRichTextCustomField");
+        FeatureScenarioData data = FeatureTestData.getScenario(FeatureTestData.CREATE_FEATURE_UNDO_REDO);
+        featureFlows.createNewFeatureWithUndoRedoInRichTextCustomField(data);
+        ProExecutionResultWriter.write(data, FeatureTestData.CREATE_FEATURE_UNDO_REDO, executionData);
+        featureFlows.deleteFeatureScenarioResources(data);
+        LoggerUtil.LOGGER.info("[FEATURE-TEST] Completed createNewFeatureWithUndoRedoInRichTextCustomField");
+    }
 }

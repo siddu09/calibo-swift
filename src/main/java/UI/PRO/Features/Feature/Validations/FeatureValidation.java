@@ -8,9 +8,112 @@ import testdatamanager.pro.ProExecutionData;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public final class FeatureValidation {
+    @io.qameta.allure.Step("Verify Acceptance Criteria editor text after history action")
+    public static void validateUndoRedoEditorText(Page page, UI.PRO.datahelper.FeatureScenarioData data, String expected) {
+        assertThat(new pages.PRO.Features.Feature.FeatureRichTextPage(page)
+                .editorContent(data.getRichTextFieldLabel())).hasText(expected);
+    }
+
+    @io.qameta.allure.Step("Verify restored text persisted on Feature details")
+    public static void validateSavedUndoRedoText(Page page, UI.PRO.datahelper.FeatureScenarioData data) {
+        var text = new pages.PRO.Features.Feature.FeatureRichTextPage(page)
+                .savedFormattedText(data.getRichTextFieldLabel(), "p", data.getUndoRedoText());
+        text.scrollIntoViewIfNeeded();
+        assertThat(text).isVisible();
+        assertThat(text).hasText(data.getUndoRedoText());
+    }
+
+    @io.qameta.allure.Step("Verify saved Acceptance Criteria code block and its exact text")
+    public static void validateRichTextCodeBlock(Page page, UI.PRO.datahelper.FeatureScenarioData data) {
+        var code = new pages.PRO.Features.Feature.FeatureRichTextPage(page)
+                .savedCodeBlock(data.getRichTextFieldLabel(), data.getCodeBlockText());
+        code.scrollIntoViewIfNeeded();
+        assertThat(code).isVisible();
+        assertThat(code).hasText(data.getCodeBlockText());
+    }
+
+    @io.qameta.allure.Step("Verify right, center, left and justified text on Feature details")
+    public static void validateRichTextAlignment(Page page, UI.PRO.datahelper.FeatureScenarioData data) {
+        var rich = new pages.PRO.Features.Feature.FeatureRichTextPage(page);
+        data.getAlignedTexts().forEach((alignment, text) -> {
+            var saved = rich.savedFormattedText(data.getRichTextFieldLabel(), "p", text);
+            saved.scrollIntoViewIfNeeded();
+            assertThat(saved).isVisible();
+            assertThat(saved).hasText(text);
+            assertThat(saved).hasCSS("text-align", alignment);
+        });
+    }
+
+    @io.qameta.allure.Step("Verify bold, italic, underline and strikethrough texts on Feature details")
+    public static void validateRichTextFormatting(Page page, UI.PRO.datahelper.FeatureScenarioData data) {
+        var rich = new pages.PRO.Features.Feature.FeatureRichTextPage(page);
+        var tags = java.util.Map.of("Bold", "strong", "Italic", "em", "Underline", "u", "Strikethrough", "s");
+        data.getFormattedTexts().forEach((format, text) -> {
+            var saved = rich.savedFormattedText(data.getRichTextFieldLabel(), tags.get(format), text);
+            saved.scrollIntoViewIfNeeded();
+            assertThat(saved).isVisible();
+            assertThat(saved).hasText(text);
+        });
+    }
+
+    @io.qameta.allure.Step("Verify table removal persists after reopening the Feature editor")
+    public static void validateRichTextTableRemoved(Page page, UI.PRO.datahelper.FeatureScenarioData data) {
+        assertThat(new pages.PRO.Features.Feature.FeatureRichTextPage(page)
+                .editorTable(data.getRichTextFieldLabel())).hasCount(0);
+    }
+
+    @io.qameta.allure.Step("Verify Acceptance Criteria table rows, columns and sample text on Feature details")
+    public static void validateRichTextTable(Page page, UI.PRO.datahelper.FeatureScenarioData data) {
+        var table = new pages.PRO.Features.Feature.FeatureRichTextPage(page).savedTable(data.getRichTextFieldLabel());
+        assertThat(table).isVisible();
+        assertThat(table.locator("tr")).hasCount(4);
+        assertThat(table.locator("tr").first().locator("th, td")).hasCount(4);
+        var cells = table.locator("tr > th, tr > td");
+        for (int i = 0; i < 16; i++) assertThat(cells.nth(i)).hasText(data.getTableCellPrefix() + " " + (i + 1));
+    }
+
+    @io.qameta.allure.Step("Verify uploaded image is visible in Feature Acceptance Criteria")
+    public static void validateRichTextImageVisible(com.microsoft.playwright.Page page,
+                                                   UI.PRO.datahelper.FeatureScenarioData data) {
+        var image = new pages.PRO.Features.Feature.FeatureRichTextPage(page).savedImage(data.getRichTextFieldLabel());
+        image.scrollIntoViewIfNeeded();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(image).isVisible();
+    }
+
 
     private FeatureValidation() {
         // Utility class
+    }
+
+    public static void validateInlineTeamsAndMembers(Page page, UI.PRO.datahelper.FeatureScenarioData data,
+                                                    UI.PRO.datahelper.ProductData allocations) {
+        var inline = new pages.PRO.Features.Feature.FeatureTeamsPage(page);
+        for (var allocation : allocations.getAllocations()) {
+            assertThat(inline.selected(data.getTeamsAndMembersLabel(), allocation.getName())).isVisible();
+        }
+    }
+
+    public static void validateAddedFeatureComment(Page page, UI.PRO.datahelper.FeatureScenarioData data) {
+        assertThat(new FeatureDetailsPage(page).addedComment(data.getComment())).isVisible();
+    }
+
+    public static void validateDocumentationNavigation(Page opened, String expectedUrl) {
+        assertThat(opened).hasURL(expectedUrl);
+    }
+
+    public static void validateCustomerTag(Page page, UI.PRO.datahelper.FeatureScenarioData data) {
+        assertThat(new pages.PRO.Features.Feature.FeatureCustomerPage(page)
+                .customerTag(data.getCustomerLabel(), data.getCustomerTag())).isVisible();
+    }
+
+    public static void validateReleaseFeaturePhases(Page page,
+                                                    UI.PRO.datahelper.FeatureScenarioData data) {
+        var form = new pages.PRO.ReleaseTrain.ReleaseFeaturePage(page);
+        assertThat(form.availablePhaseHeadings()).hasText(data.getAvailablePhases().toArray(String[]::new));
+        for (String phase : data.getAvailablePhases()) {
+            assertThat(form.phaseCard(phase)).isVisible();
+            assertThat(form.phaseCard(phase)).isEnabled();
+        }
     }
 
     public static void validateFeatureDetails(
