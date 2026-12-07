@@ -3,6 +3,7 @@ package pages.PRO.Product;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.WaitForSelectorState;
 import selfhealingHandler.ResilientLocator;
 
 public class ProductFeatureTabPage {
@@ -52,6 +53,13 @@ public class ProductFeatureTabPage {
                 .custom("Exact title in the feature card", () -> matchingFeature(featureName)
                         .filter(new Locator.FilterOptions().setVisible(true)))
                 .resolve();
+    }
+
+    public Locator waitForFeatureCardHeading(String featureName) {
+        matchingFeature(featureName).first().waitFor(new Locator.WaitForOptions()
+                .setState(WaitForSelectorState.VISIBLE)
+                .setTimeout(15000));
+        return featureCardHeading(featureName);
     }
 
     public Locator featureReleaseIcon(String featureName) {

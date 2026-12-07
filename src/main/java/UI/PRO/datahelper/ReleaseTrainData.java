@@ -163,6 +163,7 @@ public class ReleaseTrainData {
         private String releaseId;
         private String releaseObjective;
         private String releaseManager;
+        private String releaseManagerDisplayName;
         private String releaseType;
         private String impact;
         private String risk;

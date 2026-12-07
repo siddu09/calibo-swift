@@ -87,6 +87,15 @@ public class NewReleasePage {
                 .resolve();
     }
 
+    public void selectDropdownWithDisplayName(String label, String searchValue, String displayName) {
+        Locator control = dropdown(label);
+        control.scrollIntoViewIfNeeded();
+        control.click();
+        dropdownSearch(label).fill(searchValue);
+        selectDropdownValue(displayName).click();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(dropdown(label)).containsText(displayName);
+    }
+
     public void selectDropDown(String dropDownName, String dropDownValue) {
         Locator control = dropdown(dropDownName);
         control.evaluate("element => element.scrollIntoView({block: 'center', inline: 'nearest'})");

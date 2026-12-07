@@ -285,6 +285,7 @@ public class ProductData {
         private String releaseDateLabel;
         private String releaseDate;
         private String manager;
+        private String managerDisplayName;
         private String type;
         private String impact;
         private String risk;

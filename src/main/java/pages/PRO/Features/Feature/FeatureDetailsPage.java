@@ -173,6 +173,15 @@ public class FeatureDetailsPage {
                 .resolve();
     }
 
+    public Locator featureReleaseSearch(String label) {
+        Locator field = featureReleaseField(label);
+        return new ResilientLocator(page, "Search feature release")
+                .custom("Search input in feature release selector", () -> field.locator(
+                        ".react-select__control input"))
+                .custom("Combobox in feature release selector", () -> field.getByRole(AriaRole.COMBOBOX))
+                .resolve();
+    }
+
     public Locator featureReleaseOption(String releaseName) {
         return new ResilientLocator(page, "Joined release option")
                 .custom("Exact release option", () -> page.getByRole(AriaRole.OPTION,

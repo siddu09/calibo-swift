@@ -1,894 +1,834 @@
 {
-  "validateCancelProductCreation": {
-    "productType": "Productize",
-    "cancelButton": "Cancel",
-    "confirmationMessage": "Are you sure you want to cancel?",
-    "confirmButton": "Yes",
-    "newProductButton": "New Product",
-    "productSearchPlaceholder": "Search Product or Idea"
+  "validateCancelProductCreation" : {
+    "productType" : "Productize",
+    "cancelButton" : "Cancel",
+    "confirmationMessage" : "Are you sure you want to cancel?",
+    "confirmButton" : "Yes",
+    "newProductButton" : "New Product",
+    "productSearchPlaceholder" : "Search Product or Idea"
   },
-  "createProduct": {
-    "productNavigationTimeoutMs": 30000,
-    "portfolioName": "portfolio_1747",
-    "title": "Automation Product",
-    "description": "Automation test product used for automation testing.",
-    "businessGroup": "Product Engineering",
-    "phases": [
-      "Define",
-      "Design",
-      "Develop",
-      "Deploy"
-    ],
-    "portfolioNamePrefix": "AutomationPortfolio",
-    "portfolioDescription": "Automation test data for portfolio automation scripts.",
-    "productType": "Productize",
-    "createPageTitle": "Create Product",
-    "newProductButton": "New Product",
-    "newPortfolioButton": "New Product Portfolio",
-    "noPortfolioOptionsText": "No options",
-    "portfolioCreatedMessage": "Product Portfolio created successfully.",
-    "productCreatedMessage": "Product created successfully.",
-    "skipButton": "Skip for now",
-    "saveButton": "Save",
-    "confirmationMessage": "Are you sure you want to cancel?",
-    "confirmButton": "Yes",
-    "featurePrompt": "Do you want to create a feature for this product?",
-    "featureChoice": "No",
-    "resultSheet": "ProE2E",
-    "publicProduct": false,
-    "publicLabel": "Public",
-    "missingPortfolioNameMessage": "Product portfolioName is missing",
-    "blankPortfolioNameMessage": "Product portfolioName must not be blank",
-    "dependenciesTab": "Dependencies",
-    "dependencyPortfolioPlaceholder": "Select Product Portfolio",
-    "dependencyProductPlaceholder": "Select Product",
-    "addDependencyButton": "Add",
-    "dependentOnTab": "Dependent On",
-    "productDeleteReason": "Delete the product created by the current automation scenario after validation.",
-    "productDeletedMessage": "Product deleted successfully.",
-    "missingSourceProductMessage": "The current scenario must record a created product before deletion.",
-    "productSearchPlaceholder": "Search Product or Idea"
+  "createProduct" : {
+    "productNavigationTimeoutMs" : 30000,
+    "portfolioName" : "portfolio_1747",
+    "title" : "Automation Product",
+    "description" : "Automation test product used for automation testing.",
+    "businessGroup" : "Product Engineering",
+    "phases" : [ "Define", "Design", "Develop", "Deploy" ],
+    "portfolioNamePrefix" : "AutomationPortfolio",
+    "portfolioDescription" : "Automation test data for portfolio automation scripts.",
+    "productType" : "Productize",
+    "createPageTitle" : "Create Product",
+    "newProductButton" : "New Product",
+    "newPortfolioButton" : "New Product Portfolio",
+    "noPortfolioOptionsText" : "No options",
+    "portfolioCreatedMessage" : "Product Portfolio created successfully.",
+    "productCreatedMessage" : "Product created successfully.",
+    "skipButton" : "Skip for now",
+    "saveButton" : "Save",
+    "confirmationMessage" : "Are you sure you want to cancel?",
+    "confirmButton" : "Yes",
+    "featurePrompt" : "Do you want to create a feature for this product?",
+    "featureChoice" : "No",
+    "resultSheet" : "ProE2E",
+    "publicProduct" : false,
+    "publicLabel" : "Public",
+    "missingPortfolioNameMessage" : "Product portfolioName is missing",
+    "blankPortfolioNameMessage" : "Product portfolioName must not be blank",
+    "dependenciesTab" : "Dependencies",
+    "dependencyPortfolioPlaceholder" : "Select Product Portfolio",
+    "dependencyProductPlaceholder" : "Select Product",
+    "addDependencyButton" : "Add",
+    "dependentOnTab" : "Dependent On",
+    "productDeleteReason" : "Delete the product created by the current automation scenario after validation.",
+    "productDeletedMessage" : "Product deleted successfully.",
+    "missingSourceProductMessage" : "The current scenario must record a created product before deletion.",
+    "productSearchPlaceholder" : "Search Product or Idea"
   },
-  "createPublicProduct": {
-    "title": "Automation Public Product",
-    "description": "Public product for verifying product setup, configured defaults, and delivery milestones.",
-    "businessGroup": "Product Engineering",
-    "publicProduct": true,
-    "publicLabel": "Public",
-    "ownerLabel": "Owner(s)",
-    "owner": "API Automation",
-    "priorityLabel": "Priority (Optional)",
-    "priority": "Medium",
-    "overviewTab": "Overview",
-    "customFieldsTab": "Custom Fields",
-    "milestonesTab": "Milestones",
-    "overviewLabel": "Product Overview (Optional)",
-    "overview": "This product automates core customer service workflows.\nIt provides a consistent experience across product teams.\nIt reduces manual effort and improves operational efficiency.\nDelivery progress is tracked through development, UAT, and release milestones.",
-    "customFieldDateTimezone": "Asia/Kolkata",
-    "customFields": {
-      "Product Region": "Global",
-      "Target Launch Date": "30-Jun-2026",
-      "Product Business Objective": "Improve Customer experience and operational efficiency through product automation.",
-      "Product Support Model (Optional)": "Standard Support"
+  "createPublicProduct" : {
+    "title" : "Automation Public Product",
+    "description" : "Public product for verifying product setup, configured defaults, and delivery milestones.",
+    "businessGroup" : "Product Engineering",
+    "publicProduct" : true,
+    "publicLabel" : "Public",
+    "ownerLabel" : "Owner(s)",
+    "owner" : "API Automation",
+    "priorityLabel" : "Priority (Optional)",
+    "priority" : "Medium",
+    "overviewTab" : "Overview",
+    "customFieldsTab" : "Custom Fields",
+    "milestonesTab" : "Milestones",
+    "overviewLabel" : "Product Overview (Optional)",
+    "overview" : "This product automates core customer service workflows.\nIt provides a consistent experience across product teams.\nIt reduces manual effort and improves operational efficiency.\nDelivery progress is tracked through development, UAT, and release milestones.",
+    "customFieldDateTimezone" : "Asia/Kolkata",
+    "customFields" : {
+      "Product Region" : "Global",
+      "Target Launch Date" : "30-Jun-2026",
+      "Product Business Objective" : "Improve Customer experience and operational efficiency through product automation.",
+      "Product Support Model (Optional)" : "Standard Support"
     },
-    "documentationLabel": "Product documentation URL",
-    "milestones": {
-      "Development Timeline": "01-Jan-2026 - 28-Feb-2026",
-      "UAT Timeline": "01-Mar-2026 - 30-Apr-2026",
-      "Release Timeline": "01-Nov-2027 - 25-Dec-2027"
+    "documentationLabel" : "Product documentation URL",
+    "milestones" : {
+      "Development Timeline" : "01-Jan-2026 - 28-Feb-2026",
+      "UAT Timeline" : "01-Mar-2026 - 30-Apr-2026",
+      "Release Timeline" : "01-Nov-2027 - 25-Dec-2027"
     },
-    "businessGroupLabel": "Business Group",
-    "documentationValue": "My Product || https://www.product.com"
+    "businessGroupLabel" : "Business Group",
+    "documentationValue" : "My Product || https://www.product.com"
   },
-  "createOperationalizePrivateProductWithMandatoryFields": {
-    "productType": "Operationalize",
-    "phases": []
+  "createOperationalizePrivateProductWithMandatoryFields" : {
+    "productType" : "Operationalize",
+    "phases" : [ ]
   },
-  "createOperationalizePublicProductWithAllFields": {
-    "productType": "Operationalize",
-    "phases": []
+  "createOperationalizePublicProductWithAllFields" : {
+    "productType" : "Operationalize",
+    "phases" : [ ]
   },
-  "createPrivateProductWithDefinePhase": {
-    "title": "Automation Private Define Product",
-    "publicProduct": false,
-    "phases": [
-      "Define"
-    ]
+  "createPrivateProductWithDefinePhase" : {
+    "title" : "Automation Private Define Product",
+    "publicProduct" : false,
+    "phases" : [ "Define" ]
   },
-  "createPrivateProductWithDesignPhase": {
-    "title": "Automation Private Design Product",
-    "publicProduct": false,
-    "phases": [
-      "Design"
-    ]
+  "createPrivateProductWithDesignPhase" : {
+    "title" : "Automation Private Design Product",
+    "publicProduct" : false,
+    "phases" : [ "Design" ]
   },
-  "createPrivateProductWithDefineAndDesignPhase": {
-    "title": "Automation Private Define Design Product",
-    "publicProduct": false,
-    "phases": [
-      "Define",
-      "Design"
-    ]
+  "createPrivateProductWithDefineAndDesignPhase" : {
+    "title" : "Automation Private Define Design Product",
+    "publicProduct" : false,
+    "phases" : [ "Define", "Design" ]
   },
-  "createPrivateProductWithDevelopAndDesignPhase": {
-    "title": "Automation Private Develop Design Product",
-    "publicProduct": false,
-    "phases": [
-      "Develop",
-      "Design"
-    ]
+  "createPrivateProductWithDevelopAndDesignPhase" : {
+    "title" : "Automation Private Develop Design Product",
+    "publicProduct" : false,
+    "phases" : [ "Develop", "Design" ]
   },
-  "createPrivateProductAndAddDependencyBetweenProducts": {
-    "title": "Automation Private Dependency Product",
-    "publicProduct": false,
-    "product1Name": "Automation Private Dependency Product_20261028_085334_165",
-    "product2Name": "Automation Private Dependency Product_20261028_085431_572",
-    "dependentsTab": "Dependents",
-    "notificationsTab": "Notifications",
-    "productSearchPlaceholder": "Search Product or Idea",
-    "dependentNotificationTemplate": "%s is now associated as a dependent.",
-    "unreadNotificationCount": "1",
-    "markAsReadLabel": "Mark as read",
-    "deleteNotificationLabel": "Delete",
-    "distinctProductNamesMessage": "Dependency products must have different runtime names"
+  "createPrivateProductAndAddDependencyBetweenProducts" : {
+    "title" : "Automation Private Dependency Product",
+    "publicProduct" : false,
+    "product1Name" : "Automation Private Dependency Product_20261028_085334_165",
+    "product2Name" : "Automation Private Dependency Product_20261028_085431_572",
+    "dependentsTab" : "Dependents",
+    "notificationsTab" : "Notifications",
+    "productSearchPlaceholder" : "Search Product or Idea",
+    "dependentNotificationTemplate" : "%s is now associated as a dependent.",
+    "unreadNotificationCount" : "1",
+    "markAsReadLabel" : "Mark as read",
+    "deleteNotificationLabel" : "Delete",
+    "distinctProductNamesMessage" : "Dependency products must have different runtime names"
   },
-  "addTeamsAndMembersToProduct": {
-    "title": "Automation Private Team Allocation Product",
-    "publicProduct": false,
-    "teamsTab": "Teams",
-    "allocationRoleLabel": "Role",
-    "addMemberTeamButton": "Add Member/Team",
-    "addAllocationButton": "Add",
-    "allocations": [
-      {
-        "category": "Teams",
-        "name": "Product Engineering Team",
-        "startDate": "01-Jan-2026",
-        "endDate": "31-Dec-2027",
-        "allocation": "75",
-        "comments": "Allocate the Product Engineering Team to deliver product development and release milestones.",
-        "expectedAllocation": "75 %",
-        "expectedPeriod": "Jan 01, 2026 - Dec 31, 2027",
-        "successMessage": "Member or team added successfully."
+  "addTeamsAndMembersToProduct" : {
+    "title" : "Automation Private Team Allocation Product",
+    "publicProduct" : false,
+    "teamsTab" : "Teams",
+    "allocationRoleLabel" : "Role",
+    "addMemberTeamButton" : "Add Member/Team",
+    "addAllocationButton" : "Add",
+    "allocations" : [ {
+      "category" : "Teams",
+      "name" : "Product Engineering Team",
+      "startDate" : "01-Jan-2026",
+      "endDate" : "31-Dec-2027",
+      "allocation" : "75",
+      "comments" : "Allocate the Product Engineering Team to deliver product development and release milestones.",
+      "expectedAllocation" : "75 %",
+      "expectedPeriod" : "Jan 01, 2026 - Dec 31, 2027",
+      "successMessage" : "Member or team added successfully."
+    }, {
+      "category" : "Members",
+      "name" : "ai2 Automation",
+      "role" : "Data Engineer",
+      "startDate" : "01-Aug-2026",
+      "endDate" : "31-Dec-2027",
+      "allocation" : "25",
+      "comments" : "Allocate ai2 Automation to automate product regression checks and support release validation.",
+      "expectedAllocation" : "25 %",
+      "expectedPeriod" : "Aug 01, 2026 - Dec 31, 2027",
+      "successMessage" : "Member or team added successfully."
+    } ]
+  },
+  "addProductToRelease" : {
+    "title" : "Automation Private Release Product",
+    "publicProduct" : false,
+    "productRelease" : {
+      "trainNamePrefix" : "Digital",
+      "trainDescription" : "Coordinate digital platform hotfix delivery and product release readiness.",
+      "tagsLabel" : "Tags",
+      "tag" : "Digital",
+      "trainCreatedMessage" : "Release Train created successfully",
+      "releaseNamePrefix" : "Digital Platform Hotfix",
+      "versionPrefix" : "2026.06",
+      "releaseIdPrefix" : "DIGITAL-HOTFIX",
+      "objective" : "Deliver verified digital platform fixes - complete product acceptance",
+      "objectiveMaxLength" : 255,
+      "objectivePattern" : "^[A-Za-z0-9 -]+$",
+      "objectiveValidationMessage" : "Maximum 255 characters allowed including alphanumeric characters and special characters hyphen and dash.",
+      "sprintName" : "Digital Hotfix Acceptance Sprint",
+      "sprintLabel" : "Sprint Name",
+      "timelineLabel" : "Timeline",
+      "timeline" : "01-Jun-2026 - 31-Dec-2026",
+      "releaseDateLabel" : "Release Date",
+      "releaseDate" : "31-Dec-2026",
+      "manager" : "ai2.automation@calibo.com",
+      "managerDisplayName" : "ai2 Automation",
+      "type" : "Hotfix",
+      "impact" : "High",
+      "risk" : "Medium",
+      "releaseDropdowns" : {
+        "Release Status" : "In Progress"
       },
-      {
-        "category": "Members",
-        "name": "ai2 Automation",
-        "role": "Data Engineer",
-        "startDate": "01-Aug-2026",
-        "endDate": "31-Dec-2027",
-        "allocation": "25",
-        "comments": "Allocate ai2 Automation to automate product regression checks and support release validation.",
-        "expectedAllocation": "25 %",
-        "expectedPeriod": "Aug 01, 2026 - Dec 31, 2027",
-        "successMessage": "Member or team added successfully."
-      }
-    ]
-  },
-  "addProductToRelease": {
-    "title": "Automation Private Release Product",
-    "publicProduct": false,
-    "productRelease": {
-      "trainNamePrefix": "Digital",
-      "trainDescription": "Coordinate digital platform hotfix delivery and product release readiness.",
-      "tagsLabel": "Tags",
-      "tag": "Digital",
-      "trainCreatedMessage": "Release Train created successfully",
-      "releaseNamePrefix": "Digital Platform Hotfix",
-      "versionPrefix": "2026.06",
-      "releaseIdPrefix": "DIGITAL-HOTFIX",
-      "objective": "Deliver verified digital platform fixes - complete product acceptance",
-      "objectiveMaxLength": 255,
-      "objectivePattern": "^[A-Za-z0-9 -]+$",
-      "objectiveValidationMessage": "Maximum 255 characters allowed including alphanumeric characters and special characters hyphen and dash.",
-      "sprintName": "Digital Hotfix Acceptance Sprint",
-      "sprintLabel": "Sprint Name",
-      "timelineLabel": "Timeline",
-      "timeline": "01-Jun-2026 - 31-Dec-2026",
-      "releaseDateLabel": "Release Date",
-      "releaseDate": "31-Dec-2026",
-      "manager": "ai1 automation",
-      "type": "Hotfix",
-      "impact": "High",
-      "risk": "Medium",
-      "releaseDropdowns": {
-        "Release Status": "In Progress"
+      "releaseCreatedMessage" : "Release created successfully.",
+      "releasesTab" : "Releases",
+      "joinReleaseButton" : "Join Release",
+      "joinReleaseTitle" : "Join Release",
+      "trainSelectLabel" : "Select Release Train",
+      "releaseSelectLabel" : "Select Release",
+      "selectButton" : "Select",
+      "productReleaseFields" : {
+        "Product Release Label" : "Digital Platform Hotfix Acceptance",
+        "Comments" : "Product joins the completed digital hotfix release after UAT acceptance.",
+        "Release Notes" : "Verified digital platform hotfixes and completed UAT regression checks."
       },
-      "releaseCreatedMessage": "Release created successfully.",
-      "releasesTab": "Releases",
-      "joinReleaseButton": "Join Release",
-      "joinReleaseTitle": "Join Release",
-      "trainSelectLabel": "Select Release Train",
-      "releaseSelectLabel": "Select Release",
-      "selectButton": "Select",
-      "productReleaseFields": {
-        "Product Release Label": "Digital Platform Hotfix Acceptance",
-        "Comments": "Product joins the completed digital hotfix release after UAT acceptance.",
-        "Release Notes": "Verified digital platform hotfixes and completed UAT regression checks."
+      "productReleaseDropdowns" : {
+        "Product Release Manager" : "ai2 Automation",
+        "Release Status" : "Completed",
+        "Stage" : "UAT",
+        "Customer(s)" : "Customer_Automation"
       },
-      "productReleaseDropdowns": {
-        "Product Release Manager": "ai1 automation",
-        "Release Status": "Completed",
-        "Stage": "UAT",
-        "Customer(s)": "Customer_Automation"
-      },
-      "saveButton": "Join",
-      "joinedMessage": "Joined release successfully."
+      "saveButton" : "Join",
+      "joinedMessage" : "Joined release successfully."
     },
-    "releaseTrainName": "Digital_20261015_091337_947",
-    "releaseName": "Digital Platform Hotfix_20261015_091349_717"
+    "releaseTrainName" : "Digital_20261207_195252_261",
+    "releaseName" : "Digital Platform Hotfix_20261207_195304_513"
   },
-  "validationOfCustomFields": {
-    "title": "Automation Public Custom Fields Product",
-    "dynamicFieldNamePrefix": "Acceptance Evidence",
-    "dynamicFieldValuePrefix": "UAT approval reference",
-    "documentationLinkText": "My Product",
-    "documentationLinkUrl": "https://www.product.com",
-    "expectedOverviewFields": {
-      "Priority": "Medium",
-      "Product Region": "Global",
-      "Target Launch Date": "Jun 30, 2026",
-      "Product Support Model": "Standard Support",
-      "Product Overview": "This product automates core customer service workflows.\nIt provides a consistent experience across product teams.\nIt reduces manual effort and improves operational efficiency.\nDelivery progress is tracked through development, UAT, and release milestones.",
-      "Product Business Objective": "Improve Customer experience and operational efficiency through product automation."
+  "validationOfCustomFields" : {
+    "title" : "Automation Public Custom Fields Product",
+    "dynamicFieldNamePrefix" : "Acceptance Evidence",
+    "dynamicFieldValuePrefix" : "UAT approval reference",
+    "documentationLinkText" : "My Product",
+    "documentationLinkUrl" : "https://www.product.com",
+    "expectedOverviewFields" : {
+      "Priority" : "Medium",
+      "Product Region" : "Global",
+      "Target Launch Date" : "Jun 30, 2026",
+      "Product Support Model" : "Standard Support",
+      "Product Overview" : "This product automates core customer service workflows.\nIt provides a consistent experience across product teams.\nIt reduces manual effort and improves operational efficiency.\nDelivery progress is tracked through development, UAT, and release milestones.",
+      "Product Business Objective" : "Improve Customer experience and operational efficiency through product automation."
     },
-    "dynamicFieldValue": "Middle East launch approval_20261028_122234_259",
-    "dynamicFieldName": "Regional Acceptance Evidence_20261028_122234_259"
+    "dynamicFieldValue" : "Middle East launch approval_20261028_122234_259",
+    "dynamicFieldName" : "Regional Acceptance Evidence_20261028_122234_259"
   },
-  "editPortfolioDetailsOfExistingProduct": {
-    "portfolioToCreate": {
-      "name": "Automation Existing Product Portfolio",
-      "description": "Portfolio created with mandatory fields before adding an existing product.",
-      "publicPortfolio": false
+  "editPortfolioDetailsOfExistingProduct" : {
+    "portfolioToCreate" : {
+      "name" : "Automation Existing Product Portfolio",
+      "description" : "Portfolio created with mandatory fields before adding an existing product.",
+      "publicPortfolio" : false
     },
-    "portfolioOverviewUpdate": {
-      "name": "Updated Existing Product Portfolio",
-      "description": "Updated portfolio description while retaining its existing product.",
-      "businessOutcome": "Improve delivery visibility for the existing product.",
-      "priority": "High",
-      "detailsSavedMessage": "Product Portfolio details saved successfully."
+    "portfolioOverviewUpdate" : {
+      "name" : "Updated Existing Product Portfolio",
+      "description" : "Updated portfolio description while retaining its existing product.",
+      "businessOutcome" : "Improve delivery visibility for the existing product.",
+      "priority" : "High",
+      "detailsSavedMessage" : "Product Portfolio details saved successfully."
     },
-    "expectedPortfolioDetails": {
-      "Business Outcome": "Improve delivery visibility for the existing product.",
-      "Priority": "High"
+    "expectedPortfolioDetails" : {
+      "Business Outcome" : "Improve delivery visibility for the existing product.",
+      "Priority" : "High"
     },
-    "expectedPortfolioAuditObjects": {
-      "Create Portfolio": "${originalPortfolioName}",
-      "Update Portfolio": "${updatedPortfolioName}"
+    "expectedPortfolioAuditObjects" : {
+      "Create Portfolio" : "${originalPortfolioName}",
+      "Update Portfolio" : "${updatedPortfolioName}"
     }
   },
-  "editProductWithAlltheFields": {
-    "title": "Middle East Customer Service Product",
-    "description": "Deliver automated customer service and regional support across the Middle East.",
-    "ownerSearch": "ai1 automation",
-    "owner": "ai1 automation",
-    "priority": "Medium",
-    "overview": "Regional customer service platform with enhanced support and automated delivery reporting.",
-    "customFields": {
-      "Product Region": "Middle East",
-      "Target Launch Date": "17-Jun-2026",
-      "Product Support Model (Optional)": "Regional Premium Support",
-      "Product Business Objective": "https://www.example.com/product/business-objectives"
+  "editProductWithAlltheFields" : {
+    "title" : "Middle East Customer Service Product",
+    "description" : "Deliver automated customer service and regional support across the Middle East.",
+    "ownerSearch" : "ai1 automation",
+    "owner" : "ai1 automation",
+    "priority" : "Medium",
+    "overview" : "Regional customer service platform with enhanced support and automated delivery reporting.",
+    "customFields" : {
+      "Product Region" : "Middle East",
+      "Target Launch Date" : "17-Jun-2026",
+      "Product Support Model (Optional)" : "Regional Premium Support",
+      "Product Business Objective" : "https://www.example.com/product/business-objectives"
     },
-    "documentationValue": "Regional Product Guide || https://www.example.com/product/documentation",
-    "documentationLinkText": "Regional Product Guide",
-    "documentationLinkUrl": "https://www.example.com/product/documentation",
-    "dynamicFieldNamePrefix": "Regional Acceptance Evidence",
-    "dynamicFieldValuePrefix": "Middle East launch approval",
-    "milestoneNamePrefix": "Middle East Release Readiness",
-    "milestoneTimeline": "31-Jul-2027 - 26-Aug-2027",
-    "dependencyPortfolioName": "portfolio_1747",
-    "dependencyProductName": "Middle East Customer Service Product Dependency_20261028_122359_820",
-    "detailsSavedMessage": "Product details saved successfully.",
-    "dependencyDeleteConfirmation": "Are you sure you want to delete dependency details?",
-    "dependencyDeletedMessage": "Dependency details deleted successfully.",
-    "expectedOverviewFields": {
-      "Priority": "Medium",
-      "Product Region": "Middle East",
-      "Target Launch Date": "Jun 17, 2026",
-      "Product Support Model": "Regional Premium Support",
-      "Product Overview": "Regional customer service platform with enhanced support and automated delivery reporting.",
-      "Product Business Objective": "https://www.example.com/product/business-objectives"
+    "documentationValue" : "Regional Product Guide || https://www.example.com/product/documentation",
+    "documentationLinkText" : "Regional Product Guide",
+    "documentationLinkUrl" : "https://www.example.com/product/documentation",
+    "dynamicFieldNamePrefix" : "Regional Acceptance Evidence",
+    "dynamicFieldValuePrefix" : "Middle East launch approval",
+    "milestoneNamePrefix" : "Middle East Release Readiness",
+    "milestoneTimeline" : "31-Jul-2027 - 26-Aug-2027",
+    "dependencyPortfolioName" : "portfolio_1747",
+    "dependencyProductName" : "Middle East Customer Service Product Dependency_20261028_122359_820",
+    "detailsSavedMessage" : "Product details saved successfully.",
+    "dependencyDeleteConfirmation" : "Are you sure you want to delete dependency details?",
+    "dependencyDeletedMessage" : "Dependency details deleted successfully.",
+    "expectedOverviewFields" : {
+      "Priority" : "Medium",
+      "Product Region" : "Middle East",
+      "Target Launch Date" : "Jun 17, 2026",
+      "Product Support Model" : "Regional Premium Support",
+      "Product Overview" : "Regional customer service platform with enhanced support and automated delivery reporting.",
+      "Product Business Objective" : "https://www.example.com/product/business-objectives"
     },
-    "initialPriority": "High",
-    "regionLabel": "Product Region",
-    "dynamicFieldName": "Regional Acceptance Evidence_20261028_122234_259",
-    "dynamicFieldValue": "Middle East launch approval_20261028_122234_259",
-    "milestoneName": "Middle East Release Readiness_20261028_122316_677"
+    "initialPriority" : "High",
+    "regionLabel" : "Product Region",
+    "dynamicFieldName" : "Regional Acceptance Evidence_20261028_122234_259",
+    "dynamicFieldValue" : "Middle East launch approval_20261028_122234_259",
+    "milestoneName" : "Middle East Release Readiness_20261028_122316_677"
   },
-  "editProductwithAddAndRemoveRelease": {
-    "releaseTrainName": "Digital_20261015_091337_947",
-    "releaseName": "Digital Platform Hotfix_20261015_091349_717",
-    "title": "Automation Private Release Membership Product",
-    "description": "Private product for validating joining and leaving an existing release.",
-    "publicProduct": false,
-    "productRelease": {
-      "releasesTab": "Releases",
-      "joinReleaseButton": "Join Release",
-      "joinReleaseTitle": "Join Release",
-      "trainSelectLabel": "Select Release Train",
-      "releaseSelectLabel": "Select Release",
-      "selectButton": "Select",
-      "productReleaseFields": {},
-      "productReleaseDropdowns": {
-        "Product Release Manager": "ai1 automation",
-        "Release Status": "Completed",
-        "Stage": "UAT",
-        "Customer(s)": "Customer_Automation"
+  "editProductwithAddAndRemoveRelease" : {
+    "releaseTrainName" : "Digital_20261015_091337_947",
+    "releaseName" : "Digital Platform Hotfix_20261015_091349_717",
+    "title" : "Automation Private Release Membership Product",
+    "description" : "Private product for validating joining and leaving an existing release.",
+    "publicProduct" : false,
+    "productRelease" : {
+      "releasesTab" : "Releases",
+      "joinReleaseButton" : "Join Release",
+      "joinReleaseTitle" : "Join Release",
+      "trainSelectLabel" : "Select Release Train",
+      "releaseSelectLabel" : "Select Release",
+      "selectButton" : "Select",
+      "productReleaseFields" : { },
+      "productReleaseDropdowns" : {
+        "Product Release Manager" : "ai1 automation",
+        "Release Status" : "Completed",
+        "Stage" : "UAT",
+        "Customer(s)" : "Customer_Automation"
       },
-      "saveButton": "Join",
-      "joinedMessage": "Joined release successfully.",
-      "leaveReleaseAction": "Leave Release",
-      "leaveConfirmationTitle": "Are you sure you want to leave this release?",
-      "leaveCommentsPlaceholder": "Add Comments",
-      "leaveComments": "Product acceptance is complete; leave this release to prepare for the next delivery cycle.",
-      "leaveButton": "Leave",
-      "leftMessage": "Left the release successfully."
+      "saveButton" : "Join",
+      "joinedMessage" : "Joined release successfully.",
+      "leaveReleaseAction" : "Leave Release",
+      "leaveConfirmationTitle" : "Are you sure you want to leave this release?",
+      "leaveCommentsPlaceholder" : "Add Comments",
+      "leaveComments" : "Product acceptance is complete; leave this release to prepare for the next delivery cycle.",
+      "leaveButton" : "Leave",
+      "leftMessage" : "Left the release successfully."
     }
   },
-  "editProductWithUpdatingPhases": {
-    "title": "Automation Private Phase Update Product",
-    "description": "Private product for verifying removal of Define and Design while retaining Develop and Deploy.",
-    "publicProduct": false,
-    "phases": [
-      "Define",
-      "Design",
-      "Develop",
-      "Deploy"
-    ],
-    "overviewTab": "Overview",
-    "phasesToRemove": [
-      "Define",
-      "Design"
-    ],
-    "expectedPhases": [
-      "Develop",
-      "Deploy"
-    ],
-    "phaseRemovalConfirmation": "Are you sure to remove this workflow from your project?",
-    "selectedPhaseClass": "nps-card",
-    "detailsSavedMessage": "Product details saved successfully."
+  "editProductWithUpdatingPhases" : {
+    "title" : "Automation Private Phase Update Product",
+    "description" : "Private product for verifying removal of Define and Design while retaining Develop and Deploy.",
+    "publicProduct" : false,
+    "phases" : [ "Define", "Design", "Develop", "Deploy" ],
+    "overviewTab" : "Overview",
+    "phasesToRemove" : [ "Define", "Design" ],
+    "expectedPhases" : [ "Develop", "Deploy" ],
+    "phaseRemovalConfirmation" : "Are you sure to remove this workflow from your project?",
+    "selectedPhaseClass" : "nps-card",
+    "detailsSavedMessage" : "Product details saved successfully."
   },
-  "saveProductWithoutMandatoryFieldsAndVerifyErrorMessages": {
-    "title": "Automation Mandatory Validation Product",
-    "publicProduct": false,
-    "mandatoryFieldErrors": [
-      "Product Portfolio is required.",
-      "Name is required.",
-      "At least one phase is required.",
-      "Description is required.",
-      "Business Group is required."
-    ],
-    "mandatoryErrorClassPattern": "(^|\\s)text-danger(\\s|$)",
-    "productCreationUrlPattern": ".*/elab/v2/projects(?:\\?.*)?",
-    "productCreationRoute": "**/elab/v2/projects*",
-    "productCreationRequestMethod": "POST",
-    "unexpectedProductCreationMessage": "A product creation request must not be sent while mandatory fields are empty.",
-    "creationPageChangedMessage": "Invalid submission must stay on the same Create Product page.",
-    "missingCorrectedSubmissionMessage": "Exactly one product creation request must be sent after entering valid mandatory values.",
-    "errorsNotClearedMessage": "All mandatory field errors must disappear on the Create Product form before the valid creation request.",
-    "creationFormMissingMessage": "The valid submission must use the same Create Product form.",
-    "releaseBackButton": "Back",
-    "releaseMandatoryFieldErrors": [
-      "Release Train is required.",
-      "Release is required."
-    ],
-    "dependencyMandatoryFieldErrors": [
-      "Portfolio is required.",
-      "Product is required."
-    ],
-    "memberTeamMandatoryFieldErrors": [
-      "Member/Team is required."
-    ],
-    "kpisTab": "KPIs",
-    "newKpiButton": "New KPI",
-    "kpiCreateButton": "Create",
-    "kpiMandatoryFieldErrors": [
-      "Name is required.",
-      "Description is required.",
-      "Measurement is required.",
-      "Target is required.",
-      "Time Horizon is required.",
-      "Type is required.",
-      "Status is required."
-    ]
+  "saveProductWithoutMandatoryFieldsAndVerifyErrorMessages" : {
+    "title" : "Automation Mandatory Validation Product",
+    "publicProduct" : false,
+    "mandatoryFieldErrors" : [ "Product Portfolio is required.", "Name is required.", "At least one phase is required.", "Description is required.", "Business Group is required." ],
+    "mandatoryErrorClassPattern" : "(^|\\s)text-danger(\\s|$)",
+    "productCreationUrlPattern" : ".*/elab/v2/projects(?:\\?.*)?",
+    "productCreationRoute" : "**/elab/v2/projects*",
+    "productCreationRequestMethod" : "POST",
+    "unexpectedProductCreationMessage" : "A product creation request must not be sent while mandatory fields are empty.",
+    "creationPageChangedMessage" : "Invalid submission must stay on the same Create Product page.",
+    "missingCorrectedSubmissionMessage" : "Exactly one product creation request must be sent after entering valid mandatory values.",
+    "errorsNotClearedMessage" : "All mandatory field errors must disappear on the Create Product form before the valid creation request.",
+    "creationFormMissingMessage" : "The valid submission must use the same Create Product form.",
+    "releaseBackButton" : "Back",
+    "releaseMandatoryFieldErrors" : [ "Release Train is required.", "Release is required." ],
+    "dependencyMandatoryFieldErrors" : [ "Portfolio is required.", "Product is required." ],
+    "memberTeamMandatoryFieldErrors" : [ "Member/Team is required." ],
+    "kpisTab" : "KPIs",
+    "newKpiButton" : "New KPI",
+    "kpiCreateButton" : "Create",
+    "kpiMandatoryFieldErrors" : [ "Name is required.", "Description is required.", "Measurement is required.", "Target is required.", "Time Horizon is required.", "Type is required.", "Status is required." ]
   },
-  "deleteProductWhenFeatureIsLinkedToProduct": {
-    "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
-    "executionSourceTestCase": "createPrivateProductWithMandatoryFields",
-    "sourceRowCountMessage": "Expected exactly one execution-data row for the prerequisite product.",
-    "missingSourceProductMessage": "The prerequisite ProductName is missing from execution data.",
-    "missingSourcePortfolioMessage": "The prerequisite PortfolioName is missing from execution data.",
-    "ambiguousSourceProductMessage": "The deletion prerequisite must identify exactly one product.",
-    "productSearchPlaceholder": "Search Product or Idea",
-    "featuresTab": "Features",
-    "deleteAction": "Delete",
-    "featureDeletedMessage": "Feature deleted successfully.",
-    "productDeletedMessage": "Product deleted successfully.",
-    "featureDeleteReason": "Delete the automated linked feature before deleting its recorded product.",
-    "productDeleteReason": "Delete the recorded automation product after verifying its linked feature has been deleted.",
-    "featureToCreate": {
-      "title": "Automation Linked Feature For Deletion",
-      "description": "Linked feature created to validate feature deletion before deleting the recorded product.",
-      "status": "Not Started",
-      "phases": [
-        "Define",
-        "Design",
-        "Develop",
-        "Deploy"
-      ]
+  "deleteProductWhenFeatureIsLinkedToProduct" : {
+    "executionDataFile" : "src/test/resources/output/pro/ProExecutionData.xlsx",
+    "executionSourceTestCase" : "createPrivateProductWithMandatoryFields",
+    "sourceRowCountMessage" : "Expected exactly one execution-data row for the prerequisite product.",
+    "missingSourceProductMessage" : "The prerequisite ProductName is missing from execution data.",
+    "missingSourcePortfolioMessage" : "The prerequisite PortfolioName is missing from execution data.",
+    "ambiguousSourceProductMessage" : "The deletion prerequisite must identify exactly one product.",
+    "productSearchPlaceholder" : "Search Product or Idea",
+    "featuresTab" : "Features",
+    "deleteAction" : "Delete",
+    "featureDeletedMessage" : "Feature deleted successfully.",
+    "productDeletedMessage" : "Product deleted successfully.",
+    "featureDeleteReason" : "Delete the automated linked feature before deleting its recorded product.",
+    "productDeleteReason" : "Delete the recorded automation product after verifying its linked feature has been deleted.",
+    "featureToCreate" : {
+      "title" : "Automation Linked Feature For Deletion",
+      "description" : "Linked feature created to validate feature deletion before deleting the recorded product.",
+      "status" : "Not Started",
+      "phases" : [ "Define", "Design", "Develop", "Deploy" ]
     }
   },
-  "maturityAssesmentAtProductLevel": {
-    "title": "Automation Private Product Maturity Assessment",
-    "publicProduct": false,
-    "productRelease": {
-      "trainNamePrefix": "Digital",
-      "trainDescription": "Coordinate digital platform hotfix delivery and product release readiness.",
-      "tagsLabel": "Tags",
-      "tag": "Digital",
-      "trainCreatedMessage": "Release Train created successfully",
-      "releaseNamePrefix": "Digital Platform Hotfix",
-      "versionPrefix": "2026.06",
-      "releaseIdPrefix": "DIGITAL-HOTFIX",
-      "objective": "Deliver verified digital platform fixes - complete product acceptance",
-      "objectiveMaxLength": 255,
-      "objectivePattern": "^[A-Za-z0-9 -]+$",
-      "objectiveValidationMessage": "Maximum 255 characters allowed including alphanumeric characters and special characters hyphen and dash.",
-      "sprintName": "Digital Hotfix Acceptance Sprint",
-      "sprintLabel": "Sprint Name",
-      "timelineLabel": "Timeline",
-      "timeline": "01-Jun-2026 - 31-Dec-2026",
-      "releaseDateLabel": "Release Date",
-      "releaseDate": "31-Dec-2026",
-      "manager": "ai1 automation",
-      "type": "Hotfix",
-      "impact": "High",
-      "risk": "Medium",
-      "releaseDropdowns": {
-        "Release Status": "In Progress"
+  "maturityAssesmentAtProductLevel" : {
+    "title" : "Automation Private Product Maturity Assessment",
+    "publicProduct" : false,
+    "productRelease" : {
+      "trainNamePrefix" : "Digital",
+      "trainDescription" : "Coordinate digital platform hotfix delivery and product release readiness.",
+      "tagsLabel" : "Tags",
+      "tag" : "Digital",
+      "trainCreatedMessage" : "Release Train created successfully",
+      "releaseNamePrefix" : "Digital Platform Hotfix",
+      "versionPrefix" : "2026.06",
+      "releaseIdPrefix" : "DIGITAL-HOTFIX",
+      "objective" : "Deliver verified digital platform fixes - complete product acceptance",
+      "objectiveMaxLength" : 255,
+      "objectivePattern" : "^[A-Za-z0-9 -]+$",
+      "objectiveValidationMessage" : "Maximum 255 characters allowed including alphanumeric characters and special characters hyphen and dash.",
+      "sprintName" : "Digital Hotfix Acceptance Sprint",
+      "sprintLabel" : "Sprint Name",
+      "timelineLabel" : "Timeline",
+      "timeline" : "01-Jun-2026 - 31-Dec-2026",
+      "releaseDateLabel" : "Release Date",
+      "releaseDate" : "31-Dec-2026",
+      "manager" : "ai1 automation",
+      "type" : "Hotfix",
+      "impact" : "High",
+      "risk" : "Medium",
+      "releaseDropdowns" : {
+        "Release Status" : "In Progress"
       },
-      "releaseCreatedMessage": "Release created successfully.",
-      "releasesTab": "Releases",
-      "joinReleaseButton": "Join Release",
-      "joinReleaseTitle": "Join Release",
-      "trainSelectLabel": "Select Release Train",
-      "releaseSelectLabel": "Select Release",
-      "selectButton": "Select",
-      "productReleaseFields": {
-        "Product Release Label": "Product Delivery Maturity Release"
+      "releaseCreatedMessage" : "Release created successfully.",
+      "releasesTab" : "Releases",
+      "joinReleaseButton" : "Join Release",
+      "joinReleaseTitle" : "Join Release",
+      "trainSelectLabel" : "Select Release Train",
+      "releaseSelectLabel" : "Select Release",
+      "selectButton" : "Select",
+      "productReleaseFields" : {
+        "Product Release Label" : "Product Delivery Maturity Release"
       },
-      "productReleaseDropdowns": {
-        "Product Release Manager": "ai1 automation",
-        "Release Status": "Completed",
-        "Stage": "UAT",
-        "Customer(s)": "Customer_Automation"
+      "productReleaseDropdowns" : {
+        "Product Release Manager" : "ai1 automation",
+        "Release Status" : "Completed",
+        "Stage" : "UAT",
+        "Customer(s)" : "Customer_Automation"
       },
-      "saveButton": "Join",
-      "joinedMessage": "Joined release successfully."
+      "saveButton" : "Join",
+      "joinedMessage" : "Joined release successfully."
     },
-    "maturityAssessment": {
-      "menuAction": "Maturity Assessment",
-      "assessmentPath": "/projects/technical-maturity/context/",
-      "newAssessmentButton": "New Assessment",
-      "nameLabel": "Assessment Name",
-      "namePlaceholder": "Provide a name for the assessment",
-      "namePrefix": "ProductDelivery",
-      "typeLabel": "Type",
-      "releaseLabel": "Release Name",
-      "type": "Product",
-      "subCategory": "Product Delivery",
-      "respondent": "API Automation",
-      "responseDueDate": "30-Jun-2027",
-      "initiateButton": "Initiate",
-      "initiatedMessage": "initiated assessment successfully"
+    "maturityAssessment" : {
+      "menuAction" : "Maturity Assessment",
+      "assessmentPath" : "/projects/technical-maturity/context/",
+      "newAssessmentButton" : "New Assessment",
+      "nameLabel" : "Assessment Name",
+      "namePlaceholder" : "Provide a name for the assessment",
+      "namePrefix" : "ProductDelivery",
+      "typeLabel" : "Type",
+      "releaseLabel" : "Release Name",
+      "type" : "Product",
+      "subCategory" : "Product Delivery",
+      "respondent" : "API Automation",
+      "responseDueDate" : "30-Jun-2027",
+      "initiateButton" : "Initiate",
+      "initiatedMessage" : "initiated assessment successfully"
     },
-    "assessmentName": "TeamPractices_20261027_210841_777"
+    "assessmentName" : "TeamPractices_20261027_210841_777"
   },
-  "MaturityAssessmentSaveWithoutInitiating": {
-    "title": "Automation Private Product Saved Maturity Assessment",
-    "publicProduct": false,
-    "maturityAssessment": {
-      "menuAction": "Maturity Assessment",
-      "assessmentPath": "/projects/technical-maturity/context/",
-      "newAssessmentButton": "New Assessment",
-      "nameLabel": "Assessment Name",
-      "namePlaceholder": "Provide a name for the assessment",
-      "namePrefix": "ProductDraft",
-      "typeLabel": "Type",
-      "releaseLabel": "Release Name",
-      "type": "Product",
-      "subCategory": "Product Delivery",
-      "respondent": "API Automation",
-      "responseDueDate": "30-Jun-2027",
-      "initiateButton": "Initiate"
+  "MaturityAssessmentSaveWithoutInitiating" : {
+    "title" : "Automation Private Product Saved Maturity Assessment",
+    "publicProduct" : false,
+    "maturityAssessment" : {
+      "menuAction" : "Maturity Assessment",
+      "assessmentPath" : "/projects/technical-maturity/context/",
+      "newAssessmentButton" : "New Assessment",
+      "nameLabel" : "Assessment Name",
+      "namePlaceholder" : "Provide a name for the assessment",
+      "namePrefix" : "ProductDraft",
+      "typeLabel" : "Type",
+      "releaseLabel" : "Release Name",
+      "type" : "Product",
+      "subCategory" : "Product Delivery",
+      "respondent" : "API Automation",
+      "responseDueDate" : "30-Jun-2027",
+      "initiateButton" : "Initiate"
     },
-    "assessmentDraft": {
-      "backButton": "Back",
-      "currentAssessmentsLabel": "Current Assessments",
-      "loadTimeoutMs": 90000
+    "assessmentDraft" : {
+      "backButton" : "Back",
+      "currentAssessmentsLabel" : "Current Assessments",
+      "loadTimeoutMs" : 90000
     }
   },
-  "VerifyMaturityAssessmentInBaselinedAssessment": {
-    "baselineAssessment": {
-      "currentAssessmentsTab": "Current Assessments",
-      "expectedStatus": "Completed",
-      "loadTimeoutMs": 90000,
-      "baseline": {
-        "baselineButton": "Baseline",
-        "confirmationMessage": "Are you sure you would like to baseline this assessment?",
-        "yesButton": "Yes",
-        "baselinedMessage": "Assessment baselined successfully.",
-        "baselinedAssessmentsTab": "Baselined Assessments"
+  "VerifyMaturityAssessmentInBaselinedAssessment" : {
+    "baselineAssessment" : {
+      "currentAssessmentsTab" : "Current Assessments",
+      "expectedStatus" : "Completed",
+      "loadTimeoutMs" : 90000,
+      "baseline" : {
+        "baselineButton" : "Baseline",
+        "confirmationMessage" : "Are you sure you would like to baseline this assessment?",
+        "yesButton" : "Yes",
+        "baselinedMessage" : "Assessment baselined successfully.",
+        "baselinedAssessmentsTab" : "Baselined Assessments"
       }
     }
   },
-  "VerifyMaturityAssessmentInCurrentAssessment": {
-    "currentAssessment": {
-      "backButton": "Back",
-      "currentAssessmentsLabel": "Current Assessments",
-      "expectedStatus": "In Progress",
-      "loadTimeoutMs": 90000
+  "VerifyMaturityAssessmentInCurrentAssessment" : {
+    "currentAssessment" : {
+      "backButton" : "Back",
+      "currentAssessmentsLabel" : "Current Assessments",
+      "expectedStatus" : "In Progress",
+      "loadTimeoutMs" : 90000
     }
   },
-  "IntiateAndDiscardMaturityAssessment": {
-    "assessmentDiscard": {
-      "backButton": "Back",
-      "discardAction": "Discard Assessment",
-      "confirmationMessage": "Are you sure you would like to discard this assessment?",
-      "yesButton": "Yes",
-      "discardedMessage": "Assessment discarded successfully."
+  "IntiateAndDiscardMaturityAssessment" : {
+    "assessmentDiscard" : {
+      "backButton" : "Back",
+      "discardAction" : "Discard Assessment",
+      "confirmationMessage" : "Are you sure you would like to discard this assessment?",
+      "yesButton" : "Yes",
+      "discardedMessage" : "Assessment discarded successfully."
     }
   },
-  "maturityAssesmentAtTeamLevel": {
-    "title": "Automation Private Product Team Maturity Assessment",
-    "publicProduct": false,
-    "maturityAssessment": {
-      "menuAction": "Maturity Assessment",
-      "assessmentPath": "/projects/technical-maturity/context/",
-      "newAssessmentButton": "New Assessment",
-      "nameLabel": "Assessment Name",
-      "namePlaceholder": "Provide a name for the assessment",
-      "namePrefix": "TeamPractices",
-      "typeLabel": "Type",
-      "releaseLabel": "Release Name",
-      "type": "Team",
-      "subCategory": "Team Practices",
-      "respondent": "API Automation",
-      "responseDueDate": "30-Jun-2027",
-      "initiateButton": "Initiate",
-      "initiatedMessage": "initiated assessment successfully"
+  "maturityAssesmentAtTeamLevel" : {
+    "title" : "Automation Private Product Team Maturity Assessment",
+    "publicProduct" : false,
+    "maturityAssessment" : {
+      "menuAction" : "Maturity Assessment",
+      "assessmentPath" : "/projects/technical-maturity/context/",
+      "newAssessmentButton" : "New Assessment",
+      "nameLabel" : "Assessment Name",
+      "namePlaceholder" : "Provide a name for the assessment",
+      "namePrefix" : "TeamPractices",
+      "typeLabel" : "Type",
+      "releaseLabel" : "Release Name",
+      "type" : "Team",
+      "subCategory" : "Team Practices",
+      "respondent" : "API Automation",
+      "responseDueDate" : "30-Jun-2027",
+      "initiateButton" : "Initiate",
+      "initiatedMessage" : "initiated assessment successfully"
     },
-    "assessmentName": "TeamPractices_20261027_194408_603"
+    "assessmentName" : "TeamPractices_20261027_194408_603"
   },
-  "maturityAssesmentTeamLevelwithSprint": {
-    "title": "Automation Private Product Team Sprint Maturity Assessment",
-    "publicProduct": false,
-    "maturityAssessment": {
-      "menuAction": "Maturity Assessment",
-      "assessmentPath": "/projects/technical-maturity/context/",
-      "newAssessmentButton": "New Assessment",
-      "nameLabel": "Assessment Name",
-      "namePlaceholder": "Provide a name for the assessment",
-      "namePrefix": "TeamSprint",
-      "typeLabel": "Type",
-      "type": "Team",
-      "subCategory": "Team Practices",
-      "respondent": "API Automation",
-      "responseDueDate": "30-Jun-2027",
-      "initiateButton": "Initiate",
-      "initiatedMessage": "initiated assessment successfully",
-      "associateWithLabel": "Associate With",
-      "associateWith": "Sprint",
-      "sprintLabel": "Sprint Name",
-      "sprintName": "MDA Sprint 6",
-      "sprintUnavailableMessage": "No Sprints found for association. Create a Sprint in the configured Agile Tool"
+  "maturityAssesmentTeamLevelwithSprint" : {
+    "title" : "Automation Private Product Team Sprint Maturity Assessment",
+    "publicProduct" : false,
+    "maturityAssessment" : {
+      "menuAction" : "Maturity Assessment",
+      "assessmentPath" : "/projects/technical-maturity/context/",
+      "newAssessmentButton" : "New Assessment",
+      "nameLabel" : "Assessment Name",
+      "namePlaceholder" : "Provide a name for the assessment",
+      "namePrefix" : "TeamSprint",
+      "typeLabel" : "Type",
+      "type" : "Team",
+      "subCategory" : "Team Practices",
+      "respondent" : "API Automation",
+      "responseDueDate" : "30-Jun-2027",
+      "initiateButton" : "Initiate",
+      "initiatedMessage" : "initiated assessment successfully",
+      "associateWithLabel" : "Associate With",
+      "associateWith" : "Sprint",
+      "sprintLabel" : "Sprint Name",
+      "sprintName" : "MDA Sprint 6",
+      "sprintUnavailableMessage" : "No Sprints found for association. Create a Sprint in the configured Agile Tool"
     },
-    "overviewTab": "Overview",
-    "teamsTab": "Teams",
-    "addMemberTeamButton": "Add Member/Team",
-    "addAllocationButton": "Add",
-    "detailsSavedMessage": "Product details saved successfully.",
-    "sprintSetup": {
-      "editAction": "View Details or Edit",
-      "othersTab": "Others",
-      "productDropdowns": {
-        "Agile Tool Project Key": "CDA",
-        "Wikispace": "Playground",
-        "Root Page": "/wiki/spaces/PLAYG/pages/3002990659/Known+Issues"
+    "overviewTab" : "Overview",
+    "teamsTab" : "Teams",
+    "addMemberTeamButton" : "Add Member/Team",
+    "addAllocationButton" : "Add",
+    "detailsSavedMessage" : "Product details saved successfully.",
+    "sprintSetup" : {
+      "editAction" : "View Details or Edit",
+      "othersTab" : "Others",
+      "productDropdowns" : {
+        "Agile Tool Project Key" : "CDA",
+        "Wikispace" : "Playground",
+        "Root Page" : "/wiki/spaces/PLAYG/pages/3002990659/Known+Issues"
       },
-      "boardDropdowns": {
-        "Agile Team Board": "MDA board"
+      "boardDropdowns" : {
+        "Agile Team Board" : "MDA board"
       },
-      "teamName": "CaliboSwiftAutomation",
-      "teamCategory": "Teams",
-      "teamAddedMessage": "Member or team added successfully."
+      "teamName" : "CaliboSwiftAutomation",
+      "teamCategory" : "Teams",
+      "teamAddedMessage" : "Member or team added successfully."
     },
-    "productRelease": {
-      "trainNamePrefix": "Digital",
-      "trainDescription": "Coordinate digital platform hotfix delivery and product release readiness.",
-      "tagsLabel": "Tags",
-      "tag": "Digital",
-      "trainCreatedMessage": "Release Train created successfully",
-      "releaseNamePrefix": "Digital Platform Hotfix",
-      "versionPrefix": "2026.06",
-      "releaseIdPrefix": "DIGITAL-HOTFIX",
-      "objective": "Deliver verified digital platform fixes - complete product acceptance",
-      "objectiveMaxLength": 255,
-      "objectivePattern": "^[A-Za-z0-9 -]+$",
-      "objectiveValidationMessage": "Maximum 255 characters allowed including alphanumeric characters and special characters hyphen and dash.",
-      "sprintName": "Digital Hotfix Acceptance Sprint",
-      "sprintLabel": "Sprint Name",
-      "timelineLabel": "Timeline",
-      "timeline": "01-Jun-2026 - 31-Dec-2026",
-      "releaseDateLabel": "Release Date",
-      "releaseDate": "31-Dec-2026",
-      "manager": "ai1 automation",
-      "type": "Hotfix",
-      "impact": "High",
-      "risk": "Medium",
-      "releaseDropdowns": {
-        "Release Status": "In Progress"
+    "productRelease" : {
+      "trainNamePrefix" : "Digital",
+      "trainDescription" : "Coordinate digital platform hotfix delivery and product release readiness.",
+      "tagsLabel" : "Tags",
+      "tag" : "Digital",
+      "trainCreatedMessage" : "Release Train created successfully",
+      "releaseNamePrefix" : "Digital Platform Hotfix",
+      "versionPrefix" : "2026.06",
+      "releaseIdPrefix" : "DIGITAL-HOTFIX",
+      "objective" : "Deliver verified digital platform fixes - complete product acceptance",
+      "objectiveMaxLength" : 255,
+      "objectivePattern" : "^[A-Za-z0-9 -]+$",
+      "objectiveValidationMessage" : "Maximum 255 characters allowed including alphanumeric characters and special characters hyphen and dash.",
+      "sprintName" : "Digital Hotfix Acceptance Sprint",
+      "sprintLabel" : "Sprint Name",
+      "timelineLabel" : "Timeline",
+      "timeline" : "01-Jun-2026 - 31-Dec-2026",
+      "releaseDateLabel" : "Release Date",
+      "releaseDate" : "31-Dec-2026",
+      "manager" : "ai1 automation",
+      "type" : "Hotfix",
+      "impact" : "High",
+      "risk" : "Medium",
+      "releaseDropdowns" : {
+        "Release Status" : "In Progress"
       },
-      "releaseCreatedMessage": "Release created successfully.",
-      "releasesTab": "Releases",
-      "joinReleaseButton": "Join Release",
-      "joinReleaseTitle": "Join Release",
-      "trainSelectLabel": "Select Release Train",
-      "releaseSelectLabel": "Select Release",
-      "selectButton": "Select",
-      "productReleaseFields": {
-        "Product Release Label": "Product Delivery Maturity Release"
+      "releaseCreatedMessage" : "Release created successfully.",
+      "releasesTab" : "Releases",
+      "joinReleaseButton" : "Join Release",
+      "joinReleaseTitle" : "Join Release",
+      "trainSelectLabel" : "Select Release Train",
+      "releaseSelectLabel" : "Select Release",
+      "selectButton" : "Select",
+      "productReleaseFields" : {
+        "Product Release Label" : "Product Delivery Maturity Release"
       },
-      "productReleaseDropdowns": {
-        "Product Release Manager": "ai1 automation",
-        "Sprint": "MDA Sprint 6",
-        "Stage": "QA"
+      "productReleaseDropdowns" : {
+        "Product Release Manager" : "ai1 automation",
+        "Sprint" : "MDA Sprint 6",
+        "Stage" : "QA"
       },
-      "saveButton": "Join",
-      "joinedMessage": "Joined release successfully."
+      "saveButton" : "Join",
+      "joinedMessage" : "Joined release successfully."
     },
-    "assessmentName": "TeamSprint_20261028_110201_829"
+    "assessmentName" : "TeamSprint_20261028_110201_829"
   },
-  "MaturityAssessmentCompletedAssessmentValidation": {
-    "assessmentName": "ProductDelivery_20261023_124601_892",
-    "assessmentResponse": {
-      "profileLabel": "Profile",
-      "myAssessmentsLabel": "My Assessments",
-      "searchByNamePlaceholder": "Search by Name",
-      "startButton": "Start",
-      "question": "Evaluate product development and delivery maturity",
-      "answer": "yes",
-      "loadTimeoutMs": 90000
+  "MaturityAssessmentCompletedAssessmentValidation" : {
+    "assessmentName" : "ProductDelivery_20261023_124601_892",
+    "assessmentResponse" : {
+      "profileLabel" : "Profile",
+      "myAssessmentsLabel" : "My Assessments",
+      "searchByNamePlaceholder" : "Search by Name",
+      "startButton" : "Start",
+      "question" : "Evaluate product development and delivery maturity",
+      "answer" : "yes",
+      "loadTimeoutMs" : 90000
     },
-    "assessmentCompletion": {
-      "submitButton": "Submit",
-      "responsesSubmittedMessage": "Your responses to the assessment are submitted successfully.",
-      "completedStatus": "Completed",
-      "completionPercentage": "100%",
-      "viewDetailsButton": "View Details"
+    "assessmentCompletion" : {
+      "submitButton" : "Submit",
+      "responsesSubmittedMessage" : "Your responses to the assessment are submitted successfully.",
+      "completedStatus" : "Completed",
+      "completionPercentage" : "100%",
+      "viewDetailsButton" : "View Details"
     }
   },
-  "SaveMaturityAssessmentWithoutSubmitting": {
-    "assessmentName": "TeamPractices_20261027_210841_777",
-    "assessmentResponse": {
-      "profileLabel": "Profile",
-      "myAssessmentsLabel": "My Assessments",
-      "searchByNamePlaceholder": "Search by Name",
-      "startButton": "Start",
-      "question": "Evaluate product development and delivery maturity",
-      "answer": "yes",
-      "saveAndExitButton": "Save and Exit",
-      "responsesSavedMessage": "Your responses to the assessment are saved successfully.",
-      "notSubmittedStatus": "Not Submitted",
-      "resumeButton": "Resume",
-      "loadTimeoutMs": 90000
+  "SaveMaturityAssessmentWithoutSubmitting" : {
+    "assessmentName" : "TeamPractices_20261027_210841_777",
+    "assessmentResponse" : {
+      "profileLabel" : "Profile",
+      "myAssessmentsLabel" : "My Assessments",
+      "searchByNamePlaceholder" : "Search by Name",
+      "startButton" : "Start",
+      "question" : "Evaluate product development and delivery maturity",
+      "answer" : "yes",
+      "saveAndExitButton" : "Save and Exit",
+      "responsesSavedMessage" : "Your responses to the assessment are saved successfully.",
+      "notSubmittedStatus" : "Not Submitted",
+      "resumeButton" : "Resume",
+      "loadTimeoutMs" : 90000
     }
   },
-  "UploadDocumentAsLink": {
-    "document": {
-      "menuAction": "Documents",
-      "addDocumentButton": "Add Document",
-      "typeLabel": "Type",
-      "descriptionLabel": "Description",
-      "addButton": "Add",
-      "type": "Link",
-      "urlLabel": "URL",
-      "url": "https://wingify.com/glossary/split-url-testing/",
-      "nameLabel": "Name",
-      "name": "Guide",
-      "description": "A guide to split URL testing for product experiments.",
-      "successMessage": "Link added successfully.",
-      "linkOpenMessage": "The added document link should open a browser page."
+  "UploadDocumentAsLink" : {
+    "document" : {
+      "menuAction" : "Documents",
+      "addDocumentButton" : "Add Document",
+      "typeLabel" : "Type",
+      "descriptionLabel" : "Description",
+      "addButton" : "Add",
+      "type" : "Link",
+      "urlLabel" : "URL",
+      "url" : "https://wingify.com/glossary/split-url-testing/",
+      "nameLabel" : "Name",
+      "name" : "Guide",
+      "description" : "A guide to split URL testing for product experiments.",
+      "successMessage" : "Link added successfully.",
+      "linkOpenMessage" : "The added document link should open a browser page."
     }
   },
-  "UploadDocumentAsImage": {
-    "document": {
-      "menuAction": "Documents",
-      "addDocumentButton": "Add Document",
-      "typeLabel": "Type",
-      "descriptionLabel": "Description",
-      "addButton": "Add",
-      "type": "Document",
-      "browseButton": "Browse this computer",
-      "filePath": "src/test/resources/testdata/files/Pro/portfolio-logo.png",
-      "name": "Logo.png",
-      "contentType": "image/png",
-      "description": "Portfolio logo for the private product documentation.",
-      "successMessage": "Document added successfully.",
-      "downloadFailureMessage": "The added document should download successfully."
+  "UploadDocumentAsImage" : {
+    "document" : {
+      "menuAction" : "Documents",
+      "addDocumentButton" : "Add Document",
+      "typeLabel" : "Type",
+      "descriptionLabel" : "Description",
+      "addButton" : "Add",
+      "type" : "Document",
+      "browseButton" : "Browse this computer",
+      "filePath" : "src/test/resources/testdata/files/Pro/portfolio-logo.png",
+      "name" : "Logo.png",
+      "contentType" : "image/png",
+      "description" : "Portfolio logo for the private product documentation.",
+      "successMessage" : "Document added successfully.",
+      "downloadFailureMessage" : "The added document should download successfully."
     }
   },
-  "MaturityAssessmentCompletedTeamLevelWithSprintAssessmentValidation": {
-    "assessmentResponse": {
-      "profileLabel": "Profile",
-      "myAssessmentsLabel": "My Assessments",
-      "searchByNamePlaceholder": "Search by Name",
-      "startButton": "Start",
-      "question": "Does the team consistently follow defined Agile practices during sprint planning and execution?",
-      "answer": "yes",
-      "loadTimeoutMs": 90000
+  "MaturityAssessmentCompletedTeamLevelWithSprintAssessmentValidation" : {
+    "assessmentResponse" : {
+      "profileLabel" : "Profile",
+      "myAssessmentsLabel" : "My Assessments",
+      "searchByNamePlaceholder" : "Search by Name",
+      "startButton" : "Start",
+      "question" : "Does the team consistently follow defined Agile practices during sprint planning and execution?",
+      "answer" : "yes",
+      "loadTimeoutMs" : 90000
     },
-    "assessmentCompletion": {
-      "submitButton": "Submit",
-      "responsesSubmittedMessage": "Your responses to the assessment are submitted successfully.",
-      "completedStatus": "Completed",
-      "completionPercentage": "100%",
-      "viewDetailsButton": "View Details"
+    "assessmentCompletion" : {
+      "submitButton" : "Submit",
+      "responsesSubmittedMessage" : "Your responses to the assessment are submitted successfully.",
+      "completedStatus" : "Completed",
+      "completionPercentage" : "100%",
+      "viewDetailsButton" : "View Details"
     },
-    "assessmentName": "TeamSprint_20261028_110201_829"
+    "assessmentName" : "TeamSprint_20261028_110201_829"
   },
-  "MaturityAssessmentCompletedTeamLevelAssessmentValidation": {
-    "assessmentResponse": {
-      "profileLabel": "Profile",
-      "myAssessmentsLabel": "My Assessments",
-      "searchByNamePlaceholder": "Search by Name",
-      "startButton": "Start",
-      "question": "Does the team consistently follow defined Agile practices during sprint planning and execution?",
-      "answer": "yes",
-      "loadTimeoutMs": 90000
+  "MaturityAssessmentCompletedTeamLevelAssessmentValidation" : {
+    "assessmentResponse" : {
+      "profileLabel" : "Profile",
+      "myAssessmentsLabel" : "My Assessments",
+      "searchByNamePlaceholder" : "Search by Name",
+      "startButton" : "Start",
+      "question" : "Does the team consistently follow defined Agile practices during sprint planning and execution?",
+      "answer" : "yes",
+      "loadTimeoutMs" : 90000
     },
-    "assessmentCompletion": {
-      "submitButton": "Submit",
-      "responsesSubmittedMessage": "Your responses to the assessment are submitted successfully.",
-      "completedStatus": "Completed",
-      "completionPercentage": "100%",
-      "viewDetailsButton": "View Details"
+    "assessmentCompletion" : {
+      "submitButton" : "Submit",
+      "responsesSubmittedMessage" : "Your responses to the assessment are submitted successfully.",
+      "completedStatus" : "Completed",
+      "completionPercentage" : "100%",
+      "viewDetailsButton" : "View Details"
     },
-    "assessmentName": "TeamPractices_20261027_194408_603"
+    "assessmentName" : "TeamPractices_20261027_194408_603"
   },
-  "VerifyTeamLevelMaturityAssessmentInBaselinedAssessment": {
-    "baselineAssessment": {
-      "currentAssessmentsTab": "Current Assessments",
-      "expectedStatus": "Completed",
-      "loadTimeoutMs": 90000,
-      "baseline": {
-        "baselineButton": "Baseline",
-        "confirmationMessage": "Are you sure you would like to baseline this assessment?",
-        "yesButton": "Yes",
-        "baselinedMessage": "Assessment baselined successfully.",
-        "baselinedAssessmentsTab": "Baselined Assessments"
+  "VerifyTeamLevelMaturityAssessmentInBaselinedAssessment" : {
+    "baselineAssessment" : {
+      "currentAssessmentsTab" : "Current Assessments",
+      "expectedStatus" : "Completed",
+      "loadTimeoutMs" : 90000,
+      "baseline" : {
+        "baselineButton" : "Baseline",
+        "confirmationMessage" : "Are you sure you would like to baseline this assessment?",
+        "yesButton" : "Yes",
+        "baselinedMessage" : "Assessment baselined successfully.",
+        "baselinedAssessmentsTab" : "Baselined Assessments"
       }
     }
   },
-  "VerifyTeamLevelMaturityAssessmentInCurrentAssessment": {
-    "currentAssessment": {
-      "backButton": "Back",
-      "currentAssessmentsLabel": "Current Assessments",
-      "expectedStatus": "In Progress",
-      "loadTimeoutMs": 90000
+  "VerifyTeamLevelMaturityAssessmentInCurrentAssessment" : {
+    "currentAssessment" : {
+      "backButton" : "Back",
+      "currentAssessmentsLabel" : "Current Assessments",
+      "expectedStatus" : "In Progress",
+      "loadTimeoutMs" : 90000
     }
   },
-  "VerifyBaselinedAssessmentsSearchByProductNameAtProdcutLevel": {
-    "productName": "Automation Private Product Maturity Assessment_20261027_125210_988",
-    "assessmentName": "ProductDelivery_20261027_125317_976",
-    "baselinedAssessmentSearch": {
-      "baselinedAssessmentsTab": "Baselined Assessments",
-      "searchPlaceholder": "Search by Product name",
-      "productColumnLabel": "Product",
-      "missingProductNameMessage": "The created product name must be saved before searching baselined assessments.",
-      "savedProductNameMismatchMessage": "The product name saved in the scenario must match the product created by this test.",
-      "loadTimeoutMs": 30000
+  "VerifyBaselinedAssessmentsSearchByProductNameAtProdcutLevel" : {
+    "productName" : "Automation Private Product Maturity Assessment_20261027_125210_988",
+    "assessmentName" : "ProductDelivery_20261027_125317_976",
+    "baselinedAssessmentSearch" : {
+      "baselinedAssessmentsTab" : "Baselined Assessments",
+      "searchPlaceholder" : "Search by Product name",
+      "productColumnLabel" : "Product",
+      "missingProductNameMessage" : "The created product name must be saved before searching baselined assessments.",
+      "savedProductNameMismatchMessage" : "The product name saved in the scenario must match the product created by this test.",
+      "loadTimeoutMs" : 30000
     }
   },
-  "VerifyCurrentAssessmentsSearchByProductNameAtProdcutLevel": {
-    "productName": "Automation Private Product Maturity Assessment_20261027_131216_927",
-    "assessmentName": "ProductDelivery_20261027_131337_318",
-    "missingSearchProductNameMessage": "The product name must be saved in this scenario before searching Current Assessments.",
-    "savedSearchProductNameMismatchMessage": "The saved product name must match the product created by this test.",
-    "releaseNameMismatchMessage": "The release name must be available to validate Current Assessments release navigation."
+  "VerifyCurrentAssessmentsSearchByProductNameAtProdcutLevel" : {
+    "productName" : "Automation Private Product Maturity Assessment_20261027_131216_927",
+    "assessmentName" : "ProductDelivery_20261027_131337_318",
+    "missingSearchProductNameMessage" : "The product name must be saved in this scenario before searching Current Assessments.",
+    "savedSearchProductNameMismatchMessage" : "The saved product name must match the product created by this test.",
+    "releaseNameMismatchMessage" : "The release name must be available to validate Current Assessments release navigation."
   },
-  "VerifyCurrentAssessmentsPageNavigationvaldaitonAtProdcutLevel": {
-    "assessmentPagination": {
-      "pageNumber": 2,
-      "expandedPageSize": 25,
-      "loadTimeoutMs": 90000,
-      "emptyRecordMessage": "Loaded Product Current Assessments records must not be blank."
+  "VerifyCurrentAssessmentsPageNavigationvaldaitonAtProdcutLevel" : {
+    "assessmentPagination" : {
+      "pageNumber" : 2,
+      "expandedPageSize" : 25,
+      "loadTimeoutMs" : 90000,
+      "emptyRecordMessage" : "Loaded Product Current Assessments records must not be blank."
     }
   },
-  "VerifyBaselinedAssessmentsPageNavigationValidationAtProductLevel": {
-    "assessmentPagination": {
-      "pageNumber": 2,
-      "expandedPageSize": 25,
-      "loadTimeoutMs": 90000,
-      "emptyRecordMessage": "Loaded Product Baselined Assessments records must not be blank."
+  "VerifyBaselinedAssessmentsPageNavigationValidationAtProductLevel" : {
+    "assessmentPagination" : {
+      "pageNumber" : 2,
+      "expandedPageSize" : 25,
+      "loadTimeoutMs" : 90000,
+      "emptyRecordMessage" : "Loaded Product Baselined Assessments records must not be blank."
     }
   },
-  "VerifyBaselinedAssessmentsSearchByTeamNameAtTeamLevel": {
-    "teamName": "CaliboSwiftAutomation",
-    "baselinedAssessmentSearch": {
-      "baselinedAssessmentsTab": "Baselined Assessments",
-      "searchPlaceholder": "Search by Team name",
-      "teamNavigationMismatchMessage": "The opened team name must match the team selected from Baselined Assessments.",
-      "loadTimeoutMs": 30000
+  "VerifyBaselinedAssessmentsSearchByTeamNameAtTeamLevel" : {
+    "teamName" : "CaliboSwiftAutomation",
+    "baselinedAssessmentSearch" : {
+      "baselinedAssessmentsTab" : "Baselined Assessments",
+      "searchPlaceholder" : "Search by Team name",
+      "teamNavigationMismatchMessage" : "The opened team name must match the team selected from Baselined Assessments.",
+      "loadTimeoutMs" : 30000
     }
   },
-  "VerifyCurrentAssessmentsSearchByTeamNameAtTeamLevel": {
-    "teamName": "CaliboSwiftAutomation",
-    "assessmentName": "TeamPractices_20261027_210841_777",
-    "currentAssessment": {
-      "backButton": "Back",
-      "currentAssessmentsLabel": "Current Assessments",
-      "expectedStatus": "In Progress",
-      "loadTimeoutMs": 90000
+  "VerifyCurrentAssessmentsSearchByTeamNameAtTeamLevel" : {
+    "teamName" : "CaliboSwiftAutomation",
+    "assessmentName" : "TeamPractices_20261027_210841_777",
+    "currentAssessment" : {
+      "backButton" : "Back",
+      "currentAssessmentsLabel" : "Current Assessments",
+      "expectedStatus" : "In Progress",
+      "loadTimeoutMs" : 90000
     },
-    "teamAssessmentSearch": {
-      "searchPlaceholder": "Search by Team name",
-      "missingTeamNameMessage": "The assessed team name must be saved before searching Current Assessments.",
-      "savedTeamNameMismatchMessage": "The saved team name must match the team associated with this assessment.",
-      "unexpectedTeamNameMessage": "Every Current Assessments search result must match the saved team name.",
-      "expectedResultStatus": "Not Started",
-      "loadTimeoutMs": 30000
+    "teamAssessmentSearch" : {
+      "searchPlaceholder" : "Search by Team name",
+      "missingTeamNameMessage" : "The assessed team name must be saved before searching Current Assessments.",
+      "savedTeamNameMismatchMessage" : "The saved team name must match the team associated with this assessment.",
+      "unexpectedTeamNameMessage" : "Every Current Assessments search result must match the saved team name.",
+      "expectedResultStatus" : "Not Started",
+      "loadTimeoutMs" : 30000
     }
   },
-  "VerifyCurrentAssessmentsPageNavigationValidationAtTeamLevel": {
-    "assessmentPagination": {
-      "pageNumber": 2,
-      "initialPageSize": 10,
-      "expandedPageSize": 25,
-      "loadTimeoutMs": 90000,
-      "pageNotChangedMessage": "The second Team Current Assessments page must display different records from the first page."
+  "VerifyCurrentAssessmentsPageNavigationValidationAtTeamLevel" : {
+    "assessmentPagination" : {
+      "pageNumber" : 2,
+      "initialPageSize" : 10,
+      "expandedPageSize" : 25,
+      "loadTimeoutMs" : 90000,
+      "pageNotChangedMessage" : "The second Team Current Assessments page must display different records from the first page."
     },
-    "teamPaginationValidation": {
-      "invalidRecordCountMessage": "Team Current Assessments must retain available records within the selected page size.",
-      "emptyRecordMessage": "Loaded Team Current Assessments records must not be blank."
+    "teamPaginationValidation" : {
+      "invalidRecordCountMessage" : "Team Current Assessments must retain available records within the selected page size.",
+      "emptyRecordMessage" : "Loaded Team Current Assessments records must not be blank."
     }
   },
-  "VerifyBaselinedAssessmentsPageNavigationValidationAtTeamLevel": {
-    "assessmentPagination": {
-      "pageNumber": 2,
-      "expandedPageSize": 25,
-      "loadTimeoutMs": 90000,
-      "emptyRecordMessage": "Loaded Team Baselined Assessments records must not be blank."
+  "VerifyBaselinedAssessmentsPageNavigationValidationAtTeamLevel" : {
+    "assessmentPagination" : {
+      "pageNumber" : 2,
+      "expandedPageSize" : 25,
+      "loadTimeoutMs" : 90000,
+      "emptyRecordMessage" : "Loaded Team Baselined Assessments records must not be blank."
     }
   },
-  "createPrivateProductWithDevelopAndDeployPhase": {
-    "title": "Automation Private Develop Deploy Product",
-    "publicProduct": false,
-    "phases": [
-      "Develop",
-      "Deploy"
-    ]
+  "createPrivateProductWithDevelopAndDeployPhase" : {
+    "title" : "Automation Private Develop Deploy Product",
+    "publicProduct" : false,
+    "phases" : [ "Develop", "Deploy" ]
   },
   "addTeamsToProductForFeature" : {
-    "title": "Automation Private Team Allocation Product",
-    "publicProduct": false,
-    "teamsTab": "Teams",
-    "allocationRoleLabel": "Role",
-    "addMemberTeamButton": "Add Member/Team",
-    "addAllocationButton": "Add",
-    "allocations": [
-        {
-            "category": "Teams",
-            "name": "Product Engineering Team",
-            "startDate": "01-Jan-2026",
-            "endDate": "31-Dec-2027",
-            "allocation": "75",
-            "comments": "Allocate the Product Engineering Team to deliver product development and release milestones.",
-            "expectedAllocation": "75 %",
-            "expectedPeriod": "Jan 01, 2026 - Dec 31, 2027",
-            "successMessage": "Member or team added successfully."
-        }
-    ]
-}
+    "title" : "Automation Private Team Allocation Product",
+    "publicProduct" : false,
+    "teamsTab" : "Teams",
+    "allocationRoleLabel" : "Role",
+    "addMemberTeamButton" : "Add Member/Team",
+    "addAllocationButton" : "Add",
+    "allocations" : [ {
+      "category" : "Teams",
+      "name" : "Product Engineering Team",
+      "startDate" : "01-Jan-2026",
+      "endDate" : "31-Dec-2027",
+      "allocation" : "75",
+      "comments" : "Allocate the Product Engineering Team to deliver product development and release milestones.",
+      "expectedAllocation" : "75 %",
+      "expectedPeriod" : "Jan 01, 2026 - Dec 31, 2027",
+      "successMessage" : "Member or team added successfully."
+    } ]
+  }
 }

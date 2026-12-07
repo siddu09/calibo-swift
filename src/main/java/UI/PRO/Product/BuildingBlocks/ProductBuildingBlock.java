@@ -617,6 +617,7 @@ public class ProductBuildingBlock {
         release.setReleaseId(CommonMethods.generateUniqueTitle(releaseData.getReleaseIdPrefix()));
         release.setReleaseObjective(releaseData.getObjective());
         release.setReleaseManager(releaseData.getManager());
+        release.setReleaseManagerDisplayName(releaseData.getManagerDisplayName());
         release.setReleaseType(releaseData.getType());
         release.setImpact(releaseData.getImpact());
         release.setRisk(releaseData.getRisk());

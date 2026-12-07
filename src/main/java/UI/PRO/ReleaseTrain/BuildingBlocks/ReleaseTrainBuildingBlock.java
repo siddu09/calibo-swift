@@ -242,7 +242,9 @@ public class ReleaseTrainBuildingBlock {
         assertThat(editor.version()).hasValue(data.getReleaseVersion());
         assertThat(editor.releaseId()).hasValue(data.getReleaseId());
         assertThat(editor.releaseObjective()).hasValue(original.getReleaseObjective());
-        assertThat(editor.dropdown(update.getManagerLabel())).containsText(original.getReleaseManager());
+        String originalManagerLabel = original.getReleaseManagerDisplayName() != null
+                ? original.getReleaseManagerDisplayName() : original.getReleaseManager();
+        assertThat(editor.dropdown(update.getManagerLabel())).containsText(originalManagerLabel);
         assertThat(editor.field(update.getTimelineLabel()))
                 .hasValue(data.getReleaseFields().get(update.getTimelineLabel()));
 
@@ -255,9 +257,9 @@ public class ReleaseTrainBuildingBlock {
         Assert.assertNotEquals(update.getObjective(), original.getReleaseObjective(),
                 data.getValidationMessages().get("updatedObjective"));
         editor.name().fill(updatedName);
-        editor.removeSelectedDropdownValue(update.getManagerLabel(), original.getReleaseManager()).click();
+        editor.removeSelectedDropdownValue(update.getManagerLabel(), originalManagerLabel).click();
         editor.selectDropDown(update.getManagerLabel(), update.getManager());
-        assertThat(editor.dropdown(update.getManagerLabel())).not().containsText(original.getReleaseManager());
+        assertThat(editor.dropdown(update.getManagerLabel())).not().containsText(originalManagerLabel);
         editor.field(update.getTimelineLabel()).fill(update.getTimeline());
         editor.field(update.getTimelineLabel()).press("Tab");
         editor.releaseObjective().fill(update.getObjective());
@@ -326,6 +328,8 @@ public class ReleaseTrainBuildingBlock {
     public void validateEditedReleaseTrainDetails(ReleaseTrainData data) {
         page.reload();
         CommonMethods.waitForLoaderToDisappear(page);
+        navigateToReleaseTrainPage();
+        CommonMethods.waitForLoaderToDisappear(page);
         searchReleaseTrain();
         assertThat(releaseTrainPage.selectReleaseTrain(data.getUpdatedReleaseTrainName()))
                 .containsText(data.getUpdatedReleaseTrainName());
@@ -382,6 +386,8 @@ public class ReleaseTrainBuildingBlock {
         assertThat(createdTrain).hasCount(0);
 
         page.reload();
+        CommonMethods.waitForLoaderToDisappear(page);
+        navigateToReleaseTrainPage();
         CommonMethods.waitForLoaderToDisappear(page);
         searchReleaseTrain();
         assertThat(releaseTrainPage.searchReleaseTrain()).hasValue(data.getReleaseTrainName());
@@ -481,6 +487,7 @@ public class ReleaseTrainBuildingBlock {
         editRelease.hover();
         editRelease.click();
         details.featureReleaseDropdown(data.getFeatureReleaseLabel()).click();
+        details.featureReleaseSearch(data.getFeatureReleaseLabel()).fill(productReleaseName);
         details.featureReleaseOption(productReleaseName).click();
         details.confirmFeatureRelease(data.getFeatureReleaseLabel()).click();
         ProValidation.validateSuccessMessage(page, data.getFeatureReleaseUpdatedMessage());
@@ -489,6 +496,7 @@ public class ReleaseTrainBuildingBlock {
         page.reload();
         CommonMethods.waitForLoaderToDisappear(page);
 
+        features.waitForFeatureCardHeading(featureName);
         features.featureReleaseIcon(featureName).hover(new Locator.HoverOptions().setTimeout(PRODUCT_NAVIGATION_TIMEOUT_MS));
         Locator tooltip = features.featureReleaseTooltip(productReleaseName);
         assertThat(tooltip).containsText(data.getFeatureReleaseLabel() + ": " + productReleaseName);

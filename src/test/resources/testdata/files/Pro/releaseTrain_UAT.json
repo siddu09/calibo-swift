@@ -1,4 +1,3 @@
-
 {
   "createReleaseTrainAndRelease" : {
     "releaseTrain" : {
@@ -19,10 +18,10 @@
   "CreatenewReleaseTrainAndaddReleaseWithAllfields" : {
     "executionDataFile" : "src/test/resources/output/pro/ProExecutionData.xlsx",
     "resultSheet" : "ProE2E",
-    "releaseTrainName" : "AutoTrain_20261103_185502_009",
-    "releaseName" : "AutoRelease_20261103_185512_691",
-    "releaseVersion" : "2026.06_20261103_185512_691",
-    "releaseId" : "AUT-RELEASE_20261103_185512_691",
+    "releaseTrainName" : "AutoTrain_20261207_183458_167",
+    "releaseName" : "AutoRelease_20261207_183508_541",
+    "releaseVersion" : "2026.06_20261207_183508_541",
+    "releaseId" : "AUT-RELEASE_20261207_183508_541",
     "tagsLabel" : "Tags",
     "tag" : "Digital",
     "trainCreatedMessage" : "Release Train created successfully",
@@ -40,7 +39,8 @@
         "version" : "2026.06",
         "releaseId" : "AUT-RELEASE",
         "releaseObjective" : "Deliver verified digital platform fixes - complete release acceptance",
-        "releaseManager" : "ai1 automation",
+        "releaseManager" : "ai2.automation@calibo.com",
+        "releaseManagerDisplayName" : "ai2 Automation",
         "releaseType" : "Hotfix",
         "impact" : "High",
         "risk" : "Medium"
@@ -57,7 +57,7 @@
     "expectedReleaseDetails" : {
       "Release Date" : "Dec 31, 2026",
       "Release Type" : "Hotfix",
-      "Release Manager(s)" : "ai1 automation",
+      "Release Manager(s)" : "ai2 Automation",
       "Sprint Name" : "Digital Hotfix Acceptance Sprint",
       "Timeline" : "Jun 01, 2026 - Dec 31, 2026",
       "Impact" : "High",
@@ -66,12 +66,32 @@
     }
   },
   "CreatenewReleaseTrainAndAddMultipleReleases" : {
-    "releaseTrainName" : "",
-    "releaseName" : "",
-    "releaseVersion" : "",
-    "releaseId" : "",
-    "releaseNames" : "",
-    "createdReleases" : [ ],
+    "releaseTrainName" : "MultiTrain_20261207_194415_967",
+    "releaseName" : "ReleaseTwo_20261207_194432_679",
+    "releaseVersion" : "2026.02_20261207_194432_679",
+    "releaseId" : "MULTI-TWO_20261207_194432_679",
+    "releaseNames" : "ReleaseOne_20261207_194424_987, ReleaseTwo_20261207_194432_679",
+    "createdReleases" : [ {
+      "version" : "2026.01_20261207_194424_987",
+      "releaseId" : "MULTI-ONE_20261207_194424_987",
+      "releaseObjective" : "Deliver verified digital platform fixes - complete release acceptance",
+      "releaseManager" : "ai2.automation@calibo.com",
+      "releaseManagerDisplayName" : "ai2 Automation",
+      "releaseType" : "Hotfix",
+      "impact" : "High",
+      "risk" : "Medium",
+      "releaseName" : "ReleaseOne_20261207_194424_987"
+    }, {
+      "version" : "2026.02_20261207_194432_679",
+      "releaseId" : "MULTI-TWO_20261207_194432_679",
+      "releaseObjective" : "Deliver verified digital platform fixes - complete release acceptance",
+      "releaseManager" : "ai2.automation@calibo.com",
+      "releaseManagerDisplayName" : "ai2 Automation",
+      "releaseType" : "Hotfix",
+      "impact" : "High",
+      "risk" : "Medium",
+      "releaseName" : "ReleaseTwo_20261207_194432_679"
+    } ],
     "expectedReleaseCount" : 2,
     "validationMessages" : {
       "releaseCount" : "The new release train must contain exactly two releases.",
@@ -87,7 +107,8 @@
         "version" : "2026.01",
         "releaseId" : "MULTI-ONE",
         "releaseObjective" : "Deliver verified digital platform fixes - complete release acceptance",
-        "releaseManager" : "ai1 automation",
+        "releaseManager" : "ai2.automation@calibo.com",
+        "releaseManagerDisplayName" : "ai2 Automation",
         "releaseType" : "Hotfix",
         "impact" : "High",
         "risk" : "Medium"
@@ -96,7 +117,8 @@
         "version" : "2026.02",
         "releaseId" : "MULTI-TWO",
         "releaseObjective" : "Deliver verified digital platform fixes - complete release acceptance",
-        "releaseManager" : "ai1 automation",
+        "releaseManager" : "ai2.automation@calibo.com",
+        "releaseManagerDisplayName" : "ai2 Automation",
         "releaseType" : "Hotfix",
         "impact" : "High",
         "risk" : "Medium"
@@ -104,13 +126,13 @@
     }
   },
   "EditRelease" : {
-    "releaseTrainName" : "",
-    "releaseName" : "",
-    "releaseVersion" : "",
-    "releaseId" : "",
-    "originalReleaseName" : "",
-    "updatedReleaseName" : "",
-    "releaseNames" : "",
+    "releaseTrainName" : "AutoTrain_20261207_194503_361",
+    "releaseName" : "HotfixReady_20261207_194516_978",
+    "releaseVersion" : "2026.06_20261207_194513_537",
+    "releaseId" : "AUT-RELEASE_20261207_194513_537",
+    "originalReleaseName" : "AutoRelease_20261207_194513_537",
+    "updatedReleaseName" : "HotfixReady_20261207_194516_978",
+    "releaseNames" : "AutoRelease_20261207_194513_537, HotfixReady_20261207_194516_978",
     "expectedReleaseCount" : 1,
     "validationMessages" : {
       "updatedName" : "The edited release must have a new name.",
@@ -137,10 +159,10 @@
     }
   },
   "EditReleaseTrain" : {
-    "releaseTrainName" : "",
-    "originalReleaseTrainName" : "",
-    "updatedReleaseTrainName" : "",
-    "releaseTrainNames" : "",
+    "releaseTrainName" : "ReadyTrain_20261207_194541_310",
+    "originalReleaseTrainName" : "EditTrain_20261207_194526_257",
+    "updatedReleaseTrainName" : "ReadyTrain_20261207_194541_310",
+    "releaseTrainNames" : "EditTrain_20261207_194526_257, ReadyTrain_20261207_194541_310",
     "releaseName" : "",
     "releaseVersion" : "",
     "releaseId" : "",
@@ -163,10 +185,10 @@
     }
   },
   "DeleteRelease" : {
-    "releaseTrainName" : "",
-    "releaseName" : "",
-    "releaseVersion" : "",
-    "releaseId" : "",
+    "releaseTrainName" : "AutoTrain_20261207_182743_458",
+    "releaseName" : "AutoRelease_20261207_182751_913",
+    "releaseVersion" : "2026.06_20261207_182751_913",
+    "releaseId" : "AUT-RELEASE_20261207_182751_913",
     "expectedReleaseCount" : 1,
     "noReleasesMessage" : "No Releases added yet",
     "releaseDeletion" : {
@@ -180,7 +202,7 @@
     }
   },
   "DeleteReleaseTrain" : {
-    "releaseTrainName" : "",
+    "releaseTrainName" : "DropTrain_20261207_194438_421",
     "releaseName" : "",
     "releaseVersion" : "",
     "releaseId" : "",
@@ -221,7 +243,7 @@
     }
   },
   "validateMandatoryFieldErrorsForRelease" : {
-    "releaseTrainName" : "",
+    "releaseTrainName" : "ReqTrain_20261207_183518_166",
     "releaseName" : "",
     "releaseVersion" : "",
     "releaseId" : "",
@@ -255,12 +277,12 @@
     }
   },
   "validationOfProductAssignedToreleaseInReleasePage" : {
-    "releaseTrainName" : "Digital_20261105_144708_514",
-    "releaseName" : "Digital Platform Hotfix_20261105_144716_830",
+    "releaseTrainName" : "Digital_20261207_183544_839",
+    "releaseName" : "Digital Platform Hotfix_20261207_183555_100",
     "releaseVersion" : "",
     "releaseId" : "",
     "portfolioName" : "portfolio_1747",
-    "productName" : "Automation Private Release Product_20261105_144725_485",
+    "productName" : "Automation Private Release Product_20261207_183607_413",
     "viewDetailsButton" : "View Details",
     "productsTab" : "Products",
     "expectedProductCount" : 1,
@@ -270,12 +292,12 @@
     }
   },
   "ValidateReleaseNotesAddedINProduct" : {
-    "releaseTrainName" : "",
-    "releaseName" : "",
+    "releaseTrainName" : "Digital_20261207_183030_043",
+    "releaseName" : "Digital Platform Hotfix_20261207_183039_340",
     "releaseVersion" : "",
     "releaseId" : "",
-    "portfolioName" : "",
-    "productName" : "",
+    "portfolioName" : "portfolio_1747",
+    "productName" : "Automation Private Release Product_20261207_183046_521",
     "expectedProductCount" : 1,
     "releaseNotes" : {
       "viewAction" : "View Release Notes",
@@ -289,12 +311,12 @@
     }
   },
   "AddProductToRelease" : {
-    "releaseTrainName" : "",
-    "releaseName" : "",
+    "releaseTrainName" : "Digital_20261207_195252_261",
+    "releaseName" : "Digital Platform Hotfix_20261207_195304_513",
     "releaseVersion" : "",
     "releaseId" : "",
-    "portfolioName" : "",
-    "productName" : "",
+    "portfolioName" : "portfolio_1747",
+    "productName" : "Automation Private Release Product_20261207_195315_229",
     "productsTab" : "Products",
     "expectedProductCount" : 1,
     "validationMessages" : {
@@ -316,18 +338,27 @@
       "Release Date" : "Dec 31, 2026",
       "Release Status" : "Completed",
       "Stage" : "UAT"
-    }
+    },
+    "releaseTrainName" : "Digital_20261207_195252_261",
+    "releaseName" : "Digital Platform Hotfix_20261207_195304_513",
+    "featureReleaseName" : "Digital Platform Hotfix_20261207_195304_513"
   },
-  "verifyAddReleaseDependencies": {
-    "releaseDependency": {
-      "tab": "Dependencies",
-      "dependentOn": "Dependent On",
-      "trainField": "Select Release Train",
-      "releaseField": "Select Release",
-      "productField": "Select Product",
-      "addButton": "Add",
-      "addedMessage": "Dependency details added successfully."
-    }
+  "verifyAddReleaseDependencies" : {
+    "releaseDependency" : {
+      "tab" : "Dependencies",
+      "dependentOn" : "Dependent On",
+      "trainField" : "Select Release Train",
+      "releaseField" : "Select Release",
+      "productField" : "Select Product",
+      "addButton" : "Add",
+      "addedMessage" : "Dependency details added successfully."
+    },
+    "releaseTrainName" : "Digital_20261207_184424_863",
+    "dependencyProductName" : "Automation Product_20261207_184531_341",
+    "sourceProductName" : "Automation Private Release Product_20261207_184447_479",
+    "releaseNames" : "Digital Platform Hotfix_20261207_184435_122, Digital Platform Hotfix_20261207_184435_122",
+    "dependencyReleaseName" : "Digital Platform Hotfix_20261207_184435_122",
+    "sourceReleaseName" : "Digital Platform Hotfix_20261207_184435_122"
   },
   "verifyReleasesInDependencyGraph" : {
     "dependencyGraphTab" : "Dependencies",

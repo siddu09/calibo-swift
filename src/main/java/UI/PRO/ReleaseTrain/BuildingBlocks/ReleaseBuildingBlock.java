@@ -44,7 +44,12 @@ public class ReleaseBuildingBlock {
         newReleasePage.version().fill(releaseData != null && releaseData.getVersion() != null ? releaseData.getVersion() : "1.0.0");
         newReleasePage.releaseId().fill(releaseData != null && releaseData.getReleaseId() != null ? releaseData.getReleaseId() : "AUT-REL-001");
         newReleasePage.releaseObjective().fill(releaseData != null && releaseData.getReleaseObjective() != null ? releaseData.getReleaseObjective() : "Automation Release Objective");
-        newReleasePage.selectDropDown("Release Manager(s)", releaseData != null && releaseData.getReleaseManager() != null ? releaseData.getReleaseManager() : "API Automation");
+        if (releaseData != null && releaseData.getReleaseManagerDisplayName() != null) {
+            newReleasePage.selectDropdownWithDisplayName("Release Manager(s)",
+                    releaseData.getReleaseManager(), releaseData.getReleaseManagerDisplayName());
+        } else {
+            newReleasePage.selectDropDown("Release Manager(s)", releaseData != null && releaseData.getReleaseManager() != null ? releaseData.getReleaseManager() : "API Automation");
+        }
         newReleasePage.selectDropDown("Release Type", releaseData != null && releaseData.getReleaseType() != null ? releaseData.getReleaseType() : "Hotfix");
         newReleasePage.selectDropDown("Impact", releaseData != null && releaseData.getImpact() != null ? releaseData.getImpact() : "High");
         newReleasePage.selectDropDown("Risk", releaseData != null && releaseData.getRisk() != null ? releaseData.getRisk() : "Medium");
