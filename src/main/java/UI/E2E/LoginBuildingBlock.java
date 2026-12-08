@@ -219,7 +219,8 @@ public class LoginBuildingBlock {
             LandingPage landing = new LandingPage(sessionPage);
             landing.hoverOnNavigationBar();
             landing.profileMenu("Profile", 10000).click();
-            landing.logoutAction().click();
+            // The open menu's sign-out link can be outside the pointer viewport.
+            landing.logoutAction().press("Enter", new Locator.PressOptions().setTimeout(10000));
             landing.logoutConfirmation().waitFor(new Locator.WaitForOptions().setTimeout(10000));
             landing.confirmLogout().click();
             sessionPage.waitForURL(url -> url.contains("/login")
