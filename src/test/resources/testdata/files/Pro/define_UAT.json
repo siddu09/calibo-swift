@@ -285,6 +285,26 @@
       "Status is required."
     ]
   },
+  "verifyUserCanFilterExistingUserStories" : {
+    "planViewLabel" : "Plan View",
+    "filtersButton" : "Filters",
+    "sprintFilterLabel" : "Sprint",
+    "storyTypeFilterLabel" : "(?i)^(?:(?:issue|story|ticket|work item) )?types?$",
+    "applyFiltersButton" : "Apply",
+    "appliedFiltersLabel" : "Applied Filters",
+    "validationMessages" : {
+      "nonMatchingQuery" : "ZZZ-NO-MATCH"
+    }
+  },
+  "verifyUserCanViewStoryInJira" : {
+    "jiraIssueHost" : "calibo.atlassian.net"
+  },
+  "verifyUserCanSearchUserStoryById" : {
+    "planViewLabel" : "Plan View",
+    "validationMessages" : {
+      "nonMatchingQuery" : "ZZZ-NO-MATCH"
+    }
+  },
   "removeMappedUserStory" : {
     "removeStoryAction" : "Remove",
     "removeStoryConfirmation" : "Are you sure you want to remove %s?",
@@ -461,5 +481,68 @@
     "businessRequirementImportFile": "src/test/resources/testdata/files/Pro/business-requirement-import.csv",
     "businessRequirementImportButton": "Import",
     "feedbackSavedMessage": "Successfully uploaded the file."
+  },
+  "verifyUserCannotCreateJiraUserStoryWithoutJiraAccess": {
+    "pageTimeoutMs": 60000,
+    "executionDataFile": "src/test/resources/output/pro/ProExecutionData.xlsx",
+    "resultSheet": "ProE2E",
+    "resultColumn": "CreatedStoryId",
+    "userCredentialKey": "user.PR1",
+    "passwordCredentialKey": "pass.PR1",
+    "tenantCredentialKey": "tenantName.PR1",
+    "directMicrosoftSignIn": true,
+    "productDetails": {"productCode": ""},
+    "skippedStoryProductDropdowns": ["Policy Template (Optional)", "Tags (Optional)"],
+    "jiraGuestPermissionMessage": "You are not logged in, and do not have the permissions required to create an issue in this project as a guest.",
+    "validationMessages": {
+      "jiraGuestPermission": "Jira should display the guest permission error when story creation is attempted."
+    }
+  },
+  "verifyUserCannotCreateStoryWithoutAgileProductKey": {
+    "definePhase": "Define",
+    "userStoriesTab": "User Stories",
+    "newStoryButton": "New",
+    "featureDetailsAction": "No, I will add details later",
+    "featureLookupTimeoutMs": 5000,
+    "pageTimeoutMs": 60000,
+    "featureData": {
+      "title": "Automation Define Without Agile Tool Key",
+      "description": "Feature for checking story creation without an Agile Tool Project Key.",
+      "status": "Not Started",
+      "phases": [
+        "Define"
+      ]
+    },
+    "validationMessages": {
+      "featureName": "The Define feature should be created.",
+      "newStoryButton": "Story creation should be unavailable without an Agile Tool Project Key."
+    }
+  },
+  "verifySearchBusinessRequirement": {
+    "feedbackSearchPlaceholder": "Search Business Requirement / User Feedback...",
+    "pageTimeoutMs": 60000,
+    "validationMessages": {
+      "searchResult": "The newly created business requirement should appear in the search results."
+    }
+  },
+  "verifyFiltersAreAppliedCorrectly": {
+    "filtersButton": "Filters",
+    "createdByLabel": "Created By",
+    "createdByFilter": "API Automation",
+    "createdBetweenPlaceholder": "Select date range",
+    "applyFiltersButton": "Apply",
+    "pageTimeoutMs": 30000,
+    "validationMessages": {
+      "filteredResult": "The created item should appear with its creator and creation date range selected."
+    }
+  },
+  "verifyClearAllAppliedFilters": {
+    "clearAllFiltersButton": "Clear all",
+    "validationMessages": {
+      "creatorApplied": "Created By should retain the selected creator after Apply.",
+      "dateApplied": "Created Between should retain the selected dates after Apply.",
+      "creatorCleared": "Clear all should remove the selected creator.",
+      "dateCleared": "Clear all should empty the Created Between field."
+    }
   }
 }
