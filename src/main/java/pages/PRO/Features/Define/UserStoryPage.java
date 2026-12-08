@@ -13,6 +13,32 @@ public class UserStoryPage {
         this.page = page;
     }
 
+    public Locator jiraIssueSummary(String summaryPrefix) {
+        Locator.FilterOptions summaryText = new Locator.FilterOptions().setHasText(summaryPrefix);
+        return page.getByRole(AriaRole.HEADING).filter(summaryText)
+                .or(page.locator("[data-testid*='summary.heading'], #summary-val").filter(summaryText))
+                .or(page.getByText(summaryPrefix, new Page.GetByTextOptions().setExact(false)))
+                .filter(new Locator.FilterOptions().setVisible(true)).first();
+    }
+
+    public Locator jiraIssueReloadPrompt() {
+        return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Reload").setExact(true))
+                .or(page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Reload").setExact(true)))
+                .filter(new Locator.FilterOptions().setVisible(true)).first();
+    }
+
+    public Locator guestPermissionMessage(String message) {
+        return new ResilientLocator(page, "Jira guest permission message")
+                .custom("Exact visible permission message", () -> page
+                        .getByText(message, new Page.GetByTextOptions().setExact(true))
+                        .filter(new Locator.FilterOptions().setVisible(true)))
+                .custom("Jira error message paragraph", () -> page.locator(".aui-message-error p:visible")
+                        .filter(new Locator.FilterOptions().setHasText(message)))
+                .custom("Jira alert paragraph", () -> page.locator("[role='alert'] p:visible")
+                        .filter(new Locator.FilterOptions().setHasText(message)))
+                .resolve();
+    }
+
     public Locator loginUser() {
         return new ResilientLocator(page, "Issue tracker username")
                 .byName("username")
