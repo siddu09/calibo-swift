@@ -182,6 +182,17 @@ public class DefinePage {
                 .and(featureSliderUserStories().locator("button, i"));
     }
 
+    public Locator planStoryActions(String sprint, String storyId) {
+        Locator row = existingStoryRow(sprint, storyId);
+        return new ResilientLocator(page, "Actions for planned story " + storyId)
+                .custom("More actions button in story row", () -> row.locator(
+                        "button[aria-label='More actions'], button[title='More actions'], button[aria-haspopup='menu']"))
+                .custom("More icon button in story row", () -> row.locator(
+                        "xpath=.//button[.//*[normalize-space()='more_horiz' or normalize-space()='more_vert']]"))
+                .custom("Action button in last story cell", () -> row.locator("td:last-child button"))
+                .resolve();
+    }
+
     private Locator defineItemActions(Locator result, String title) {
         String actionButton = "button[.//*[normalize-space()='more_horiz' or normalize-space()='more_vert']"
                 + " or @aria-label='More actions' or @title='More actions']";
@@ -234,6 +245,71 @@ public class DefinePage {
 
     public Locator saveFeedbackButton(String label) {
         return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(label).setExact(true));
+    }
+
+    public Locator requirementFiltersButton(String label) {
+        return new ResilientLocator(page, "Business requirement filters")
+                .byCss("button[data-testid*='filter']")
+                .byXPath("//button[@type='button'][.//i[normalize-space()='tune']]")
+                .byRole(AriaRole.BUTTON, label)
+                .resolve();
+    }
+
+    public Locator filterCreatorInput(String label) {
+        return new ResilientLocator(page, "Created By filter")
+                .byCss("input[name='createdBy']")
+                .byXPath("//label[normalize-space()='" + label + "']/following::input[@aria-autocomplete='list'][1]")
+                .custom("Input near the creator label", () -> page.getByText(label,
+                                new Page.GetByTextOptions().setExact(true))
+                        .locator("xpath=../..").locator("input[aria-autocomplete='list']"))
+                .resolve();
+    }
+
+    public Locator createdBetweenInput(String placeholder) {
+        return new ResilientLocator(page, "Created Between date range")
+                .byCss("input.lazsa-date-picker-input.range-picker:visible")
+                .byPlaceholder(placeholder)
+                .byXPath("//input[@placeholder='" + placeholder + "']")
+                .resolve();
+    }
+
+    public Locator creationCalendarDay(java.time.LocalDate date) {
+        String month = date.getMonth().getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.ENGLISH);
+        String monthLabel = month + ", " + date.getYear();
+        String day = String.format(java.util.Locale.ROOT, "%03d", date.getDayOfMonth());
+        String ariaLabel = ".*" + month + " " + date.getDayOfMonth() + "(?:st|nd|rd|th)?, " + date.getYear() + "$";
+        return new ResilientLocator(page, "Creation calendar day " + date)
+                .byCss(".react-datepicker__month[aria-label='Month " + monthLabel + "'] .react-datepicker__day--"
+                        + day + ":not(.react-datepicker__day--outside-month)")
+                .custom("Accessible calendar date", () -> page.getByRole(AriaRole.OPTION,
+                        new Page.GetByRoleOptions().setName(java.util.regex.Pattern.compile(ariaLabel)))
+                        .and(page.locator(".react-datepicker__day:not(.react-datepicker__day--outside-month)")))
+                .byXPath("//*[@aria-label='Month " + monthLabel + "']//*[contains(@class,'react-datepicker__day--"
+                        + day + "') and not(contains(@class,'outside-month'))]")
+                .resolve();
+    }
+
+    public Locator applyRequirementFilters(String label) {
+        return new ResilientLocator(page, "Apply business requirement filters")
+                .byCss("button[data-testid*='apply-filter']")
+                .byCss("button[text='" + label + "']")
+                .custom("Exact Apply button", () -> page.getByRole(AriaRole.BUTTON,
+                        new Page.GetByRoleOptions().setName(label).setExact(true)))
+                .resolve();
+    }
+
+    public Locator clearAllRequirementFilters(String label) {
+        return new ResilientLocator(page, "Clear all business requirement filters")
+                .byCss("button[data-testid*='clear-filter']")
+                .byCss("button[text='" + label + "']")
+                .custom("Exact Clear all button", () -> page.getByRole(AriaRole.BUTTON,
+                        new Page.GetByRoleOptions().setName(label).setExact(true)))
+                .resolve();
+    }
+
+    public Locator selectedFilterCreator(String label, String creator) {
+        return filterCreatorInput(label).locator("xpath=ancestor::*[contains(@class,'react-select__control')][1]")
+                .getByText(creator, new Locator.GetByTextOptions().setExact(true));
     }
 
     public Locator feedbackAndRequirementSearchResults(String title) {
@@ -414,6 +490,12 @@ public class DefinePage {
                 .resolve();
     }
 
+    public Locator enabledNewUserStory(String label) {
+        return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(label).setDisabled(false))
+                .or(page.locator("button[data-testid*='new-story']:enabled:not([aria-disabled='true'])"))
+                .filter(new Locator.FilterOptions().setVisible(true));
+    }
+
     public Locator newUserStoryType(String label) {
         return new ResilientLocator(page, "New user story type: " + label)
                 .custom("Exact visible story type option", () -> page.getByText(label,
@@ -421,6 +503,60 @@ public class DefinePage {
                 .byText(label)
                 .resolve();
     }
+    public Locator planStoryTypeFilter(String labelPattern, String sprintLabel) {
+        java.util.regex.Pattern label = java.util.regex.Pattern.compile(labelPattern);
+        return new ResilientLocator(page, "Plan View story type filter")
+                .custom("Combobox with the story type label", () -> page.getByRole(AriaRole.COMBOBOX,
+                        new Page.GetByRoleOptions().setName(label)))
+                .custom("Story type label and its select control", () -> page
+                        .getByText(label)
+                        .locator("xpath=ancestor::*[.//*[contains(@class,'react-select__control')]][1]")
+                        .locator(".react-select__control"))
+                .custom("Filter select following the sprint control", () -> feedbackDropdown(sprintLabel)
+                        .locator("xpath=following::*[contains(@class,'react-select__control')][1]"))
+                .resolve();
+    }
+
+    public Locator appliedPlanFilter(String appliedFiltersLabel, String value) {
+        Locator exactValue = page.getByText(value, new Page.GetByTextOptions().setExact(true));
+        return new ResilientLocator(page, "Applied Plan View filter " + value)
+                .custom("Filter chip in the applied filters row", () -> page
+                        .getByText(appliedFiltersLabel, new Page.GetByTextOptions().setExact(true))
+                        .locator("xpath=ancestor::*[.//*[normalize-space(text())='" + value + "']][1]")
+                        .and(page.locator("div")).getByText(value, new Locator.GetByTextOptions().setExact(true)))
+                .custom("Filter chip with a removal control", () -> exactValue
+                        .and(page.locator("[class*='chip'], [class*='badge'], [class*='tag']")))
+                .byXPath("//*[normalize-space(text())='" + appliedFiltersLabel
+                        + "']/following-sibling::*//*[normalize-space(text())='" + value + "']")
+                .resolve();
+    }
+
+    public Locator planStorySearch(String planViewLabel) {
+        return new ResilientLocator(page, "Plan View story search")
+                .custom("Search field in the Plan View section", () -> page.getByText(planViewLabel,
+                                new Page.GetByTextOptions().setExact(true))
+                        .locator("xpath=ancestor::*[.//input[not(@type='checkbox')]][1]")
+                        .locator("input:not([type='checkbox']):visible"))
+                .byXPath("(//div[contains(@class,'plan-items-accordion')])[1]/preceding::input[not(@type='checkbox')][1]")
+                .custom("Search field beside the plan filter control", () -> page
+                        .locator("button").filter(new Locator.FilterOptions().setHas(page.locator("i").getByText("tune")))
+                        .locator("xpath=ancestor::*[.//input[not(@type='checkbox')]][1]")
+                        .locator("input:not([type='checkbox']):visible"))
+                .resolve();
+    }
+
+    public Locator planStoryJiraLink(String sprint, String storyId) {
+        Locator row = existingStoryRow(sprint, storyId);
+        return new ResilientLocator(page, "Jira link for planned story " + storyId)
+                .custom("Exact story link in the Plan View row", () -> row.getByRole(AriaRole.LINK,
+                        new Locator.GetByRoleOptions().setName(storyId).setExact(true)))
+                .custom("Jira browse link in the Plan View row", () -> row.locator(
+                        "a[href$='/browse/" + storyId + "'], a[href*='/browse/" + storyId + "?']"))
+                .custom("Anchor wrapping the story ID in the sprint", () -> storyInSprint(sprint, storyId)
+                        .locator("xpath=ancestor-or-self::a[1]"))
+                .resolve();
+    }
+
     public Locator storyInSprint(String sprint, String storyId) {
         return page.getByRole(AriaRole.HEADING,
                         new Page.GetByRoleOptions().setName(sprint).setExact(true))
