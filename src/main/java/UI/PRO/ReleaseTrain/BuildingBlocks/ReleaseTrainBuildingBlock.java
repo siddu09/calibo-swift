@@ -5,6 +5,7 @@ import UI.PRO.datahelper.ProductData;
 import UI.PRO.Product.BuildingBlocks.ProductBuildingBlock;
 import UI.PRO.Features.Feature.Flows.FeatureFlows;
 import pages.PRO.Features.Feature.FeatureDetailsPage;
+import pages.PRO.Product.ProductDetailsPage;
 import pages.PRO.Product.ProductFeatureTabPage;
 import UI.PRO.CommonProValidations.ProValidation;
 import com.microsoft.playwright.Page;
@@ -512,7 +513,7 @@ public class ReleaseTrainBuildingBlock {
     }
 
     @Step("Add a release dependency and verify it was saved")
-    public void verifyAddReleaseDependencies(ReleaseTrainData data) {
+    public void verifyAddReleaseDependencies(ReleaseTrainData data, String sourceProductUrl) {
         String sourceRelease = executionData.getReleaseName();
         String trainName = executionData.getReleaseTrainName();
         String sourceProduct = executionData.getPrimaryProduct().getProductName();
@@ -524,7 +525,10 @@ public class ReleaseTrainBuildingBlock {
         product.setReleaseName(sourceRelease);
         ProductBuildingBlock products = new ProductBuildingBlock(page, executionData);
         products.joinProductRelease(product);
-        products.openProduct(sourceProduct, product);
+        page.navigate(sourceProductUrl);
+        new ProductDetailsPage(page).waitForProductTitle(
+                sourceProduct, product.getProductNavigationTimeoutMs());
+        CommonMethods.waitForLoaderToDisappear(page);
 
         ProductReleasePage productReleases = new ProductReleasePage(page);
         productReleases.tab(product.getProductRelease().getReleasesTab()).click();

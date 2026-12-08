@@ -234,8 +234,9 @@ public class ReleaseTrainFlows {
         ReleaseTrainData data = ReleaseTrainTestData.getScenario(ReleaseTrainTestData.VERIFY_ADD_RELEASE_DEPENDENCIES);
         ProductFlows productFlows = new ProductFlows(page, executionData);
         addProductToRelease(productFlows);
+        String sourceProductUrl = page.url();
         productFlows.createPrivateProductWithMandatoryFields();
-        releaseTrain.verifyAddReleaseDependencies(data);
+        releaseTrain.verifyAddReleaseDependencies(data, sourceProductUrl);
     }
 
     @Step("Save a release dependency and verify its release in the graph")
