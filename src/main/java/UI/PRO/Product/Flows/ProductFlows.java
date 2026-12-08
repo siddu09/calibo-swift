@@ -292,6 +292,7 @@ public class ProductFlows {
         productBuildingBlock.saveEditedProductDetails(data);
         // Keep the edited product's execution record separate from its dependency fixture.
         String editedProductName = executionData.getPrimaryProduct().getProductName();
+        String editedProductUrl = page.url();
         ProExecutionData dependencyExecution = new ProExecutionData();
         ProductFlows dependencyFlow = new ProductFlows(page, dependencyExecution);
         ProductData dependency = ProTestData.getProduct(ProTestData.CREATE_PRODUCT);
@@ -306,7 +307,7 @@ public class ProductFlows {
         data = ProTestData.getProduct("editProductWithAlltheFields", "createPublicProduct");
         Assert.assertNotEquals(data.getDependencyProductName(), executionData.getPrimaryProduct().getProductName(),
                 "Dependency fixture must be a different product from the edited product");
-        productBuildingBlock.openProduct(editedProductName, data);
+        productBuildingBlock.openProductByUrl(editedProductName, editedProductUrl, data);
         productBuildingBlock.navigateToDependencyTab();
         productBuildingBlock.addDependency(data.getDependencyPortfolioName(), data.getDependencyProductName());
         productBuildingBlock.deleteProductDependency(data);

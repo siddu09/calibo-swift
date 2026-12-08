@@ -524,6 +524,15 @@ public class ProductBuildingBlock {
         waitForProductDetails(productName, data);
     }
 
+    @Step("Open the recorded product directly: {productName}")
+    public void openProductByUrl(String productName, String productUrl, ProductData data) {
+        page.navigate(productUrl);
+        page.waitForURL(url -> URI.create(url).getPath().startsWith("/projects/project-view/"),
+                new Page.WaitForURLOptions().setTimeout(data.getProductNavigationTimeoutMs()));
+        waitForProductDetails(productName, data);
+        CommonMethods.waitForLoaderToDisappear(page);
+    }
+
     @Step("Reload product details and wait for the recorded product to finish loading")
     public void reloadProductDetails(ProductData data) {
         page.reload(new Page.ReloadOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));

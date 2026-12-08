@@ -13,7 +13,6 @@ import com.microsoft.playwright.Locator;
 import io.qameta.allure.Step;
 import org.testng.Assert;
 import pages.LandingPage;
-import pages.PRO.Product.ProductDetailsPage;
 import pages.PRO.ReleaseTrain.NewReleaseTrainPage;
 import pages.PRO.ReleaseTrain.NewReleasePage;
 import pages.PRO.ReleaseTrain.ProductReleasePage;
@@ -525,10 +524,7 @@ public class ReleaseTrainBuildingBlock {
         product.setReleaseName(sourceRelease);
         ProductBuildingBlock products = new ProductBuildingBlock(page, executionData);
         products.joinProductRelease(product);
-        page.navigate(sourceProductUrl);
-        new ProductDetailsPage(page).waitForProductTitle(
-                sourceProduct, product.getProductNavigationTimeoutMs());
-        CommonMethods.waitForLoaderToDisappear(page);
+        products.openProductByUrl(sourceProduct, sourceProductUrl, product);
 
         ProductReleasePage productReleases = new ProductReleasePage(page);
         productReleases.tab(product.getProductRelease().getReleasesTab()).click();
