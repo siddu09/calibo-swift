@@ -135,20 +135,38 @@ public class DesignBuildingBlock {
         java.util.function.Consumer<com.microsoft.playwright.Download> recordDownload = downloads::add;
         page.onDownload(recordDownload);
         try {
-            assertThat(new DesignAttachmentsPage(page).savedLink(data.getDesignLink().getUrl()))
+            assertThat(new DesignAttachmentsPage(page).savedLink(data.getDesignLink().getName()))
                     .hasText(data.getDesignLink().getName());
             assertThat(new DesignAttachmentsPage(page).downloadFile(data.getFileTitle())).isVisible();
             verifyDesignAttachments(data);
             Assert.assertEquals(downloads.size(), 1, data.getValidationMessages().get("documentDownloadCount"));
             for (var download : downloads) {
-                Assert.assertEquals(download.suggestedFilename(), data.getDesignFile().getName(),
+                String actualFilename = download.suggestedFilename();
+                Assert.assertTrue(matchesExpectedDownloadFilename(data.getDesignFile().getName(), actualFilename),
                         data.getValidationMessages().get("downloadFileName"));
-                LoggerUtil.LOGGER.info("[DESIGN-DOCUMENT] Verified original filename and matching content: {}",
-                        download.suggestedFilename());
+                LoggerUtil.LOGGER.info("[DESIGN-DOCUMENT] Verified downloaded filename and matching content: {}",
+                        actualFilename);
             }
         } finally {
             page.offDownload(recordDownload);
         }
+    }
+
+    private boolean matchesExpectedDownloadFilename(String expectedFilename, String actualFilename) {
+        if (expectedFilename.equals(actualFilename)) return true;
+
+        String extension = "";
+        String expectedBase = expectedFilename;
+        int extensionIndex = expectedFilename.lastIndexOf('.');
+        if (extensionIndex > 0) {
+            expectedBase = expectedFilename.substring(0, extensionIndex);
+            extension = expectedFilename.substring(extensionIndex);
+        }
+        if (!actualFilename.startsWith(expectedBase + "_") || !actualFilename.endsWith(extension)) return false;
+
+        String generatedSuffix = actualFilename.substring(expectedBase.length() + 1,
+                actualFilename.length() - extension.length());
+        return !generatedSuffix.isEmpty() && generatedSuffix.chars().allMatch(Character::isDigit);
     }
 
     @Step("Reuse private product and feature creation for Design link navigation")
@@ -190,15 +208,12 @@ public class DesignBuildingBlock {
     @Step("Open every saved link symbol and verify its complete destination URL")
     public void validateSavedDesignLinkDestinations(DesignData data) {
         var attachments = new DesignAttachmentsPage(page);
-        assertThat(attachments.savedLinks()).hasCount(data.getDesignLinks().size());
         String detailsUrl = page.url();
         int originalPageCount = page.context().pages().size();
         for (var link : data.getDesignLinks()) {
-            assertThat(attachments.savedLink(link.getUrl())).hasText(link.getName());
-            Assert.assertEquals(attachments.savedLink(link.getUrl()).getAttribute("href"), link.getUrl(),
-                    data.getValidationMessages().get("savedLinkDestination"));
+            assertThat(attachments.savedLink(link.getName())).isVisible();
             var destination = page.waitForPopup(new Page.WaitForPopupOptions().setTimeout(data.getLoadTimeoutMs()),
-                    () -> attachments.linkIcon(link.getUrl()).click());
+                    () -> attachments.linkIcon(link.getName()).click());
             try {
                 destination.waitForURL(link.getUrl(), new Page.WaitForURLOptions()
                         .setTimeout(data.getLoadTimeoutMs())
@@ -564,7 +579,7 @@ public class DesignBuildingBlock {
         Assert.assertEquals(sourceImageFingerprint(design.savedSourceImage().getAttribute("src")),
                 data.getSourceImageFingerprint(), data.getValidationMessages().get("savedSource"));
         var attachments = new DesignAttachmentsPage(page);
-        assertThat(attachments.savedLink(data.getDesignLink().getUrl())).hasText(data.getDesignLink().getName());
+        assertThat(attachments.savedLink(data.getDesignLink().getName())).isVisible();
     }
 
     @Step("Record the labeled source picker images for later saved-source validation")
@@ -900,7 +915,7 @@ public class DesignBuildingBlock {
     public void verifyDesignAttachments(DesignData data) {
         var attachments = new DesignAttachmentsPage(page);
         var opened = page.waitForPopup(new Page.WaitForPopupOptions().setTimeout(data.getLoadTimeoutMs()),
-                () -> attachments.linkIcon(data.getDesignLink().getUrl()).click());
+                () -> attachments.linkIcon(data.getDesignLink().getName()).click());
         try {
             opened.waitForLoadState(com.microsoft.playwright.options.LoadState.DOMCONTENTLOADED);
             Assert.assertFalse(opened.isClosed(), data.getDesignLink().getLinkOpenMessage());

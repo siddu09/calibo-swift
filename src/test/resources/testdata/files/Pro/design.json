@@ -58,8 +58,8 @@
       "status" : "Not Started",
       "phases" : [ "Design" ]
     },
-    "productName" : "Customer Experience Design Product_20261202_171748_165",
-    "featureName" : "Customer Support Intake_20261202_171814_779",
+    "productName" : "Customer Experience Design Product_20261208_183032_041",
+    "featureName" : "Customer Support Intake_20261208_183058_766",
     "designName" : "Customer Service Journey Wireframe_20261029_110220_348",
     "resultSheet" : "ProE2E",
     "executionDataFile" : "src/test/resources/output/pro/ProExecutionData.xlsx",
@@ -81,12 +81,12 @@
     "category" : "Low Level Design",
     "source" : "Figma",
     "savedMessage" : "Design artifact added successfully.",
-    "productName" : "Customer Experience Design Product_20261202_171636_145",
-    "featureName" : "Customer Support Intake_20261202_171710_296",
-    "designName" : "Customer Support API and Routing Design_20261202_171714_278",
+    "productName" : "Customer Experience Design Product_20261208_182918_089",
+    "featureName" : "Customer Support Intake_20261208_182945_009",
+    "designName" : "Customer Support API and Routing Design_20261208_182949_667",
     "designLink" : {
       "name" : "API Documentation",
-      "url" : "https://petstore.swagger.io/?utm_source=chatgpt.com",
+      "url" : "https://example.com/",
       "linkOpenMessage" : "The saved API documentation link must open on the configured host."
     },
     "designFile" : {
@@ -155,10 +155,10 @@
     "source" : "Sketch",
     "name" : "Support Service Deployment Architecture",
     "description" : "Deployment architecture for routing support requests to accountable service teams, linked to the business requirement for response ownership.",
-    "productName" : "Customer Experience Design Product_20261202_171748_165",
-    "featureName" : "Customer Support Intake_20261202_171814_779",
-    "designName" : "Support Service Deployment Architecture_20261202_171823_817",
-    "businessRequirementName" : "Accountable Support Request Ownership_20261202_171818_467",
+    "productName" : "Customer Experience Design Product_20261208_182806_776",
+    "featureName" : "Customer Support Intake_20261208_182836_033",
+    "designName" : "Support Service Deployment Architecture_20261208_182844_574",
+    "businessRequirementName" : "Accountable Support Request Ownership_20261208_182840_287",
     "definePhase" : "Define",
     "businessRequirementsTab" : "Business Requirements",
     "newBusinessRequirementButton" : "New Business Requirement",
@@ -185,7 +185,7 @@
     "backButton" : "Back",
     "viewFeatureDetailsButton" : "View More Details",
     "workflowsTab" : "Workflows",
-    "businessCaseLabel" : "Business Case",
+    "businessCaseLabel" : "Business Requirement",
     "savedMessage" : "Design artifact added successfully.",
     "validationMessages" : {
       "savedFeature" : "The saved feature name must match the feature created in this environment.",
@@ -198,9 +198,9 @@
     "category" : "Low Level Design",
     "source" : "Invision",
     "savedMessage" : "Design artifact added successfully.",
-    "productName" : "Customer Experience Design Product_20261029_201042_517",
-    "featureName" : "Customer Support Intake_20261029_201119_917",
-    "designName" : "Support Intake Component Design_20261029_201131_424",
+    "productName" : "Customer Experience Design Product_20261208_183147_934",
+    "featureName" : "Customer Support Intake_20261208_183215_858",
+    "designName" : "Support Intake Component Design_20261208_183226_091",
     "designFile" : {
       "name" : "support-intake-components.png",
       "filePath" : "src/test/resources/testdata/files/Pro/support-intake-components.png",
@@ -223,7 +223,7 @@
     },
     "designLink" : {
       "name" : "API Documentation",
-      "url" : "https://petstore.swagger.io/?utm_source=chatgpt.com",
+      "url" : "https://example.com/",
       "linkOpenMessage" : "The saved API documentation link must open on the configured host."
     },
     "sourceImageFingerprint" : "f01e3738f928a5d25686646896a21190e6ad1890d3c741288c56a63f512fe83a"
@@ -234,9 +234,9 @@
     "category" : "Deployment Architecture",
     "source" : "Others",
     "savedMessage" : "Design artifact added successfully.",
-    "productName" : "Customer Experience Design Product_20261029_201042_517",
-    "featureName" : "Customer Support Intake_20261029_201119_917",
-    "designName" : "Support Platform Deployment Topology_20261029_201149_763",
+    "productName" : "Customer Experience Design Product_20261208_183147_934",
+    "featureName" : "Customer Support Intake_20261208_183215_858",
+    "designName" : "Support Platform Deployment Topology_20261208_183233_941",
     "designFile" : {
       "name" : "support-platform-deployment.png",
       "filePath" : "src/test/resources/testdata/files/Pro/support-platform-deployment.png",
@@ -259,7 +259,7 @@
     },
     "designLink" : {
       "name" : "API Documentation",
-      "url" : "https://petstore.swagger.io/?utm_source=chatgpt.com",
+      "url" : "https://example.com/",
       "linkOpenMessage" : "The saved API documentation link must open on the configured host."
     },
     "sourceImageFingerprint" : "b95b5aa6032b299013b33262decc06597acc8c7beb804b458809cb4966a937f0"
@@ -270,9 +270,9 @@
     "category" : "Functional Approach",
     "source" : "Miro",
     "savedMessage" : "Design artifact added successfully.",
-    "productName" : "Customer Experience Design Product_20261029_201042_517",
-    "featureName" : "Customer Support Intake_20261029_201119_917",
-    "designName" : "Support Request Resolution Journey_20261029_201159_522",
+    "productName" : "Customer Experience Design Product_20261208_183147_934",
+    "featureName" : "Customer Support Intake_20261208_183215_858",
+    "designName" : "Support Request Resolution Journey_20261208_183242_857",
     "designFile" : {
       "name" : "support-resolution-journey.png",
       "filePath" : "src/test/resources/testdata/files/Pro/support-resolution-journey.png",
@@ -295,14 +295,14 @@
     },
     "designLink" : {
       "name" : "API Documentation",
-      "url" : "https://petstore.swagger.io/?utm_source=chatgpt.com",
+      "url" : "https://example.com/",
       "linkOpenMessage" : "The saved API documentation link must open on the configured host."
     },
     "sourceImageFingerprint" : "58ad9767806c8d59ffe06a21ec9a3e44be0b213d45c6d9e4b890ee1caa7020cf"
   },
   "createMultipleDesignsWithinFeature" : {
-    "productName" : "Customer Experience Design Product_20261029_201042_517",
-    "featureName" : "Customer Support Intake_20261029_201119_917",
+    "productName" : "Customer Experience Design Product_20261208_183147_934",
+    "featureName" : "Customer Support Intake_20261208_183215_858",
     "designName" : "",
     "expectedDesignCount" : 3,
     "designScenarios" : [ "createMultipleDesignsWithinFeature_lowLevelInvision", "createMultipleDesignsWithinFeature_deploymentOthers", "createMultipleDesignsWithinFeature_functionalMiro" ],
@@ -371,10 +371,10 @@
     "source" : "Sketch",
     "name" : "Support Ownership Architecture",
     "description" : "Initial support ownership architecture with API documentation, an intake diagram and accountable routing requirements.",
-    "productName" : "Customer Experience Design Product_20261030_105907_931",
-    "featureName" : "Customer Support Intake_20261030_105941_365",
-    "designName" : "Support Ownership Architecture_20261030_105950_982",
-    "businessRequirementName" : "Accountable Support Request Ownership_20261030_105945_722",
+    "productName" : "Customer Experience Design Product_20261208_183450_979",
+    "featureName" : "Customer Support Intake_20261208_183520_819",
+    "designName" : "Support Ownership Architecture_20261208_183529_332",
+    "businessRequirementName" : "Accountable Support Request Ownership_20261208_183524_065",
     "definePhase" : "Define",
     "businessRequirementsTab" : "Business Requirements",
     "newBusinessRequirementButton" : "New Business Requirement",
@@ -401,7 +401,7 @@
     "backButton" : "Back",
     "viewFeatureDetailsButton" : "View More Details",
     "workflowsTab" : "Workflows",
-    "businessCaseLabel" : "Business Case",
+    "businessCaseLabel" : "Business Requirement",
     "savedMessage" : "Design artifact added successfully.",
     "validationMessages" : {
       "savedFeature" : "The saved feature name must match the feature created in this environment.",
@@ -415,7 +415,7 @@
     },
     "designLink" : {
       "name" : "API Documentation",
-      "url" : "https://petstore.swagger.io/?utm_source=chatgpt.com",
+      "url" : "https://example.com/",
       "linkOpenMessage" : "The saved API documentation link must open on the configured host."
     },
     "designFile" : {
@@ -430,7 +430,7 @@
     "editButton" : "Edit",
     "saveButton" : "Save",
     "expectedDesignCount" : 1,
-    "designId" : "88b8f275-c7a8-4467-9088-3de59f8f88a5"
+    "designId" : "0b3ef8c5-7c5c-4dda-88d5-15c2adc4b2ee"
   },
   "editDesignWithAllFields_updated" : {
     "product" : {
@@ -484,10 +484,10 @@
     "source" : "Sketch",
     "name" : "Support Resolution Component Blueprint",
     "description" : "Updated component blueprint covering escalation ownership, service routing and resolution feedback with revised documentation and diagram.",
-    "productName" : "Customer Experience Design Product_20261030_105907_931",
-    "featureName" : "Customer Support Intake_20261030_105941_365",
-    "designName" : "Support Resolution Component Blueprint_20261030_110018_378",
-    "businessRequirementName" : "Escalation and Resolution Ownership_20261030_110006_047",
+    "productName" : "Customer Experience Design Product_20261208_183450_979",
+    "featureName" : "Customer Support Intake_20261208_183520_819",
+    "designName" : "Support Resolution Component Blueprint_20261208_183551_016",
+    "businessRequirementName" : "Escalation and Resolution Ownership_20261208_183538_572",
     "definePhase" : "Define",
     "businessRequirementsTab" : "Business Requirements",
     "newBusinessRequirementButton" : "New Business Requirement",
@@ -514,7 +514,7 @@
     "backButton" : "Back",
     "viewFeatureDetailsButton" : "View More Details",
     "workflowsTab" : "Workflows",
-    "businessCaseLabel" : "Business Case",
+    "businessCaseLabel" : "Business Requirement",
     "savedMessage" : "Design details saved successfully.",
     "validationMessages" : {
       "savedFeature" : "The saved feature name must match the feature created in this environment.",
@@ -528,7 +528,7 @@
     },
     "designLink" : {
       "name" : "Revised API Documentation",
-      "url" : "https://petstore.swagger.io/?utm_source=calibo_design_edit",
+      "url" : "https://example.org/",
       "linkOpenMessage" : "The saved API documentation link must open on the configured host."
     },
     "designFile" : {
@@ -543,7 +543,7 @@
     "editButton" : "Edit",
     "saveButton" : "Save",
     "expectedDesignCount" : 1,
-    "designId" : "88b8f275-c7a8-4467-9088-3de59f8f88a5"
+    "designId" : "0b3ef8c5-7c5c-4dda-88d5-15c2adc4b2ee"
   },
   "validateDesignMandatoryFields" : {
     "category" : "Low Level Design",
@@ -597,8 +597,8 @@
       "status" : "Not Started",
       "phases" : [ "Design" ]
     },
-    "productName" : "Customer Experience Design Product_20261202_101217_344",
-    "featureName" : "Customer Support Intake_20261202_101259_963",
+    "productName" : "Customer Experience Design Product_20261208_183846_684",
+    "featureName" : "Customer Support Intake_20261208_183914_246",
     "designName" : "",
     "resultSheet" : "ProE2E",
     "executionDataFile" : "src/test/resources/output/pro/ProExecutionData.xlsx",
@@ -636,9 +636,9 @@
     "category" : "Low Level Design",
     "source" : "Figma",
     "savedMessage" : "Design artifact added successfully.",
-    "productName" : "Customer Experience Design Product_20261030_120618_062",
-    "featureName" : "Customer Support Intake_20261030_120657_373",
-    "designName" : "Support Intake Design for Deletion_20261030_120702_385",
+    "productName" : "Customer Experience Design Product_20261208_183337_413",
+    "featureName" : "Customer Support Intake_20261208_183404_150",
+    "designName" : "Support Intake Design for Deletion_20261208_183408_854",
     "designFile" : {
       "name" : "support-intake-delete.png",
       "filePath" : "target/design-fixtures/qa/delete/support-intake-delete.png",
@@ -656,7 +656,7 @@
     },
     "designLink" : {
       "name" : "API Documentation",
-      "url" : "https://petstore.swagger.io/?utm_source=chatgpt.com",
+      "url" : "https://example.com/",
       "linkOpenMessage" : "The saved API documentation link must open on the configured host."
     },
     "expectedDesignCount" : 0,
@@ -670,9 +670,9 @@
     "category" : "Low Level Design",
     "source" : "Figma",
     "savedMessage" : "Design artifact added successfully.",
-    "productName" : "Customer Experience Design Product_20261030_122611_143",
-    "featureName" : "Customer Support Intake_20261030_122649_325",
-    "designName" : "Support API Documentation Navigation_20261030_122653_972",
+    "productName" : "Customer Experience Design Product_20261208_183739_837",
+    "featureName" : "Customer Support Intake_20261208_183807_111",
+    "designName" : "Support API Documentation Navigation_20261208_183811_170",
     "designFile" : {
       "name" : "support-api-navigation.png",
       "filePath" : "target/design-fixtures/qa/links/support-api-navigation.png",
@@ -693,16 +693,16 @@
     },
     "designLink" : {
       "name" : "API Documentation",
-      "url" : "https://petstore.swagger.io/?utm_source=chatgpt.com",
+      "url" : "https://example.com/",
       "linkOpenMessage" : "The API documentation link must open in its own browser page."
     },
     "designLinks" : [ {
       "name" : "API Documentation",
-      "url" : "https://petstore.swagger.io/?utm_source=chatgpt.com",
+      "url" : "https://example.com/",
       "linkOpenMessage" : "The API documentation link must open in its own browser page."
     }, {
       "name" : "Swagger API Definition",
-      "url" : "https://petstore.swagger.io/v2/swagger.json",
+      "url" : "https://example.org/",
       "linkOpenMessage" : "The Swagger API definition link must open in its own browser page."
     } ]
   },
@@ -712,12 +712,12 @@
     "category" : "Low Level Design",
     "source" : "Figma",
     "savedMessage" : "Design artifact added successfully.",
-    "productName" : "Customer Experience Design Product_20261030_124455_353",
-    "featureName" : "Customer Support Intake_20261030_124530_191",
-    "designName" : "Customer Support Workflow Specification_20261030_124534_918",
+    "productName" : "Customer Experience Design Product_20261208_183950_616",
+    "featureName" : "Customer Support Intake_20261208_184017_977",
+    "designName" : "Customer Support Workflow Specification_20261208_184022_704",
     "designLink" : {
       "name" : "API Documentation",
-      "url" : "https://petstore.swagger.io/?utm_source=chatgpt.com",
+      "url" : "https://example.com/",
       "linkOpenMessage" : "The API documentation must open successfully in its own browser page."
     },
     "designFile" : {
@@ -740,8 +740,8 @@
     "category" : "Low Level Design",
     "source" : "Figma",
     "savedMessage" : "Design artifact added successfully.",
-    "productName" : "Customer Experience Design Product_20261030_140446_049",
-    "featureName" : "Customer Support Intake_20261030_140524_379",
+    "productName" : "Customer Experience Design Product_20261208_183631_073",
+    "featureName" : "Customer Support Intake_20261208_183656_464",
     "designName" : "",
     "validationMessages" : {
       "savedFeature" : "The saved feature name must match the feature created in this environment.",
@@ -757,9 +757,9 @@
     "category" : "Low Level Design",
     "source" : "Figma",
     "savedMessage" : "Design artifact added successfully.",
-    "productName" : "Customer Experience Design Product_20261030_140446_049",
-    "featureName" : "Customer Support Intake_20261030_140524_379",
-    "designName" : "Customer Support Intake Screen_20261030_140535_181",
+    "productName" : "Customer Experience Design Product_20261208_183631_073",
+    "featureName" : "Customer Support Intake_20261208_183656_464",
+    "designName" : "Customer Support Intake Screen_20261208_183703_513",
     "validationMessages" : {
       "savedFeature" : "The saved feature name must match the feature created in this environment.",
       "executionRow" : "The saved Design execution row must contain the created product, feature, category, source, and design title.",
@@ -774,9 +774,9 @@
     "category" : "Low Level Design",
     "source" : "Figma",
     "savedMessage" : "Design artifact added successfully.",
-    "productName" : "Customer Experience Design Product_20261030_140446_049",
-    "featureName" : "Customer Support Intake_20261030_140524_379",
-    "designName" : "Ticket Resolution Workflow_20261030_140539_122",
+    "productName" : "Customer Experience Design Product_20261208_183631_073",
+    "featureName" : "Customer Support Intake_20261208_183656_464",
+    "designName" : "Ticket Resolution Workflow_20261208_183707_172",
     "validationMessages" : {
       "savedFeature" : "The saved feature name must match the feature created in this environment.",
       "executionRow" : "The saved Design execution row must contain the created product, feature, category, source, and design title.",

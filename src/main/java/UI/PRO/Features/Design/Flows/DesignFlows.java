@@ -6,7 +6,6 @@ import UI.PRO.datahelper.DesignData;
 import UI.PRO.CommonProValidations.ProValidation;
 import com.microsoft.playwright.Page;
 import testdatamanager.pro.ProExecutionData;
-import testdatamanager.pro.ProTestData;
 import testdatamanager.pro.DesignTestData;
 import io.qameta.allure.Step;
 
@@ -180,14 +179,10 @@ public class DesignFlows {
     }
 
     public void createDesignWithMandatoryFields() {
-
-        DesignData designData =
-                ProTestData.getDesign(
-                        "createDesign");
-
-        designBuildingBlock
-                .createDesign(
-                        designData);
+        DesignData designData = DesignTestData.getScenario();
+        designBuildingBlock.createPrivateDesignProduct(designData);
+        designBuildingBlock.ensureDesignFeature(designData);
+        designBuildingBlock.createDesign(designData);
 
         ProValidation.validateSuccessMessage(
                 page,

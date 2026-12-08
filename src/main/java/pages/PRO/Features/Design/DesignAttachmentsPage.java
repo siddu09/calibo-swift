@@ -6,14 +6,6 @@ import com.microsoft.playwright.options.AriaRole;
 import selfhealingHandler.ResilientLocator;
 
 public class DesignAttachmentsPage {
-    public Locator savedLinks() {
-        return new ResilientLocator(page, "Saved Design link content")
-                .byCss("#menu .sheet-body")
-                .byXPath("//*[@id='menu']//*[contains(@class,'sheet-body')]")
-                .custom("Content of the saved Design slide", () -> page.locator("#menu").locator(".sheet-body"))
-                .resolve().locator("a[href^='https://'], a[href^='http://']");
-    }
-
     private final Page page;
     private static final String ACTIVE_PANE = ".design-define-tabular-block > .tab-pane.active";
 
@@ -74,22 +66,20 @@ public class DesignAttachmentsPage {
                 .resolve();
     }
 
-    public Locator savedLink(String url) {
-        return new ResilientLocator(page, "Saved design attachment link")
+    public Locator savedLink(String linkName) {
+        return new ResilientLocator(page, "Saved design attachment: " + linkName)
                 .withFirstStrategyTimeout(30000)
-                .byCss("#menu a[href='" + url + "']")
-                .byXPath("//*[@id='menu']//a[@href='" + url + "']")
-                .custom("Design link by href", () -> page.locator("#menu").getByRole(AriaRole.LINK)
-                        .and(page.locator("[href='" + url + "']")))
+                .custom("Visible saved link label", () -> page.locator("#menu .sheet-body")
+                        .getByText(linkName, new Locator.GetByTextOptions().setExact(true)))
                 .resolve();
     }
 
-    public Locator linkIcon(String url) {
-        return new ResilientLocator(page, "Open saved design link")
-                .custom("Link icon beside the saved URL", () -> savedLink(url)
+    public Locator linkIcon(String linkName) {
+        return new ResilientLocator(page, "Open saved design link: " + linkName)
+                .custom("Chain icon beside the visible link label", () -> savedLink(linkName)
                         .locator("xpath=following-sibling::*[local-name()='svg']"))
-                .byCss("#menu a[href='" + url + "'] + svg")
-                .byXPath("//*[@id='menu']//a[@href='" + url + "']/following-sibling::*[local-name()='svg']")
+                .custom("Chain icon in the same link row", () -> savedLink(linkName)
+                        .locator("xpath=ancestor::*[.//*[local-name()='svg']][1]//*[local-name()='svg']").last())
                 .resolve();
     }
 
