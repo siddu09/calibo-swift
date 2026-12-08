@@ -12,7 +12,9 @@ import java.nio.file.StandardCopyOption;
 
 /** Environment-aware persistence for Define user-story test data. */
 public final class DefineTestData {
+    public static final String STORY_WITHOUT_AGILE_KEY = "verifyUserCannotCreateStoryWithoutAgileProductKey";
     public static final String CREATE_DEFINE = "CreateNewUserStoryWithMandatoryFields";
+    public static final String JIRA_ACCESS_DENIED = "verifyUserCannotCreateJiraUserStoryWithoutJiraAccess";
     public static final String CREATE_TASK = "CreateNewTaskWithMandatoryFields";
     public static final String CREATE_EPIC = "CreateNewEpicWithMandatoryFields";
     public static final String CREATE_FEATURE = "CreateNewFeatureWithMandatoryFields";
@@ -21,6 +23,9 @@ public final class DefineTestData {
             "createUserFeedbackWithAllMandatoryFieldsWithoutConfluence";
     public static final String CREATE_USER_FEEDBACK_WITH_CONFLUENCE =
             "createUserFeedbackWithAllMandatoryFieldsWithConfluence";
+    public static final String FILTERS_CLEARED = "verifyClearAllAppliedFilters";
+    public static final String FILTERS_APPLIED = "verifyFiltersAreAppliedCorrectly";
+    public static final String SEARCH_BUSINESS_REQUIREMENT = "verifySearchBusinessRequirement";
     public static final String CREATE_BUSINESS_REQUIREMENT_WITHOUT_CONFLUENCE =
             "createBusinessRequirementWithAllMandatoryFieldsWithoutConfluence";
     public static final String CREATE_BUSINESS_REQUIREMENT_WITH_CONFLUENCE =
@@ -39,6 +44,9 @@ public final class DefineTestData {
             "verifyMandatoryFieldValidationForBusinessRequirement";
     public static final String DELETE_USER_FEEDBACK = "deleteUserFeedback";
     public static final String DELETE_BUSINESS_REQUIREMENT = "deleteBusinessRequirement";
+    public static final String FILTER_EXISTING_USER_STORIES = "verifyUserCanFilterExistingUserStories";
+    public static final String VIEW_STORY_IN_JIRA = "verifyUserCanViewStoryInJira";
+    public static final String SEARCH_USER_STORY_BY_ID = "verifyUserCanSearchUserStoryById";
     public static final String REMOVE_MAPPED_USER_STORY = "removeMappedUserStory";
     public static final String IMPORT_NEW_BUSINESS_REQUIREMENT = "importNewBusinessRequirement";
     private static final String FILE = environmentFile();
