@@ -90,11 +90,60 @@ public final class ProExecutionResultWriter {
         values.put(data.getResultColumn(), storyId);
         values.put("ProductId", nonBlank(executionData.getProductId()));
         values.put("FeatureId", nonBlank(executionData.getFeatureId()));
-        String query = rowExists(data.getExecutionDataFile(), data.getResultSheet(), testCase)
-                ? buildUpdateQuery(data.getResultSheet(), testCase, values)
-                : buildInsertQuery(data.getResultSheet(), testCase, values);
-        FilloUtil.executeUpdate(data.getExecutionDataFile(), query);
+        writeDefineRow(data.getExecutionDataFile(), data.getResultSheet(), testCase, values);
         LoggerUtil.LOGGER.info("[PRO-RESULT] Recorded execution data for {}", testCase);
+    }
+
+    public static synchronized void writeBlockedDefineStory(
+            DefineData data, String testCase, ProExecutionData executionData) {
+        String file = data.getExecutionDataFile();
+        String sheet = data.getResultSheet();
+        ensureColumns(file, sheet, List.of(data.getResultColumn(), "ProductId", "FeatureId"));
+
+        Map<String, String> values = new LinkedHashMap<>();
+        values.put(data.getResultColumn(), "");
+        values.put("ProductId", nonBlank(executionData.getProductId()));
+        values.put("FeatureId", nonBlank(executionData.getFeatureId()));
+        writeDefineRow(file, sheet, testCase, values);
+        LoggerUtil.LOGGER.info("[PRO-RESULT] Recorded execution data for {}", testCase);
+    }
+
+    private static void writeDefineRow(String file, String sheetName, String testCase, Map<String, String> values) {
+        Path path = Path.of(file);
+        try (InputStream input = Files.newInputStream(path); Workbook workbook = new XSSFWorkbook(input)) {
+            Sheet sheet = workbook.getSheet(sheetName);
+            Map<String, Integer> columns = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+            for (Cell header : sheet.getRow(0)) {
+                columns.put(header.getStringCellValue().trim(), header.getColumnIndex());
+            }
+            int keyColumn = columns.get(TEST_CASE_COLUMN);
+            Row target = null;
+            for (Row row : sheet) {
+                Cell key = row.getCell(keyColumn);
+                if (key != null && testCase.equals(key.getStringCellValue())) {
+                    target = row;
+                    break;
+                }
+            }
+            if (target == null) {
+                target = sheet.createRow(sheet.getLastRowNum() + 1);
+                target.createCell(keyColumn).setCellValue(testCase);
+            }
+            for (Map.Entry<String, String> value : values.entrySet()) {
+                Integer column = columns.get(value.getKey());
+                if (column == null) {
+                    throw new IllegalStateException("Missing execution column " + value.getKey() + " in " + sheetName);
+                }
+                Cell cell = target.getCell(column, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK);
+                cell.setBlank();
+                cell.setCellValue(value.getValue());
+            }
+            try (OutputStream output = Files.newOutputStream(path)) {
+                workbook.write(output);
+            }
+        } catch (java.io.IOException failure) {
+            throw new IllegalStateException("Cannot write Define execution result to " + path, failure);
+        }
     }
 
     /**
@@ -354,7 +403,7 @@ public final class ProExecutionResultWriter {
     }
 
     public static synchronized void write(UI.PRO.datahelper.FeatureScenarioData data,
-                                         String testCase, ProExecutionData executionData) {
+                                          String testCase, ProExecutionData executionData) {
         ensureColumns(data.getExecutionDataFile(), data.getResultSheet(), List.of("ProductId", "FeatureId"));
         Map<String, String> values = buildValues(executionData, data.getProduct(), data.getFeature(), null);
         values.put("ProductId", nonBlank(executionData.getProductId()));
@@ -368,7 +417,7 @@ public final class ProExecutionResultWriter {
 
 
     public static synchronized void writeFeatureWithAllFields(UI.PRO.datahelper.FeatureScenarioData data,
-                                                               String testCase, ProExecutionData executionData) {
+                                                              String testCase, ProExecutionData executionData) {
         write(data, testCase, executionData);
         ensureColumns(data.getExecutionDataFile(), data.getResultSheet(), List.of("KpiName", "KpiTimeHorizon", "KpiType", "KpiStatus"));
         var kpi = data.getAdditionalDetails().getKpi();
@@ -395,7 +444,7 @@ public final class ProExecutionResultWriter {
     }
 
     public static synchronized void writeEditedFeature(UI.PRO.datahelper.FeatureScenarioData data,
-                                                      String testCase, ProExecutionData executionData) {
+                                                       String testCase, ProExecutionData executionData) {
         write(data, testCase, executionData);
         ensureColumns(data.getExecutionDataFile(), data.getResultSheet(), List.of("EditedPriority", "EditCoverage"));
         var values = Map.of("EditedPriority", data.getEdit().getPriority(),
