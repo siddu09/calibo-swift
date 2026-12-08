@@ -1,9 +1,10 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="UI Suite" parallel="none">
+<suite name="UI Suite" parallel="classes" thread-count="2">
     <parameter name="category" value="ui"/>
     <parameter name="reuseProSession" value="true"/>
     <parameter name="proSessionScope" value="class"/>
     <listeners>
+        <listener class-name="listeners.UiThreadCountListener"/>
         <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
         <listener class-name="listeners.AllureListener"/>
         <listener class-name="listeners.FailureAnalyticsListener"/>
@@ -13,13 +14,13 @@
     </listeners>
     <test name="UI Automation">
         <classes>
-<!--            <class name="tests.ui.PRO.PortfolioTest"/>-->
-<!--            <class name="tests.ui.PRO.ProductTest"/>-->
-<!--            <class name="tests.ui.PRO.MaturityAssessmentTest"/>-->
-<!--            <class name="tests.ui.PRO.DesignTest"/>-->
+            <class name="tests.ui.PRO.PortfolioTest"/>
+            <class name="tests.ui.PRO.ProductTest"/>
+            <class name="tests.ui.PRO.MaturityAssessmentTest"/>
+            <class name="tests.ui.PRO.DesignTest"/>
             <class name="tests.ui.PRO.ReleaseTrainTest"/>
-<!--            <class name="tests.ui.PRO.DefineTest"/>-->
-<!--            <class name="tests.ui.PRO.FeatureTest"/>-->
-       </classes>
+            <class name="tests.ui.PRO.DefineTest"/>
+            <class name="tests.ui.PRO.FeatureTest"/>
+        </classes>
     </test>
 </suite>
