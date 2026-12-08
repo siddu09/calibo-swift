@@ -20,10 +20,14 @@ public class ProBaseUITest extends BaseUITest {
     public void configureCategorySession(ITestContext context) {
         reuseCategorySession = "true".equalsIgnoreCase(
                 context.getCurrentXmlTest().getParameter("reuseProSession"));
-        if (reuseCategorySession && (context.getCurrentXmlTest().getParallel() != XmlSuite.ParallelMode.NONE
-                || context.getSuite().getXmlSuite().getParallel() != XmlSuite.ParallelMode.NONE)) {
-            throw new IllegalStateException("PRO category sessions require parallel=none");
+        if (reuseCategorySession && (!supportsCategorySession(context.getCurrentXmlTest().getParallel())
+                || !supportsCategorySession(context.getSuite().getXmlSuite().getParallel()))) {
+            throw new IllegalStateException("PRO category sessions require parallel=none or parallel=classes");
         }
+    }
+
+    private static boolean supportsCategorySession(XmlSuite.ParallelMode parallelMode) {
+        return parallelMode == XmlSuite.ParallelMode.NONE || parallelMode == XmlSuite.ParallelMode.CLASSES;
     }
 
     @Override
