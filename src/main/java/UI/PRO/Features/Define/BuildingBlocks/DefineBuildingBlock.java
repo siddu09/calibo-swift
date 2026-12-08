@@ -4,6 +4,9 @@ import UI.PRO.datahelper.DefineData;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.options.LoadState;
+import com.microsoft.playwright.options.WaitUntilState;
+import configHandler.ConfigManager;
+import pages.LoginPage;
 import io.qameta.allure.Step;
 import pages.PRO.Features.Define.DefinePage;
 import pages.PRO.Features.Define.BusinessRequirementDetailsPage;
@@ -305,6 +308,71 @@ public class DefineBuildingBlock {
         definePage.feedbackSearch(data.getFeedbackSearchPlaceholder()).fill(executionData.getCreatedStoryId());
     }
 
+    public java.time.LocalDate browserDate() {
+        return java.time.LocalDate.parse((String) page.evaluate(
+                "() => new Intl.DateTimeFormat('sv-SE').format(new Date())"));
+    }
+
+    @Step("Apply the creator and creation date range filters")
+    public void applyCreationFilters(DefineData data, java.time.LocalDate start, java.time.LocalDate end) {
+        definePage.requirementFiltersButton(data.getFiltersButton()).click();
+        definePage.filterCreatorInput(data.getCreatedByLabel()).fill(data.getCreatedByFilter());
+        definePage.feedbackDropdownOption(data.getCreatedByFilter()).click();
+        definePage.createdBetweenInput(data.getCreatedBetweenPlaceholder()).click();
+        definePage.creationCalendarDay(start).click();
+        definePage.creationCalendarDay(end).click();
+        definePage.applyRequirementFilters(data.getApplyFiltersButton()).click();
+        CommonMethods.waitForLoaderToDisappear(page);
+    }
+
+    @Step("Clear all filters and verify the creator and dates are cleared")
+    public void clearAndVerifyCreationFilters(DefineData filters, DefineData clear) {
+        Locator filterButton = definePage.requirementFiltersButton(filters.getFiltersButton());
+        filterButton.click();
+        Locator creator = definePage.selectedFilterCreator(filters.getCreatedByLabel(), filters.getCreatedByFilter());
+        Locator dates = definePage.createdBetweenInput(filters.getCreatedBetweenPlaceholder());
+        Assert.assertTrue(creator.isVisible(), clear.getValidationMessages().get("creatorApplied"));
+        Assert.assertFalse(dates.inputValue().isBlank(), clear.getValidationMessages().get("dateApplied"));
+
+        definePage.clearAllRequirementFilters(clear.getClearAllFiltersButton()).click();
+        CommonMethods.waitForLoaderToDisappear(page);
+        if (dates.isVisible()) {
+            filterButton.click();
+        }
+        filterButton.click();
+        Assert.assertFalse(creator.isVisible(), clear.getValidationMessages().get("creatorCleared"));
+        Assert.assertTrue(dates.inputValue().isBlank(), clear.getValidationMessages().get("dateCleared"));
+        filterButton.click();
+    }
+
+    @Step("Verify {title} appears in the filtered results")
+    public void verifyFilteredDefineItem(DefineData data, String title) {
+        try {
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                            definePage.feedbackAndRequirementSearchResults(title)
+                                    .filter(new Locator.FilterOptions().setVisible(true)).first())
+                    .isVisible(new com.microsoft.playwright.assertions.LocatorAssertions.IsVisibleOptions()
+                            .setTimeout(data.getPageTimeoutMs()));
+        } catch (AssertionError failure) {
+            throw new AssertionError(data.getValidationMessages().get("filteredResult") + " " + title, failure);
+        }
+    }
+
+    @Step("Search by the newly created business requirement title")
+    public void verifyCreatedBusinessRequirementInSearch(DefineData data) {
+        String title = executionData.getCreatedStoryId();
+        definePage.feedbackSearch(data.getFeedbackSearchPlaceholder()).fill(title);
+        try {
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                            definePage.feedbackAndRequirementSearchResults(title)
+                                    .filter(new Locator.FilterOptions().setVisible(true)).first())
+                    .isVisible(new com.microsoft.playwright.assertions.LocatorAssertions.IsVisibleOptions()
+                            .setTimeout(data.getPageTimeoutMs()));
+        } catch (AssertionError failure) {
+            throw new AssertionError(data.getValidationMessages().get("searchResult"), failure);
+        }
+    }
+
     @Step("Search for and open the newly created User Feedback")
     public void openCreatedUserFeedbackFromSearch(DefineData data) {
         page.goBack();
@@ -335,6 +403,43 @@ public class DefineBuildingBlock {
     @Step("Create a mandatory user story in the issue tracker and return to Calibo")
     public String createNewUserStory(DefineData data) {
         return createNewUserStory(data, data.getStoryType());
+    }
+
+    @Step("Sign in with the credentials for the Define scenario")
+    public void loginForJiraAccessScenario(DefineData data) {
+        Properties credentials = readQaProperties();
+        String tenant = requiredProperty(credentials, data.getTenantCredentialKey());
+        String baseUrl = ConfigManager.getUIProperty("baseUrl");
+        String loginUrl = baseUrl.endsWith("/") ? baseUrl + "login" : baseUrl + "/login";
+        page.navigate(loginUrl, new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
+        new LoginPage(page).login(
+                requiredProperty(credentials, data.getUserCredentialKey()),
+                requiredProperty(credentials, data.getPasswordCredentialKey()),
+                data.isDirectMicrosoftSignIn() ? null : tenant);
+    }
+
+    @Step("Verify Jira denies story creation to a guest")
+    public void verifyJiraStoryAccessDenied(DefineData storyData, DefineData expected) {
+        captureStoryExecutionIds(storyData);
+        definePage.userStoriesTab(storyData.getUserStoriesTab()).click();
+        Page issuePage = openJiraIssueWithRecovery(storyData, storyData.getStoryType());
+        try {
+            String message = expected.getJiraGuestPermissionMessage();
+            Locator permissionMessage = new UserStoryPage(issuePage).guestPermissionMessage(message);
+            Assert.assertEquals(permissionMessage.innerText().strip(), message,
+                    expected.getValidationMessages().get("jiraGuestPermission"));
+        } finally {
+            issuePage.close();
+            page.bringToFront();
+        }
+    }
+
+    @Step("Verify User Stories has no enabled New action")
+    public void verifyStoryCreationUnavailable(DefineData data) {
+        definePage.userStoriesTab(data.getUserStoriesTab()).click();
+        CommonMethods.waitForLoaderToDisappear(page);
+        Assert.assertEquals(definePage.enabledNewUserStory(data.getNewStoryButton()).count(), 0,
+                data.getValidationMessages().get("newStoryButton"));
     }
 
     @Step("Click New → {issueType} to open Jira")
@@ -511,6 +616,117 @@ public class DefineBuildingBlock {
         definePage.feedbackCardAction(data.getRemoveStoryAction()).click();
         Locator dialog = definePage.confirmationDialog(data.getRemoveStoryConfirmation().formatted(storyId));
         definePage.confirmationAction(dialog, data.getRemoveStoryAction()).click();
+    }
+
+    @Step("Search Plan View by the created Jira story ID and verify the matching result")
+    public void searchCreatedUserStoryById(DefineData storyData, DefineData searchData) {
+        returnToDefineUserStories(storyData);
+        String storyId = executionData.getCreatedStoryId();
+        Locator result = definePage.storyInSprint(storyData.getSprintName(), storyId);
+        Locator search = definePage.planStorySearch(searchData.getPlanViewLabel());
+        var visible = new com.microsoft.playwright.assertions.LocatorAssertions.IsVisibleOptions()
+                .setTimeout(storyData.getPageTimeoutMs());
+
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(result).isVisible(visible);
+        search.fill(searchData.getValidationMessages().get("nonMatchingQuery"));
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(result)
+                .isHidden(new com.microsoft.playwright.assertions.LocatorAssertions.IsHiddenOptions()
+                        .setTimeout(storyData.getPageTimeoutMs()));
+        search.fill(storyId);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(result).isVisible(visible);
+        LoggerUtil.LOGGER.info("[DEFINE-BLOCK] Verified Plan View search result for {}", storyId);
+    }
+
+    @Step("Open the searched story in Jira and verify its issue page")
+    public void openSearchedStoryInJira(DefineData storyData, DefineData viewData) {
+        String storyId = executionData.getCreatedStoryId();
+        Locator link = definePage.planStoryJiraLink(storyData.getSprintName(), storyId);
+        boolean opensNewTab = "_blank".equalsIgnoreCase(link.getAttribute("target"));
+        Page jiraPage = page;
+        try {
+            if (opensNewTab) {
+                jiraPage = page.waitForPopup(new Page.WaitForPopupOptions()
+                        .setTimeout(storyData.getPageTimeoutMs()), link::click);
+            } else {
+                link.click();
+            }
+            Pattern issueUrl = Pattern.compile("^https://" + Pattern.quote(viewData.getJiraIssueHost())
+                    + "/(?:jira/)?browse/" + Pattern.quote(storyId) + "(?:[/?#].*)?$");
+            jiraPage.waitForURL(issueUrl, new Page.WaitForURLOptions().setTimeout(storyData.getPageTimeoutMs()));
+            UserStoryPage issue = new UserStoryPage(jiraPage);
+            Locator summary = issue.jiraIssueSummary(storyData.getSummary());
+            Locator reload = issue.jiraIssueReloadPrompt();
+            var visible = new com.microsoft.playwright.assertions.LocatorAssertions.IsVisibleOptions()
+                    .setTimeout(storyData.getPageTimeoutMs());
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(summary.or(reload).first())
+                    .isVisible(visible);
+            if (!summary.isVisible()) {
+                clickJiraReloadIfPrompted(jiraPage);
+                jiraPage.waitForURL(issueUrl, new Page.WaitForURLOptions().setTimeout(storyData.getPageTimeoutMs()));
+            }
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(summary).isVisible(visible);
+            LoggerUtil.LOGGER.info("[DEFINE-BLOCK] Verified Jira issue page for {}", storyId);
+        } finally {
+            if (jiraPage != page) {
+                jiraPage.close();
+                page.bringToFront();
+            } else if (isJiraHost(page.url())) {
+                page.goBack(new Page.GoBackOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
+                CommonMethods.waitForLoaderToDisappear(page);
+            }
+        }
+    }
+
+    @Step("Apply the sprint and story type filters in Plan View and search for the created story")
+    public void filterAndSearchCreatedUserStory(DefineData storyData, DefineData filterData) {
+        returnToDefineUserStories(storyData);
+        String sprint = storyData.getSprintName();
+        String storyType = storyData.getStoryType();
+        String storyId = executionData.getCreatedStoryId();
+
+        definePage.requirementFiltersButton(filterData.getFiltersButton()).click();
+        definePage.feedbackDropdown(filterData.getSprintFilterLabel()).click();
+        definePage.feedbackDropdownOption(sprint).click();
+        definePage.planStoryTypeFilter(filterData.getStoryTypeFilterLabel(), filterData.getSprintFilterLabel()).click();
+        definePage.feedbackDropdownOption(storyType).click();
+        definePage.applyRequirementFilters(filterData.getApplyFiltersButton()).click();
+        CommonMethods.waitForLoaderToDisappear(page);
+
+        var visible = new com.microsoft.playwright.assertions.LocatorAssertions.IsVisibleOptions()
+                .setTimeout(storyData.getPageTimeoutMs());
+        String appliedFilters = filterData.getAppliedFiltersLabel();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                definePage.appliedPlanFilter(appliedFilters, sprint)).isVisible(visible);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                definePage.appliedPlanFilter(appliedFilters, storyType)).isVisible(visible);
+
+        Locator search = definePage.planStorySearch(filterData.getPlanViewLabel());
+        Locator result = definePage.storyInSprint(sprint, storyId);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(result).isVisible(visible);
+        search.fill(filterData.getValidationMessages().get("nonMatchingQuery"));
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(result)
+                .isHidden(new com.microsoft.playwright.assertions.LocatorAssertions.IsHiddenOptions()
+                        .setTimeout(storyData.getPageTimeoutMs()));
+        search.fill(storyId);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(result).isVisible(visible);
+        LoggerUtil.LOGGER.info("[DEFINE-BLOCK] Found story {} with sprint {} and type {} filters applied",
+                storyId, sprint, storyType);
+    }
+
+    private void returnToDefineUserStories(DefineData storyData) {
+        page.goForward(new Page.GoForwardOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
+        CommonMethods.waitForLoaderToDisappear(page);
+        definePage.userStoriesTab(storyData.getUserStoriesTab()).click();
+    }
+
+    @Step("Remove the created story from the Define plan")
+    public void removeMappedUserStoryFromPlan(DefineData storyData, DefineData removalData) {
+        returnToDefineUserStories(storyData);
+        String storyId = executionData.getCreatedStoryId();
+        definePage.planStoryActions(storyData.getSprintName(), storyId).click();
+        definePage.feedbackCardAction(removalData.getRemoveStoryAction()).click();
+        Locator dialog = definePage.confirmationDialog(removalData.getRemoveStoryConfirmation().formatted(storyId));
+        definePage.confirmationAction(dialog, removalData.getRemoveStoryAction()).click();
     }
 
     @Step("Search for and add the existing Jira story, then validate its details")
