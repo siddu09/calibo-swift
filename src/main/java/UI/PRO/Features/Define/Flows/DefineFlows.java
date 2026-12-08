@@ -10,6 +10,7 @@ import UI.PRO.datahelper.FeatureData;
 import UI.PRO.datahelper.ProductData;
 import UI.PRO.CommonProValidations.ProValidation;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Locator;
 import io.qameta.allure.Step;
 import org.testng.Assert;
@@ -20,6 +21,7 @@ import pages.PRO.Product.ProductFeatureTabPage;
 import pages.PRO.ReleaseTrain.NewReleasePage;
 import testdatamanager.pro.DefineTestData;
 import testdatamanager.pro.ProExecutionData;
+import testdatamanager.pro.ProExecutionResultWriter;
 import testdatamanager.pro.ProTestData;
 import utils.CommonMethods;
 import utils.LoggerUtil;
@@ -222,6 +224,40 @@ public class DefineFlows {
         DefineValidation.validateUserFeedbackDetails(page, executionData, data);
     }
 
+    @Step("Filter a new business requirement and user feedback by creator and creation date")
+    public void verifyFiltersAreAppliedCorrectly() {
+        DefineData requirement = DefineTestData.getScenario(DefineTestData.CREATE_BUSINESS_REQUIREMENT_WITHOUT_CONFLUENCE);
+        DefineData feedback = DefineTestData.getScenario(DefineTestData.CREATE_USER_FEEDBACK_WITHOUT_CONFLUENCE);
+        DefineData filters = DefineTestData.getScenario(DefineTestData.FILTERS_APPLIED);
+
+        java.time.LocalDate start = defineBuildingBlock.browserDate();
+        createBusinessRequirement(requirement);
+        String requirementTitle = executionData.getCreatedStoryId();
+        defineBuildingBlock.createUserFeedbackWithAllMandatoryFields(feedback);
+        ProValidation.validateSuccessMessage(page, feedback.getFeedbackSavedMessage());
+        String feedbackTitle = executionData.getCreatedStoryId();
+        defineBuildingBlock.applyCreationFilters(filters, start, defineBuildingBlock.browserDate());
+        defineBuildingBlock.verifyFilteredDefineItem(filters, requirementTitle);
+        defineBuildingBlock.verifyFilteredDefineItem(filters, feedbackTitle);
+        executionData.setCreatedStoryId(requirementTitle);
+    }
+
+    @Step("Apply and clear the creator and creation date filters")
+    public void verifyClearAllAppliedFilters() {
+        verifyFiltersAreAppliedCorrectly();
+        defineBuildingBlock.clearAndVerifyCreationFilters(
+                DefineTestData.getScenario(DefineTestData.FILTERS_APPLIED),
+                DefineTestData.getScenario(DefineTestData.FILTERS_CLEARED));
+    }
+
+    @Step("Create a business requirement without Confluence and verify it in search")
+    public void verifySearchBusinessRequirement() {
+        DefineData requirement = DefineTestData.getScenario(DefineTestData.CREATE_BUSINESS_REQUIREMENT_WITHOUT_CONFLUENCE);
+        createBusinessRequirement(requirement);
+        defineBuildingBlock.verifyCreatedBusinessRequirementInSearch(
+                DefineTestData.getScenario(DefineTestData.SEARCH_BUSINESS_REQUIREMENT));
+    }
+
     private void createBusinessRequirement(DefineData data) {
         prepareUserFeedbackFeature(data);
         defineBuildingBlock.captureUserFeedbackExecutionIds(data);
@@ -272,11 +308,91 @@ public class DefineFlows {
         verifyCreatedStoryInCalibo();
     }
 
+    @Step("Verify a user without Jira access cannot create a Jira story")
+    public void verifyUserCannotCreateJiraUserStoryWithoutJiraAccess() {
+        String scenario = DefineTestData.JIRA_ACCESS_DENIED;
+        DefineData expected = DefineTestData.getScenario(scenario);
+        try (BrowserContext context = page.context().browser().newContext()) {
+            DefineFlows restrictedFlows = new DefineFlows(context.newPage(), executionData);
+            try {
+                restrictedFlows.verifyJiraStoryAccessInCurrentContext(expected);
+                ProExecutionResultWriter.writeBlockedDefineStory(expected, scenario, executionData);
+            } finally {
+                restrictedFlows.deleteDefineProductAndFeature();
+            }
+        }
+    }
+
+    private void verifyJiraStoryAccessInCurrentContext(DefineData expected) {
+        defineBuildingBlock.loginForJiraAccessScenario(expected);
+        DefineData storyData = DefineTestData.getScenario();
+        if (expected.getExistingStoryProductName() != null) {
+            openExistingStoryProductFeature(expected, storyData);
+        } else {
+            storyData.getProductDetails().setProductCode(expected.getProductDetails().getProductCode());
+            expected.getSkippedStoryProductDropdowns().forEach(storyData.getProductDetails().getDropdowns()::remove);
+            prepareStoryFeature(storyData);
+        }
+        defineBuildingBlock.verifyJiraStoryAccessDenied(storyData, expected);
+    }
+
+    @Step("Open Define on an existing product feature")
+    private void openExistingStoryProductFeature(DefineData scenario, DefineData storyData) {
+        ProductBuildingBlock products = new ProductBuildingBlock(page, executionData);
+        products.openProduct(scenario.getExistingStoryProductName(), ProTestData.getProduct(ProTestData.CREATE_PRODUCT));
+        products.navigateToFeatureTab();
+        CommonMethods.waitForLoaderToDisappear(page);
+        ProductFeatureTabPage features = new ProductFeatureTabPage(page);
+        Locator feature = features.featureCardHeading(scenario.getFeatureName());
+        feature.click();
+        CommonMethods.waitForLoaderToDisappear(page);
+        new DesignFeaturePage(page).selectPhase(storyData.getDefinePhase()).click();
+        CommonMethods.waitForLoaderToDisappear(page);
+    }
+
+    @Step("Verify story creation is unavailable without an Agile Tool Project Key")
+    public void verifyUserCannotCreateStoryWithoutAgileProductKey() {
+        DefineData data = DefineTestData.getScenario(DefineTestData.STORY_WITHOUT_AGILE_KEY);
+        new ProductFlows(page, executionData).createPrivateProductWithMandatoryFields();
+        String featureName = ensureStoryFeature(data);
+        new ProductFeatureTabPage(page).clickOnFeatureName(featureName).click();
+        CommonMethods.waitForLoaderToDisappear(page);
+        new DesignFeaturePage(page).selectPhase(data.getDefinePhase()).click();
+        CommonMethods.waitForLoaderToDisappear(page);
+        defineBuildingBlock.verifyStoryCreationUnavailable(data);
+    }
+
+    @Step("Create a Jira story, apply Plan View filters, and verify search by its ID")
+    public void verifyUserCanFilterExistingUserStories() {
+        CreateNewUserStoryWithMandatoryFields();
+        defineBuildingBlock.filterAndSearchCreatedUserStory(DefineTestData.getScenario(),
+                DefineTestData.getScenario(DefineTestData.FILTER_EXISTING_USER_STORIES));
+    }
+
+    @Step("Create and search for a Jira story, then verify its issue page opens")
+    public void verifyUserCanViewStoryInJira() {
+        verifyUserCanSearchUserStoryById();
+        defineBuildingBlock.openSearchedStoryInJira(DefineTestData.getScenario(),
+                DefineTestData.getScenario(DefineTestData.VIEW_STORY_IN_JIRA));
+    }
+
+    @Step("Create a Jira story and verify that Plan View can find it by ID")
+    public void verifyUserCanSearchUserStoryById() {
+        CreateNewUserStoryWithMandatoryFields();
+        defineBuildingBlock.searchCreatedUserStoryById(DefineTestData.getScenario(),
+                DefineTestData.getScenario(DefineTestData.SEARCH_USER_STORY_BY_ID));
+    }
+
     @Step("Create a Jira story, remove its mapping, and verify both notifications")
     public void removeMappedUserStory() {
-        DefineData data = DefineTestData.getScenario(DefineTestData.REMOVE_MAPPED_USER_STORY);
         CreateNewUserStoryWithMandatoryFields();
-        defineBuildingBlock.removeMappedUserStory(data);
+        verifyRemoveMappedUserStory();
+    }
+
+    @Step("Remove the mapped Jira story and verify both notifications")
+    public void verifyRemoveMappedUserStory() {
+        DefineData data = DefineTestData.getScenario(DefineTestData.REMOVE_MAPPED_USER_STORY);
+        defineBuildingBlock.removeMappedUserStoryFromPlan(DefineTestData.getScenario(), data);
         ProValidation.validateSuccessMessage(page, data.getRemovedStoryMessage().formatted(executionData.getCreatedStoryId()));
         ProValidation.validateSuccessMessage(page, data.getFixVersionMessage());
     }
