@@ -41,8 +41,24 @@ public class DefineData {
     private String reviewCommentPlaceholder;
     private String reviewSubmitButton;
 
+    private String filtersButton;
+    private String createdByLabel;
+    private String createdByFilter;
+    private String createdBetweenPlaceholder;
+    private String clearAllFiltersButton;
+    private String applyFiltersButton;
+    private String existingStoryProductName;
+    private String tenantCredentialKey;
+    private boolean directMicrosoftSignIn;
+    private List<String> skippedStoryProductDropdowns;
+    private String jiraGuestPermissionMessage;
     private String scenarioName;
     private String existingStoryId;
+    private String sprintFilterLabel;
+    private String storyTypeFilterLabel;
+    private String appliedFiltersLabel;
+    private String jiraIssueHost;
+    private String planViewLabel;
     private String storySearchPlaceholder;
     private String addStoryButton;
     private String removeStoryAction;
