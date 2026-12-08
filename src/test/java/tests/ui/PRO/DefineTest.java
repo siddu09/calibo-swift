@@ -12,27 +12,31 @@ import tests.base.ProBaseUITest;
 import tests.constants.Constants;
 import utils.LoggerUtil;
 
+import java.lang.reflect.Method;
+
 public class DefineTest extends ProBaseUITest {
     private DefineFlows defineFlows;
     private ProExecutionData executionData;
 
     @BeforeMethod(alwaysRun = true)
     @Step("Login and initialize Define flows")
-    public void setUp() {
-        new LoginBuildingBlock(page).proLogin();
+    public void setUp(Method testMethod) {
+        if (!DefineTestData.JIRA_ACCESS_DENIED.equals(testMethod.getName())) {
+            new LoginBuildingBlock(page).proLogin();
+        }
         executionData = new ProExecutionData();
         defineFlows = new DefineFlows(page, executionData);
     }
-
     @Step("Create a User Story with Mandatory Fields")
     @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_DEFINE})
     public void CreateNewUserStoryWithMandatoryFields() {
         LoggerUtil.LOGGER.info("[DEFINE-TEST] Starting CreateNewUserStoryWithMandatoryFields");
         defineFlows.CreateNewUserStoryWithMandatoryFields();
-        ProExecutionResultWriter.write(DefineTestData.getScenario(DefineTestData.CREATE_DEFINE),DefineTestData.CREATE_DEFINE, executionData);
+        ProExecutionResultWriter.write(DefineTestData.getScenario(DefineTestData.CREATE_DEFINE), DefineTestData.CREATE_DEFINE, executionData);
         defineFlows.deleteDefineProductAndFeature();
         LoggerUtil.LOGGER.info("[DEFINE-TEST] Completed successfully with story ID: {}", executionData.getCreatedStoryId());
     }
+
     @Step("Add an existing Jira story to a feature")
     @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_DEFINE})
     public void AddExistingUserStory() {
@@ -42,6 +46,8 @@ public class DefineTest extends ProBaseUITest {
         defineFlows.deleteDefineProductAndFeature();
         LoggerUtil.LOGGER.info("[DEFINE-TEST] Completed AddExistingUserStory: {}", executionData.getCreatedStoryId());
     }
+
+
     @Step("Create a Task with Mandatory Fields")
     @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_DEFINE})
     public void CreateNewTaskWithMandatoryFields() {
@@ -183,14 +189,6 @@ public class DefineTest extends ProBaseUITest {
         defineFlows.deleteDefineProductAndFeature();
         LoggerUtil.LOGGER.info("[DEFINE-TEST] Completed deleteBusinessRequirement");
     }
-    @Step("Remove Mapped User Story")
-    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_DEFINE})
-    public void removeMappedUserStory() {
-        LoggerUtil.LOGGER.info("[DEFINE-TEST] Starting removeMappedUserStory");
-        defineFlows.removeMappedUserStory();
-        defineFlows.deleteDefineProductAndFeature();
-        LoggerUtil.LOGGER.info("[DEFINE-TEST] Completed removeMappedUserStory");
-    }
     @Step("Import New Business Requirement")
     @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_DEFINE})
     public void importNewBusinessRequirement() {
@@ -198,5 +196,83 @@ public class DefineTest extends ProBaseUITest {
         defineFlows.importNewBusinessRequirement();
         defineFlows.deleteDefineProductAndFeature();
         LoggerUtil.LOGGER.info("[DEFINE-TEST] Completed importNewBusinessRequirement");
+    }
+    @Step("Create new  user story when user does not have access to Jira")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_DEFINE})
+    public void verifyUserCannotCreateJiraUserStoryWithoutJiraAccess() {
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Starting verifyUserCannotCreateJiraUserStoryWithoutJiraAccess");
+        defineFlows.verifyUserCannotCreateJiraUserStoryWithoutJiraAccess();
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Completed verifyUserCannotCreateJiraUserStoryWithoutJiraAccess");
+    }
+    @Step("Create new user story when Agile Product key is not configured at product level")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_DEFINE})
+    public void verifyUserCannotCreateStoryWithoutAgileProductKey() {
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Starting verifyUserCannotCreateStoryWithoutAgileProductKey");
+        defineFlows.verifyUserCannotCreateStoryWithoutAgileProductKey();
+        defineFlows.deleteDefineProductAndFeature();
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Completed verifyUserCannotCreateStoryWithoutAgileProductKey");
+    }
+    @Step("Create a User Story and remove its mapping")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_DEFINE})
+    public void removeMappedUserStory() {
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Starting removeMappedUserStory");
+        defineFlows.removeMappedUserStory();
+        ProExecutionResultWriter.write(DefineTestData.getScenario(DefineTestData.CREATE_DEFINE), DefineTestData.REMOVE_MAPPED_USER_STORY, executionData);
+        defineFlows.deleteDefineProductAndFeature();
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Completed removeMappedUserStory: {}", executionData.getCreatedStoryId());
+    }
+    @Step("Verify a business requirement created without Confluence appears in search")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_DEFINE})
+    public void verifySearchBusinessRequirement() {
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Starting verifySearchBusinessRequirement");
+        defineFlows.verifySearchBusinessRequirement();
+        ProExecutionResultWriter.write(DefineTestData.getScenario(DefineTestData.CREATE_BUSINESS_REQUIREMENT_WITHOUT_CONFLUENCE), DefineTestData.SEARCH_BUSINESS_REQUIREMENT, executionData);
+        defineFlows.deleteDefineProductAndFeature();
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Completed verifySearchBusinessRequirement");
+    }
+    @Step("Verify filters are applied correctly in search")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_DEFINE})
+    public void verifyFiltersAreAppliedCorrectly() {
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Starting verifyFiltersAreAppliedCorrectly");
+        defineFlows.verifyFiltersAreAppliedCorrectly();
+        ProExecutionResultWriter.write(DefineTestData.getScenario(DefineTestData.CREATE_BUSINESS_REQUIREMENT_WITHOUT_CONFLUENCE), DefineTestData.FILTERS_APPLIED, executionData);
+        defineFlows.deleteDefineProductAndFeature();
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Completed verifyFiltersAreAppliedCorrectly");
+    }
+    @Step("Verify Clear all removes the applied creator and date filters")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_DEFINE})
+    public void verifyClearAllAppliedFilters() {
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Starting verifyClearAllAppliedFilters");
+        defineFlows.verifyClearAllAppliedFilters();
+        ProExecutionResultWriter.write(DefineTestData.getScenario(DefineTestData.CREATE_BUSINESS_REQUIREMENT_WITHOUT_CONFLUENCE), DefineTestData.FILTERS_CLEARED, executionData);
+        defineFlows.deleteDefineProductAndFeature();
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Completed verifyClearAllAppliedFilters");
+    }
+    @Step("Verify user can search for a user story by its ID")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_DEFINE})
+    public void verifyUserCanSearchUserStoryById() {
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Starting verifyUserCanSearchUserStoryById");
+        defineFlows.verifyUserCanSearchUserStoryById();
+        ProExecutionResultWriter.write(DefineTestData.getScenario(DefineTestData.CREATE_DEFINE), DefineTestData.SEARCH_USER_STORY_BY_ID, executionData);
+        defineFlows.deleteDefineProductAndFeature();
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Completed verifyUserCanSearchUserStoryById");
+    }
+    @Step("Verify user can filter existing user stories")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_DEFINE})
+    public void verifyUserCanFilterExistingUserStories() {
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Starting verifyUserCanFilterExistingUserStories");
+        defineFlows.verifyUserCanFilterExistingUserStories();
+        ProExecutionResultWriter.write(DefineTestData.getScenario(DefineTestData.CREATE_DEFINE), DefineTestData.FILTER_EXISTING_USER_STORIES, executionData);
+        defineFlows.deleteDefineProductAndFeature();
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Completed verifyUserCanFilterExistingUserStories");
+    }
+    @Step("Verify user can view a story in Jira")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_DEFINE})
+    public void verifyUserCanViewStoryInJira() {
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Starting verifyUserCanViewStoryInJira");
+        defineFlows.verifyUserCanViewStoryInJira();
+        ProExecutionResultWriter.write(DefineTestData.getScenario(DefineTestData.CREATE_DEFINE), DefineTestData.VIEW_STORY_IN_JIRA, executionData);
+        defineFlows.deleteDefineProductAndFeature();
+        LoggerUtil.LOGGER.info("[DEFINE-TEST] Completed verifyUserCanViewStoryInJira");
     }
 }
