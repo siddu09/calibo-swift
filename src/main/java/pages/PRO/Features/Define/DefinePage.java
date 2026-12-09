@@ -459,12 +459,22 @@ public class DefinePage {
                 .resolve();
     }
 
+    public Locator confluenceDocumentationTool(String label) {
+        return new ResilientLocator(page, "Confluence documentation tool")
+                .byCss("[data-testid*='confluence-tool'], [data-cy*='confluence-tool']")
+                .custom("Exact Confluence tile label", () -> page.getByText(label,
+                        new Page.GetByTextOptions().setExact(true)))
+                .custom("Confluence tool logo", () -> page.getByRole(AriaRole.IMG,
+                        new Page.GetByRoleOptions().setName(label).setExact(true)))
+                .resolve();
+    }
+
     public Locator confluencePageTitle() {
         return new ResilientLocator(page, "Confluence Page Title")
+                .byPlaceholder("Confluence Page Title")
                 .byCss("input[name='confluencePageTitle']")
                 .byCss("input[data-testid*='confluence-page-title']")
                 .byXPath("//label[normalize-space()='Confluence Page Title']/following::input[1]")
-                .byPlaceholder("Confluence Page Title")
                 .resolve();
     }
 
