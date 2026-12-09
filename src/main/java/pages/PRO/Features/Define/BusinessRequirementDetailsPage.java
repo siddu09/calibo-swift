@@ -130,15 +130,32 @@ public class BusinessRequirementDetailsPage {
                 .resolve();
     }
 
-    public Locator confluencePageLink(String pageTitle) {
-        return new ResilientLocator(page, "Linked Confluence page")
-                .byCss("a[data-testid*='confluence-page']")
-                .byCss("a[href*='/wiki/']")
-                .byXPath("//label[contains(normalize-space(),'Confluence')]/following::a[1]")
-                .byXPath("//a[contains(@href,'confluence') and normalize-space()='" + pageTitle + "']")
-                .custom("Exact linked Confluence page title", () -> page.getByText(pageTitle,
-                        new Page.GetByTextOptions().setExact(true)).locator("xpath=ancestor-or-self::a[1]"))
+    public Locator confluenceDocumentCard() {
+        return new ResilientLocator(page, "Saved Confluence document card")
+                .custom("Document card with View action", () -> page.locator(".other-sources-list")
+                        .filter(new Locator.FilterOptions().setHas(page.getByRole(AriaRole.BUTTON,
+                                new Page.GetByRoleOptions().setName("View").setExact(true)))))
+                .byCss(".other-sources-list:has(button.btn-link)")
+                .byXPath("//button[normalize-space()='View']/ancestor::div[contains(@class,'new-card')][1]")
                 .resolve();
+    }
+
+    public Locator confluenceDocumentView(Locator card) {
+        return card.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("View").setExact(true));
+    }
+
+    public Locator editConfluenceDocumentTitle(Locator card) {
+        return card.locator("[data-testid$='-edit-name']");
+    }
+
+    public Locator confluenceDocumentTitleEditor(Locator card) {
+        return card.getByPlaceholder("Add a Title");
+    }
+
+    public Locator cancelConfluenceDocumentTitleEdit(Locator card) {
+        return card.getByRole(AriaRole.BUTTON).filter(new Locator.FilterOptions()
+                .setHas(page.locator("i.material-icons").getByText("close",
+                        new Locator.GetByTextOptions().setExact(true))));
     }
 
     public Locator commentInput(String placeholder) {
