@@ -142,18 +142,17 @@ public class DefineBuildingBlock {
     }
 
     @Step("Create user feedback with mandatory fields and Confluence documentation")
-    public void createUserFeedbackWithAllMandatoryFieldsAndConfluence(DefineData data) {
+    public String createUserFeedbackWithAllMandatoryFieldsAndConfluence(DefineData data) {
         definePage.businessRequirementsTab().click();
         CommonMethods.waitForLoaderToDisappear(page);
         definePage.newUserFeedbackAction().click();
         definePage.userFeedbackType().click();
 
-        definePage.confluenceDocumentationToggle(data.getConfluencePrompt()).click();
-        definePage.confluencePageTitle().fill(data.getConfluencePageTitle());
+        String confluenceTitle = CommonMethods.generateUniqueTitle(data.getConfluencePageTitle());
+        selectConfluenceDocumentation(data, confluenceTitle);
 
         defineTitle = CommonMethods.generateUniqueTitle(data.getTitle());
         definePage.title().fill(defineTitle);
-        definePage.description().fill(data.getDescription());
         definePage.addUserName().fill(data.getUserName());
         createFeedbackDropdownValue("Customer Name", data.getCustomerName());
         selectFeedbackDropdownValue("Priority", data.getPriority());
@@ -161,12 +160,11 @@ public class DefineBuildingBlock {
         selectFeedbackDropdownValue("Status", data.getStatus());
         createFeedbackDropdownValue("Source", data.getSource());
         DefineValidation.validateUserFeedbackForm(page, data, defineTitle);
-        DefineValidation.validateConfluencePageTitle(page, data);
-        definePage.createUserFeedbackButton().click();
-        CommonMethods.waitForLoaderToDisappear(page);
+        confluenceTitle = submitConfluenceForm(data, confluenceTitle);
 
         storeBusinessRequirementExecutionData(defineTitle);
         executionData.setCreatedStoryId(defineTitle);
+        return confluenceTitle;
     }
 
     @Step("Open the New Business Requirement form")
@@ -216,29 +214,61 @@ public class DefineBuildingBlock {
     }
 
     @Step("Create a Business Requirement with mandatory fields and Confluence documentation")
-    public void createBusinessRequirementWithAllMandatoryFieldsAndConfluence(DefineData data) {
+    public String createBusinessRequirementWithAllMandatoryFieldsAndConfluence(DefineData data) {
         definePage.businessRequirementsTab().click();
         CommonMethods.waitForLoaderToDisappear(page);
         definePage.newBusinessRequirementAction().click();
         definePage.createNewBusinessRequirementOption(data.getCreationOption()).click();
 
-        definePage.confluenceDocumentationToggle(data.getConfluencePrompt()).click();
-        definePage.confluencePageTitle().fill(data.getConfluencePageTitle());
+        String confluenceTitle = CommonMethods.generateUniqueTitle(data.getConfluencePageTitle());
+        selectConfluenceDocumentation(data, confluenceTitle);
 
         defineTitle = CommonMethods.generateUniqueTitle(data.getTitle());
         definePage.title().fill(defineTitle);
-        definePage.description().fill(data.getDescription());
         selectFeedbackDropdownValue("Priority", data.getPriority());
         selectFeedbackDropdownValue("Impact", data.getImpact());
         selectFeedbackDropdownValue("Status", data.getStatus());
         createFeedbackDropdownValue("Source", data.getSource());
         DefineValidation.validateBusinessRequirementForm(page, data, defineTitle);
-        DefineValidation.validateConfluencePageTitle(page, data);
-        definePage.createUserFeedbackButton().click();
-        CommonMethods.waitForLoaderToDisappear(page);
+        confluenceTitle = submitConfluenceForm(data, confluenceTitle);
 
         storeBusinessRequirementExecutionData(defineTitle);
         executionData.setCreatedStoryId(defineTitle);
+        return confluenceTitle;
+    }
+
+    @Step("Enable documentation and select the Confluence tile")
+    private void selectConfluenceDocumentation(DefineData data, String confluenceTitle) {
+        definePage.confluenceDocumentationToggle(data.getConfluencePrompt()).check();
+        definePage.confluenceDocumentationTool(data.getConfluenceToolLabel()).click();
+        Locator pageTitle = definePage.confluencePageTitle();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(pageTitle).isEditable();
+        pageTitle.fill(confluenceTitle);
+    }
+
+    @Step("Save the Define item with its Confluence page")
+    private String submitConfluenceForm(DefineData data, String pageTitle) {
+        DefineValidation.validateConfluencePageTitle(page, pageTitle);
+        com.microsoft.playwright.Response response = submitDefineItem(data.getPageTimeoutMs());
+        if (response.status() == 400
+                && response.text().contains(data.getValidationMessages().get("duplicateConfluencePage"))) {
+            LoggerUtil.LOGGER.info("[DEFINE-BLOCK] Confluence reported a duplicate page title. Retrying with a new title.");
+            pageTitle = CommonMethods.generateUniqueTitle(data.getConfluencePageTitle());
+            definePage.confluencePageTitle().fill(pageTitle);
+            DefineValidation.validateConfluencePageTitle(page, pageTitle);
+            response = submitDefineItem(data.getPageTimeoutMs());
+        }
+        Assert.assertTrue(response.ok(), "Define item creation returned HTTP " + response.status());
+        UI.PRO.CommonProValidations.ProValidation.validateSuccessMessage(page, data.getFeedbackSavedMessage());
+        CommonMethods.waitForLoaderToDisappear(page);
+        return pageTitle;
+    }
+
+    private com.microsoft.playwright.Response submitDefineItem(int timeoutMs) {
+        Locator create = definePage.createUserFeedbackButton();
+        return page.waitForResponse(response -> "POST".equals(response.request().method())
+                        && "/elab/projects/usecases".equals(java.net.URI.create(response.url()).getPath()),
+                new Page.WaitForResponseOptions().setTimeout(timeoutMs), create::click);
     }
 
     private void createFeedbackDropdownValue(String fieldName, String value) {
