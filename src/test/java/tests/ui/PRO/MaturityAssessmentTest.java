@@ -3,6 +3,7 @@ package tests.ui.PRO;
 import UI.E2E.LoginBuildingBlock;
 import UI.PRO.MaturityAssessment.Flows.MaturityAssessmentFlows;
 import io.qameta.allure.Step;
+import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import testdatamanager.pro.ProExecutionResultWriter;
@@ -68,8 +69,11 @@ public class MaturityAssessmentTest extends ProBaseUITest {
     @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_MATURITYASSESSMENT})
     public void MaturtiyAssementOrganisationValidateRecomendation() {
         LoggerUtil.LOGGER.info("[MATURITY-TEST] Starting MaturtiyAssementOrganisationValidateRecomendation");
-//        maturityAssessmentFlows.MaturtiyAssementOrganisationValidateRecomendation();
-        ProExecutionResultWriter.write(ProTestData.getMaturityData("MaturtiyAssementOrganisationValidateRecomendation"), "MaturtiyAssementOrganisationValidateRecomendation", executionData);
-        LoggerUtil.LOGGER.info("[MATURITY-TEST] Completed MaturtiyAssementOrganisationValidateRecomendation successfully; execution data written for assessment: {}", executionData.getAssessmentName());
+        // TODO: Implement the recommendation validation flow and add its QA/UAT test data.
+        // maturityAssessmentFlows.MaturtiyAssementOrganisationValidateRecomendation();
+        String failureReason = "OPEN DEFECT: MaturtiyAssementOrganisationValidateRecomendation is not implemented; "
+                + "the recommendation validation flow and test data are missing.";
+        LoggerUtil.LOGGER.error("[MATURITY-TEST][OPEN-DEFECT] {}", failureReason);
+        Assert.fail(failureReason);
     }
 }
