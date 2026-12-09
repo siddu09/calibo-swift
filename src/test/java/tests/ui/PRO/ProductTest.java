@@ -3,6 +3,7 @@ package tests.ui.PRO;
 import UI.E2E.LoginBuildingBlock;
 import UI.PRO.Product.Flows.ProductFlows;
 import io.qameta.allure.Step;
+import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import testdatamanager.pro.ProExecutionData;
@@ -13,6 +14,8 @@ import tests.constants.Constants;
 import utils.LoggerUtil;
 
 public class ProductTest extends ProBaseUITest {
+
+    private static final String BASELINE_NOT_LOADING = "OPEN DEFECT: Baseline data is not loading.";
 
     private ProductFlows productFlows;
     private ProExecutionData executionData;
@@ -271,9 +274,9 @@ public class ProductTest extends ProBaseUITest {
         productFlows.deleteProduct();
         LoggerUtil.LOGGER.info("[PRODUCT-TEST] Completed MaturityAssessmentCompletedAssessmentValidation successfully; execution data written for portfolio: {}", executionData.getPrimaryProduct().getProductName());
     }
-   @Step("Upload Document As Link")
-   @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_PRODUCT})
-   public void UploadDocumentAsLink() {
+    @Step("Upload Document As Link")
+    @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_PRODUCT})
+    public void UploadDocumentAsLink() {
         LoggerUtil.LOGGER.info("[PRODUCT-TEST] Starting UploadDocumentAsLink");
         productFlows.uploadDocumentAsLink();
         ProExecutionResultWriter.write(ProTestData.getProduct(ProTestData.CREATE_PRODUCT).getResultSheet(), "UploadDocumentAsLink", executionData);
@@ -291,7 +294,7 @@ public class ProductTest extends ProBaseUITest {
     }
     @Step("Maturity Assessment Completed Team Level With Sprint Assessment Validation")
     @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_PRODUCT})
-        public void MaturityAssessmentCompletedTeamLevelWithSprintAssessmentValidation() {
+    public void MaturityAssessmentCompletedTeamLevelWithSprintAssessmentValidation() {
         LoggerUtil.LOGGER.info("[PRODUCT-TEST] Starting MaturityAssessmentCompletedTeamLevelWithSprintAssessmentValidation");
         productFlows.MaturityAssessmentCompletedTeamLevelWithSprintAssessmentValidation();
         ProExecutionResultWriter.write(ProTestData.getProduct(ProTestData.CREATE_PRODUCT).getResultSheet(), "MaturityAssessmentCompletedTeamLevelWithSprintAssessmentValidation", executionData);
@@ -386,11 +389,7 @@ public class ProductTest extends ProBaseUITest {
     @Step("Verify Baselined Assessments Search By Team Name At Team Level")
     @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_PRODUCT})
     public void VerifyBaselinedAssessmentsSearchByTeamNameAtTeamLevel() {
-        LoggerUtil.LOGGER.info("[PRODUCT-TEST] Starting VerifyBaselinedAssessmentsSearchByTeamNameAtTeamLevel");
-        productFlows.VerifyBaselinedAssessmentsSearchByTeamNameAtTeamLevel();
-        ProExecutionResultWriter.write(ProTestData.getProduct(ProTestData.CREATE_PRODUCT).getResultSheet(), "VerifyBaselinedAssessmentsSearchByTeamNameAtTeamLevel", executionData);
-        productFlows.deleteProduct();
-        LoggerUtil.LOGGER.info("[PRODUCT-TEST] Completed VerifyBaselinedAssessmentsSearchByTeamNameAtTeamLevel successfully; execution data written for portfolio: {}", executionData.getPrimaryProduct().getProductName());
+        Assert.fail(BASELINE_NOT_LOADING);
     }
     @Step("Verify Current Assessments Search By Team Name At Team Level")
     @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_PRODUCT})
@@ -454,20 +453,12 @@ public class ProductTest extends ProBaseUITest {
     @Step("Verify Team Navigation And Validation From Baselined Assessments At Team Level")
     @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_PRODUCT})
     public void VerifyTeamNavigationAndValidationFromBaselinedAssessmentsAtTeamLevel() {
-        LoggerUtil.LOGGER.info("[PRODUCT-TEST] Starting VerifyTeamNavigationAndValidationFromBaselinedAssessmentsAtTeamLevel");
-        productFlows.VerifyTeamNavigationAndValidationFromBaselinedAssessmentsAtTeamLevel();
-        ProExecutionResultWriter.write(ProTestData.getProduct(ProTestData.CREATE_PRODUCT).getResultSheet(), "VerifyTeamNavigationAndValidationFromBaselinedAssessmentsAtTeamLevel", executionData);
-        productFlows.deleteProduct();
-        LoggerUtil.LOGGER.info("[PRODUCT-TEST] Completed VerifyTeamNavigationAndValidationFromBaselinedAssessmentsAtTeamLevel successfully; execution data written for portfolio: {}", executionData.getPrimaryProduct().getProductName());
+        Assert.fail(BASELINE_NOT_LOADING);
     }
     @Step("Verify Product Navigation And Validation From Baselined Assessments At Team Level")
     @Test(groups = {Constants.PRO_REGRESSION, Constants.PRO_PRODUCT})
     public void VerifyProductNavigationAndValidationFromBaselinedAssessmentsAtTeamLevel() {
-        LoggerUtil.LOGGER.info("[PRODUCT-TEST] Starting VerifyProductNavigationAndValidationFromBaselinedAssessmentsAtTeamLevel");
-        productFlows.VerifyProductNavigationAndValidationFromBaselinedAssessmentsAtTeamLevel();
-        ProExecutionResultWriter.write(ProTestData.getProduct(ProTestData.CREATE_PRODUCT).getResultSheet(), "VerifyProductNavigationAndValidationFromBaselinedAssessmentsAtTeamLevel", executionData);
-        productFlows.deleteProduct();
-        LoggerUtil.LOGGER.info("[PRODUCT-TEST] Completed VerifyProductNavigationAndValidationFromBaselinedAssessmentsAtTeamLevel successfully; execution data written for product: {}", executionData.getPrimaryProduct().getProductName());
+        Assert.fail(BASELINE_NOT_LOADING);
     }
 
 }
