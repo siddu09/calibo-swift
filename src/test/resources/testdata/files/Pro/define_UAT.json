@@ -130,6 +130,8 @@
     "status": "In Progress",
     "source": "Automation Confluence Interview UAT",
     "confluencePrompt": "Would you like to document the User Feedback using any of these tools?",
+    "confluenceToolLabel": "Confluence",
+    "confluenceRootPageLabel": "Root Page",
     "confluencePageTitle": "Automation User Feedback Confluence Page UAT",
     "feedbackSavedMessage": "User Feedback added successfully.",
     "invalidStoryMessage": "The created Confluence user feedback title must be captured.",
@@ -144,7 +146,9 @@
       "productId": "Created product ID must be captured.",
       "featureId": "Created feature ID must be captured.",
       "correctFeature": "Confluence user feedback must be created under the configured feature.",
-      "confluencePageTitle": "Confluence Page Title must be saved successfully."
+      "confluencePageTitle": "Confluence Page Title must be saved successfully.",
+      "confluenceRootPage": "The product must have a Confluence root page selected.",
+      "duplicateConfluencePage": "A page with this title already exists"
     }
   },
   "CreateNewUserStoryWithMandatoryFields": {
@@ -246,6 +250,8 @@
     "status": "In Progress",
     "source": "Automation Confluence Business Source UAT",
     "confluencePrompt": "Would you like to document the Business Requirement using any of these tools?",
+    "confluenceToolLabel": "Confluence",
+    "confluenceRootPageLabel": "Root Page",
     "confluencePageTitle": "Automation Business Requirement Confluence Page UAT",
     "feedbackSavedMessage": "Business Requirement added successfully.",
     "invalidStoryMessage": "The created Confluence Business Requirement title must be captured.",
@@ -260,7 +266,9 @@
       "productId": "Created product ID must be captured.",
       "featureId": "Created feature ID must be captured.",
       "correctFeature": "Confluence Business Requirement must be created under the configured feature.",
-      "confluencePageTitle": "The Business Requirement must link to the configured Confluence Page Title."
+      "confluencePageTitle": "The Business Requirement must link to the configured Confluence Page Title.",
+      "confluenceRootPage": "The product must have a Confluence root page selected.",
+      "duplicateConfluencePage": "A page with this title already exists"
     }
   },
   "verifyMandatoryFieldValidationForUserFeedback" : {
