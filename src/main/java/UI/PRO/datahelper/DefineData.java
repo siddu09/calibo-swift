@@ -24,6 +24,8 @@ public class DefineData {
     private String feedbackSavedMessage;
     private List<String> mandatoryFieldErrors;
     private String confluencePrompt;
+    private String confluenceToolLabel;
+    private String confluenceRootPageLabel;
     private String confluencePageTitle;
     private String creationOption;
     private String convertFeedbackButton;
