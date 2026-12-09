@@ -198,12 +198,12 @@ public class DefineFlows {
                 DefineTestData.CREATE_USER_FEEDBACK_WITH_CONFLUENCE);
         prepareStoryFeature(data);
         defineBuildingBlock.captureUserFeedbackExecutionIds(data);
-        defineBuildingBlock.createUserFeedbackWithAllMandatoryFieldsAndConfluence(data);
-        ProValidation.validateSuccessMessage(page, data.getFeedbackSavedMessage());
+        String confluenceTitle = defineBuildingBlock.createUserFeedbackWithAllMandatoryFieldsAndConfluence(data);
         DefineValidation.validateUserFeedbackExecutionData(executionData, data);
         DefineValidation.validateUserFeedbackUnderCurrentFeature(page, executionData, data);
         defineBuildingBlock.viewBusinessRequirement();
         DefineValidation.validateUserFeedbackDetails(page, executionData, data);
+        DefineValidation.validateSavedConfluenceDocument(page, confluenceTitle);
     }
 
     @Step("Import a Business Requirement from CSV and verify the upload message")
@@ -273,13 +273,12 @@ public class DefineFlows {
                 DefineTestData.CREATE_BUSINESS_REQUIREMENT_WITH_CONFLUENCE);
         prepareStoryFeature(data);
         defineBuildingBlock.captureUserFeedbackExecutionIds(data);
-        defineBuildingBlock.createBusinessRequirementWithAllMandatoryFieldsAndConfluence(data);
-        ProValidation.validateSuccessMessage(page, data.getFeedbackSavedMessage());
+        String confluenceTitle = defineBuildingBlock.createBusinessRequirementWithAllMandatoryFieldsAndConfluence(data);
         DefineValidation.validateUserFeedbackExecutionData(executionData, data);
         DefineValidation.validateUserFeedbackUnderCurrentFeature(page, executionData, data);
         defineBuildingBlock.viewBusinessRequirement();
         DefineValidation.validateUserFeedbackDetails(page, executionData, data);
-        DefineValidation.validateBusinessRequirementConfluenceLink(page, data);
+        DefineValidation.validateSavedConfluenceDocument(page, confluenceTitle);
     }
 
     private void prepareUserFeedbackFeature(DefineData data) {
@@ -505,6 +504,11 @@ public class DefineFlows {
         Map<String, String> persistedDropdownValues = new LinkedHashMap<>(
                 productData.getSprintSetup().getProductDropdowns());
         persistedDropdownValues.putAll(policyTagValues);
+        if (data.getConfluenceRootPageLabel() != null) {
+            String rootPage = persistedDropdownValues.get(data.getConfluenceRootPageLabel());
+            Assert.assertTrue(rootPage != null && !rootPage.isBlank(),
+                    data.getValidationMessages().get("confluenceRootPage"));
+        }
         Assert.assertEquals(others.productCode(data.getProductDetails().getProductCodeLabel()).inputValue(),
                 productCode, "Product code must persist after reopening the product.");
         persistedDropdownValues.forEach((label, value) ->
