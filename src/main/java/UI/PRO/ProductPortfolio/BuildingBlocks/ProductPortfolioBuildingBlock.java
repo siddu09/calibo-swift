@@ -75,6 +75,20 @@ public class ProductPortfolioBuildingBlock {
         page.mouse().move(500, 300);
     }
 
+    @Step("Navigate to Product Portfolio Page for DPS cleanup")
+    public void navigateToProductPortfolioPageDPS() {
+        LoggerUtil.LOGGER.info("========== Navigating to Product Portfolio Page for DPS cleanup ==========");
+        landingPage.hoverOnNavigationBar().click();
+        productPortfoliosPage.portfoliosA().click();
+        page.waitForURL(url -> java.net.URI.create(url).getPath().equals("/portfolios"),
+                new Page.WaitForURLOptions().setTimeout(60000));
+        assertThat(page.getByPlaceholder("Search Product Portfolios",
+                new Page.GetByPlaceholderOptions().setExact(true)))
+                .isVisible(new com.microsoft.playwright.assertions.LocatorAssertions.IsVisibleOptions()
+                        .setTimeout(60000));
+        page.mouse().move(500, 300);
+    }
+
 
     public void createNewProductPortfolio(PortfolioData portfolioData) {
         LoggerUtil.LOGGER.info("========== Product Portfolio Creation Started ==========");
@@ -261,10 +275,21 @@ public class ProductPortfolioBuildingBlock {
     @Step("Configure portfolio approval workflow")
     public void configureApprovalWorkflow() {
         overviewTabPage.productApprovalWorkflow().click();
-        workflowTabPage.enableWF().check();
+        Locator enableWF = workflowTabPage.enableWF();
+        enableWF.check();
+        // Confirm the toggle state has actually registered before interacting with the
+        // dropdown it reveals - clicking immediately after check() races the UI update
+        // on a slower CI box, which can leave the workflow unconfigured even though
+        // portfolio creation itself still succeeds, only surfacing later (and
+        // intermittently) when a different test re-opens Edit > Product Approval
+        // Workflow and finds "Edit Workflow Template" missing.
+        assertThat(enableWF).isChecked();
         workflowTabPage.workflowTemplateDropdown().click();
         workflowTabPage.workflowTemplateOptions().first().click();
         workflowTabPage.addWFTemplate().click();
+        // Fail fast, here, if the template was not actually applied, instead of letting
+        // a later, unrelated test discover it indirectly.
+        assertThat(workflowTabPage.editWorkflowTemplate()).isVisible();
     }
     @Step("Complete other portfolio details")
     public void completeOtherDetails(PortfolioData portfolioData) {
@@ -348,7 +373,7 @@ public class ProductPortfolioBuildingBlock {
         openAuditHistory();
         expectedObjects.forEach((event, objectName) -> {
             assertThat(productPortfolioViewPage.auditEventCell(event)).hasText(event);
-            assertThat(productPortfolioViewPage.auditObjectForEvent(event)).hasText(objectName);
+            assertThat(productPortfolioViewPage.auditObjectForEvent(event)).containsText(objectName);
         });
     }
 
@@ -358,7 +383,7 @@ public class ProductPortfolioBuildingBlock {
         expectedObjects.forEach((event, objectName) -> {
             assertThat(productPortfolioViewPage.readyAuditEventRow(event, objectName)).isVisible();
             assertThat(productPortfolioViewPage.auditEventCell(event)).hasText(event);
-            assertThat(productPortfolioViewPage.auditObjectForEvent(event)).hasText(objectName);
+            assertThat(productPortfolioViewPage.auditObjectForEvent(event)).containsText(objectName);
         });
     }
 
@@ -470,6 +495,7 @@ public class ProductPortfolioBuildingBlock {
     @Step("Delete product portfolio")
     public void deletePortfolio() {
         LoggerUtil.LOGGER.info("========== Deleting Product Portfolio ==========");
+        assertThat(productPortfolioViewPage.fetchPortfolioName()).hasText(portfolioName);
         productPortfolioViewPage.moreHoriz().click();
         productPortfolioViewPage.deletePortfolio().click();
         productPortfolioViewPage.deletePortfolioReason()
@@ -547,6 +573,16 @@ public class ProductPortfolioBuildingBlock {
     }
 
     private void validateAuditResults(String eventName) {
+        // Audit rows refresh asynchronously after a search/filter is applied - the
+        // frontend loader can disappear before the grid has actually re-rendered with
+        // the new result set. Reading eventNames.count() right away is a point-in-time
+        // snapshot (no auto-retry), so on a slower CI box it can be taken mid-refresh
+        // and either see 0/stale rows, causing eventNames.first() to wait out the full
+        // default 90s context timeout. Wait for a settled row matching this event
+        // before asserting against the rest of the grid.
+        assertThat(productPortfolioViewPage.readyAuditEventRow(eventName, executionData.getPortfolioName()))
+                .isVisible();
+
         Locator eventNames = productPortfolioViewPage.auditEventNames();
         assertThat(eventNames.first()).hasText(eventName);
         assertThat(eventNames).hasText(java.util.Collections.nCopies(eventNames.count(), eventName)
@@ -555,9 +591,14 @@ public class ProductPortfolioBuildingBlock {
     }
 
     private void validateAuditObjectNames() {
+        // The Object Name cell renders a trailing copy-to-clipboard icon whose
+        // "content_copy" ligature text is picked up by Playwright's text extraction
+        // (e.g. "<PortfolioName>content_copy"), so an exact hasText() match never
+        // succeeds and retries until the default timeout. auditObjectForEvent()
+        // already uses containsText() for this same reason - stay consistent.
         Locator objectNames = productPortfolioViewPage.auditObjectNames();
-        assertThat(objectNames.first()).hasText(executionData.getPortfolioName());
-        assertThat(objectNames).hasText(java.util.Collections.nCopies(
+        assertThat(objectNames.first()).containsText(executionData.getPortfolioName());
+        assertThat(objectNames).containsText(java.util.Collections.nCopies(
                 objectNames.count(), executionData.getPortfolioName()).toArray(new String[0]));
     }
 
@@ -627,6 +668,8 @@ public class ProductPortfolioBuildingBlock {
     private void openAuditHistory() {
         productPortfolioViewPage.moreHoriz().click();
         productPortfolioViewPage.auditHistory().click();
+        CommonMethods.waitForLoaderToDisappear(page);
+        assertThat(productPortfolioViewPage.auditSearch()).isVisible();
     }
 
 }
