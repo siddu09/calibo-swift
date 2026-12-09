@@ -128,13 +128,15 @@ public class UserStoryPage {
     }
 
     public Locator autocompleteOption(String value) {
+        Locator.FilterOptions visible = new Locator.FilterOptions().setVisible(true);
         return new ResilientLocator(page, "Jira autocomplete option: " + value)
                 .custom("Exact option in autocomplete results", () -> page.locator(
                                 "[role='listbox'], [role='menu'], .aui-list, .suggestions, [class*='suggestion']")
-                        .getByText(value, new Locator.GetByTextOptions().setExact(true)))
-                .byRole(AriaRole.OPTION, value)
+                        .getByText(value, new Locator.GetByTextOptions().setExact(true)).filter(visible))
+                .custom("Visible accessible option", () -> page.getByRole(AriaRole.OPTION,
+                        new Page.GetByRoleOptions().setName(value).setExact(true)).filter(visible))
                 .custom("Exact visible option", () -> page.getByText(value,
-                        new Page.GetByTextOptions().setExact(true)))
+                        new Page.GetByTextOptions().setExact(true)).filter(visible))
                 .resolve();
     }
 
