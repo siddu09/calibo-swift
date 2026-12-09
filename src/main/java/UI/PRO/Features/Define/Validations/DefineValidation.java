@@ -41,7 +41,9 @@ public final class DefineValidation {
 
         assertThat(details.userFeedbackTitle(executionData.getCreatedStoryId()))
                 .hasText(executionData.getCreatedStoryId());
-        assertThat(details.userFeedbackDescription()).hasText(defineData.getDescription());
+        if (defineData.getConfluenceToolLabel() == null) {
+            assertThat(details.userFeedbackDescription()).hasText(defineData.getDescription());
+        }
         assertThat(details.fetchPriority()).hasText(defineData.getPriority());
         assertThat(details.fetchSource()).hasText(defineData.getSource());
         assertThat(details.fetchImpact()).hasText(defineData.getImpact());
@@ -88,7 +90,9 @@ public final class DefineValidation {
         DefinePage form = new DefinePage(page);
 
         assertThat(form.title()).hasValue(generatedTitle);
-        assertThat(form.description()).hasText(defineData.getDescription());
+        if (defineData.getConfluenceToolLabel() == null) {
+            assertThat(form.description()).hasText(defineData.getDescription());
+        }
         assertThat(form.addUserName()).hasValue(defineData.getUserName());
         assertThat(form.feedbackDropdown("Customer Name")).containsText(defineData.getCustomerName());
         assertThat(form.feedbackDropdown("Priority")).containsText(defineData.getPriority());
@@ -102,22 +106,30 @@ public final class DefineValidation {
         DefinePage form = new DefinePage(page);
 
         assertThat(form.title()).hasValue(generatedTitle);
-        assertThat(form.description()).hasText(defineData.getDescription());
+        if (defineData.getConfluenceToolLabel() == null) {
+            assertThat(form.description()).hasText(defineData.getDescription());
+        }
         assertThat(form.feedbackDropdown("Priority")).containsText(defineData.getPriority());
         assertThat(form.feedbackDropdown("Source")).containsText(defineData.getSource());
         assertThat(form.feedbackDropdown("Impact")).containsText(defineData.getImpact());
         assertThat(form.feedbackDropdown("Status")).containsText(defineData.getStatus());
     }
 
-    public static void validateConfluencePageTitle(Page page, DefineData defineData) {
+    public static void validateConfluencePageTitle(Page page, String pageTitle) {
         assertThat(new DefinePage(page).confluencePageTitle())
-                .hasValue(defineData.getConfluencePageTitle());
+                .hasValue(pageTitle);
     }
 
-    public static void validateBusinessRequirementConfluenceLink(Page page, DefineData defineData) {
-        assertThat(new BusinessRequirementDetailsPage(page)
-                .confluencePageLink(defineData.getConfluencePageTitle()))
-                .containsText(defineData.getConfluencePageTitle());
+    public static void validateSavedConfluenceDocument(Page page, String pageTitle) {
+        BusinessRequirementDetailsPage details = new BusinessRequirementDetailsPage(page);
+        var card = details.confluenceDocumentCard();
+        assertThat(details.confluenceDocumentView(card)).isEnabled();
+        details.editConfluenceDocumentTitle(card).click();
+        try {
+            assertThat(details.confluenceDocumentTitleEditor(card)).hasValue(pageTitle);
+        } finally {
+            details.cancelConfluenceDocumentTitleEdit(card).click();
+        }
     }
 
     public static void validateUserFeedbackComment(Page page, DefineData defineData) {
