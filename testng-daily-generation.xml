@@ -1,0 +1,22 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="AI Suite">
+    <parameter name="category" value="ai"/>
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="listeners.AllureListener"/>
+        <listener class-name="listeners.FailureAnalyticsListener"/>
+        <listener class-name="listeners.SuiteListener"/>
+        <listener class-name="listeners.TestListener"/>
+        <listener class-name="listeners.ExecutionStatusListener"/>
+    </listeners>
+
+    <!-- Run daily, or a few times a day. Finds what the automation user created
+         in the last 36 hours, publishes and validates whatever finished
+         generating, and reports the rest. Reads nothing from disk, so it works
+         when the create run was a different Jenkins build. -->
+    <test name="CSL Daily Ontology Generation Check">
+        <classes>
+            <class name="tests.ui.AIML.CSL.VerifyDailyOntologyGenerationTest"/>
+        </classes>
+    </test>
+</suite>

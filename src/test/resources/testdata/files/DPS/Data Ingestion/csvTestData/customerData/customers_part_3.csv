@@ -1,0 +1,18 @@
+customer_id,first_name,last_name,email,phone,street_address,city,state_province,postal_code,country,created_at,loyalty_tier
+CUST-9088,Aubrey,Diaz,adiaz.9088@example.com,+1-406-555-0127,208 N Broadway,Billings,MT,59101,US,2023-07-31T12:05:50Z,BRONZE
+CUST-8399,Sydney,Jenkins,sjenkins.8399@example.com,+1-479-555-0116,200 W Center St,Fayetteville,AR,72701,US,2025-02-05T14:10:20Z,BRONZE
+CUST-9620,Claire,Bennett,cbennett.9620@example.com,+1-208-555-0157,802 W Bannock St,Boise,ID,83702,US,2024-03-31T08:50:22Z,PLATINUM
+CUST-6294,Caleb,Howard,choward.6294@example.com,+1-904-555-0137,200 W Forsyth St,Jacksonville,FL,32202,US,2024-12-05T09:05:40Z,SILVER
+CUST-3749,Jonas,Becker,jbecker.3749@example.de,+49-711-555-0125,Konigstrasse 28,Stuttgart,BW,70173,DE,2024-05-16T17:30:15Z,GOLD
+CUST-5519,Justin,Ward,jward.5519@example.com,+1-317-555-0193,101 W Washington St,Indianapolis,IN,46204,US,2025-01-04T11:18:22Z,BRONZE
+CUST-3411,Samantha,Kelly,skelly.3411@example.com,+1-414-555-0115,111 E Wisconsin Ave,Milwaukee,WI,53202,US,2023-09-28T14:15:33Z,GOLD
+CUST-3912,Liam,Tremblay,liam.t3912@example.com,+1-416-555-0176,88 Bloor St W,Toronto,ON,M5S 1M4,CA,2025-01-15T11:05:14Z,BRONZE
+CUST-6102,Ryan,O'Connor,ryan.oc6102@example.com,+1-303-555-0129,1700 Broadway,Denver,CO,80202,US,2025-02-10T12:00:22Z,BRONZE
+CUST-4508,Rosalie,Pelletier,rpelletier.4508@example.com,+1-450-555-0121,3055 Boulevard Saint-Martin O,Laval,QC,H7T 1Z7,CA,2023-07-19T13:45:30Z,GOLD
+CUST-1703,Lea,Schulz,lea.schulz1703@example.de,+49-69-555-0133,Zeil 106,Frankfurt,HE,60313,DE,2024-03-14T09:25:00Z,GOLD
+CUST-9501,Hailey,Ward,hward.9501@example.com,+1-405-555-0191,100 N Broadway Ave,Oklahoma City,OK,73102,US,2025-02-18T16:40:25Z,BRONZE
+CUST-8490,Brooke,Gray,bgray.8490@example.com,+1-502-555-0180,400 W Market St,Louisville,KY,40202,US,2023-07-25T14:55:40Z,SILVER
+CUST-9821,Megan,Foster,mfoster.9821@example.com,+1-612-555-0118,800 Nicollet Mall,Minneapolis,MN,55402,US,2023-05-24T12:40:15Z,PLATINUM
+CUST-6870,Isabelle,Wilson,iwilson.6870@example.co.uk,+44-114-496-0189,45 Fargate,Sheffield,ENG,S1 2HD,GB,2024-05-21T10:30:00Z,PLATINUM
+CUST-4950,Olivier,Lavoie,olavoie.4950@example.com,+1-581-555-0186,1050 Boulevard Laurier,Quebec,QC,G1V 4H5,CA,2024-06-18T16:10:30Z,BRONZE
+CUST-3095,Evie,Green,egreen.3095@example.co.uk,+44-1223-496-0158,15 Market Hill,Cambridge,ENG,CB2 3NJ,GB,2024-05-02T11:15:00Z,SILVER

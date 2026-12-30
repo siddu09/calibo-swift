@@ -1,0 +1,1101 @@
+{
+  "@context": {
+    "kg": "urn:ontology-management:data-dictionary:",
+    "rel": "urn:ontology-management:data-dictionary:relationship:",
+    "ann": "urn:ontology-management:annotations:",
+    "xsd": "https://www.w3.org/2001/XMLSchema#",
+    "DataDictionary": "kg:DataDictionary",
+    "Database": "kg:Database",
+    "Schema": "kg:Schema",
+    "Table": "kg:Table",
+    "Column": "kg:Column",
+    "PrimaryKey": "kg:PrimaryKey",
+    "ForeignKey": "kg:ForeignKey",
+    "Relationship": "kg:Relationship",
+    "name": "kg:name",
+    "description": "kg:description",
+    "data_type": "kg:dataType",
+    "file_name": "kg:fileName",
+    "source_type": "kg:sourceType",
+    "source_uri": "kg:sourceUri",
+    "version": "kg:version",
+    "source_column": "kg:sourceColumn",
+    "source_table": "kg:sourceTable",
+    "target_column": "kg:targetColumn",
+    "target_table": "kg:targetTable",
+    "join_type": "kg:joinType",
+    "relationship_type": "kg:relationshipType",
+    "left_table": "kg:leftTable",
+    "right_table": "kg:rightTable",
+    "left_column": "kg:leftColumn",
+    "right_column": "kg:rightColumn",
+    "ann:domainIdentifier": "ann:domainIdentifier",
+    "ann:inputDocuments": "ann:inputDocuments",
+    "ann:s3Location": "ann:s3Location",
+    "ann:fileType": "ann:fileType",
+    "ann:fileHash": "ann:fileHash",
+    "ann:backendName": "ann:backendName",
+    "ann:owner": "ann:owner",
+    "ann:sourceSystem": "ann:sourceSystem",
+    "ann:sourceVersion": "ann:sourceVersion"
+  },
+  "@graph": [
+    {
+      "@id": "data-dictionary:data_dictionary.json:1.0",
+      "@type": "DataDictionary",
+      "file_name": "data_dictionary.json",
+      "source_type": "s3",
+      "source_uri": "s3://csl-test-10oct/Automation_Ontologies/Data_Dictionaries/prime_memberships/data_dictionary.json",
+      "version": "1.0",
+      "database_names": [
+        "CALIBO_CSL_QA"
+      ],
+      "rel:hasVersion": [
+        {
+          "@id": "database:CALIBO_CSL_QA"
+        }
+      ]
+    },
+    {
+      "@id": "database:CALIBO_CSL_QA",
+      "@type": "Database",
+      "name": "CALIBO_CSL_QA",
+      "rel:hasSchema": [
+        {
+          "@id": "schema:CALIBO_CSL_QA:PRIME_MEMBERSHIPS"
+        }
+      ]
+    },
+    {
+      "@id": "schema:CALIBO_CSL_QA:PRIME_MEMBERSHIPS",
+      "@type": "Schema",
+      "name": "PRIME_MEMBERSHIPS",
+      "database_name": "CALIBO_CSL_QA",
+      "rel:hasTable": [
+        {
+          "@id": "table:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:BENEFITS"
+        },
+        {
+          "@id": "table:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS"
+        },
+        {
+          "@id": "table:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS"
+        },
+        {
+          "@id": "table:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS"
+        },
+        {
+          "@id": "table:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS"
+        },
+        {
+          "@id": "table:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:TRANSACTIONS"
+        }
+      ]
+    },
+    {
+      "@id": "table:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:BENEFITS",
+      "@type": "Table",
+      "name": "BENEFITS",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "description": "Records describing benefits in the prime memberships domain. Each row is one benefit.",
+      "rel:hasColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:BENEFITS:availableInPlans"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:BENEFITS:benefitId"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:BENEFITS:benefitName"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:BENEFITS:description"
+        }
+      ],
+      "rel:hasPrimaryKey": [
+        {
+          "@id": "primary-key:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:BENEFITS:benefitId"
+        }
+      ]
+    },
+    {
+      "@id": "table:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS",
+      "@type": "Table",
+      "name": "LOYALTY_POINTS",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "description": "Records describing loyalty points in the prime memberships domain. Each row is one loyalty_point.",
+      "rel:hasColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS:currentBalance"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS:expiryDate"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS:memberId"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS:pointsEarned"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS:pointsId"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS:pointsRedeemed"
+        }
+      ],
+      "rel:hasPrimaryKey": [
+        {
+          "@id": "primary-key:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS:pointsId"
+        }
+      ],
+      "rel:hasRelationship": [
+        {
+          "@id": "relationship:LOYALTY_POINTS_TO_MEMBERS:LOYALTY_POINTS:memberId:MEMBERS:memberId"
+        }
+      ]
+    },
+    {
+      "@id": "table:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS",
+      "@type": "Table",
+      "name": "MEMBERS",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "description": "Records describing members in the prime memberships domain. Each row is one member.",
+      "rel:hasColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:currentPlan"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:email"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:joinDate"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:loyaltyTier"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:memberId"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:status"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:totalSpend"
+        }
+      ],
+      "rel:hasPrimaryKey": [
+        {
+          "@id": "primary-key:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:memberId"
+        }
+      ]
+    },
+    {
+      "@id": "table:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS",
+      "@type": "Table",
+      "name": "PLANS",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "description": "Records describing plans in the prime memberships domain. Each row is one plan.",
+      "rel:hasColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS:annualPrice"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS:maxConcurrentStreams"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS:maxDevices"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS:monthlyPrice"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS:planId"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS:planName"
+        }
+      ],
+      "rel:hasPrimaryKey": [
+        {
+          "@id": "primary-key:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS:planId"
+        }
+      ]
+    },
+    {
+      "@id": "table:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS",
+      "@type": "Table",
+      "name": "RENEWALS",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "description": "Records describing renewals in the prime memberships domain. Each row is one renewal.",
+      "rel:hasColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS:autoRenew"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS:lastRenewalDate"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS:memberId"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS:nextRenewalDate"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS:paymentMethod"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS:renewalId"
+        }
+      ],
+      "rel:hasPrimaryKey": [
+        {
+          "@id": "primary-key:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS:renewalId"
+        }
+      ],
+      "rel:hasRelationship": [
+        {
+          "@id": "relationship:RENEWALS_TO_MEMBERS:RENEWALS:memberId:MEMBERS:memberId"
+        }
+      ]
+    },
+    {
+      "@id": "table:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:TRANSACTIONS",
+      "@type": "Table",
+      "name": "TRANSACTIONS",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "description": "Records describing transactions in the prime memberships domain. Each row is one transaction.",
+      "rel:hasColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:TRANSACTIONS:amount"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:TRANSACTIONS:memberId"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:TRANSACTIONS:transactionDate"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:TRANSACTIONS:transactionId"
+        },
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:TRANSACTIONS:type"
+        }
+      ],
+      "rel:hasPrimaryKey": [
+        {
+          "@id": "primary-key:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:TRANSACTIONS:transactionId"
+        }
+      ],
+      "rel:hasRelationship": [
+        {
+          "@id": "relationship:TRANSACTIONS_TO_MEMBERS:TRANSACTIONS:memberId:MEMBERS:memberId"
+        }
+      ]
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:BENEFITS:availableInPlans",
+      "@type": "Column",
+      "name": "availableInPlans",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "BENEFITS",
+      "sample_values": [
+        "Standard, Prime Plus",
+        "Prime",
+        "Standard"
+      ],
+      "description": "The available in plans of a benefit record.",
+      "expr": "availableInPlans",
+      "data_type": "TEXT"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:BENEFITS:benefitId",
+      "@type": "Column",
+      "name": "benefitId",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "BENEFITS",
+      "sample_values": [
+        "BEN-001",
+        "BEN-002",
+        "BEN-003"
+      ],
+      "description": "The benefit id of a benefit record.",
+      "expr": "benefitId",
+      "data_type": "TEXT"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:BENEFITS:benefitName",
+      "@type": "Column",
+      "name": "benefitName",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "BENEFITS",
+      "sample_values": [
+        "Free Shipping",
+        "Prime Video",
+        "Prime Music"
+      ],
+      "description": "The benefit name of a benefit record.",
+      "expr": "benefitName",
+      "data_type": "TEXT"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:BENEFITS:description",
+      "@type": "Column",
+      "name": "description",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "BENEFITS",
+      "sample_values": [
+        "Free Shipping for members",
+        "Prime Video for members",
+        "Prime Music for members"
+      ],
+      "description": "The description of a benefit record.",
+      "expr": "description",
+      "data_type": "TEXT"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS:currentBalance",
+      "@type": "Column",
+      "name": "currentBalance",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "LOYALTY_POINTS",
+      "sample_values": [
+        "133",
+        "107",
+        "139"
+      ],
+      "description": "The current balance of a loyalty_point record.",
+      "expr": "currentBalance",
+      "data_type": "NUMBER"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS:expiryDate",
+      "@type": "Column",
+      "name": "expiryDate",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "LOYALTY_POINTS",
+      "sample_values": [
+        "2027-08-31"
+      ],
+      "description": "The expiry date of a loyalty_point record.",
+      "expr": "expiryDate",
+      "data_type": "DATE"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS:memberId",
+      "@type": "Column",
+      "name": "memberId",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "LOYALTY_POINTS",
+      "sample_values": [
+        "MEM-00002",
+        "MEM-00017",
+        "MEM-00005"
+      ],
+      "description": "The member id of a loyalty_point record.",
+      "expr": "memberId",
+      "data_type": "TEXT",
+      "rel:referencesColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:memberId"
+        }
+      ]
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS:pointsEarned",
+      "@type": "Column",
+      "name": "pointsEarned",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "LOYALTY_POINTS",
+      "sample_values": [
+        "870",
+        "563",
+        "731"
+      ],
+      "description": "The points earned of a loyalty_point record.",
+      "expr": "pointsEarned",
+      "data_type": "NUMBER"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS:pointsId",
+      "@type": "Column",
+      "name": "pointsId",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "LOYALTY_POINTS",
+      "sample_values": [
+        "PTS-00001",
+        "PTS-00002",
+        "PTS-00003"
+      ],
+      "description": "The points id of a loyalty_point record.",
+      "expr": "pointsId",
+      "data_type": "TEXT"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS:pointsRedeemed",
+      "@type": "Column",
+      "name": "pointsRedeemed",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "LOYALTY_POINTS",
+      "sample_values": [
+        "737",
+        "456",
+        "592"
+      ],
+      "description": "The points redeemed of a loyalty_point record.",
+      "expr": "pointsRedeemed",
+      "data_type": "NUMBER"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:currentPlan",
+      "@type": "Column",
+      "name": "currentPlan",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "MEMBERS",
+      "sample_values": [
+        "Standard",
+        "Prime",
+        "Prime Plus"
+      ],
+      "description": "The current plan of a member record.",
+      "expr": "currentPlan",
+      "data_type": "TEXT"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:email",
+      "@type": "Column",
+      "name": "email",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "MEMBERS",
+      "sample_values": [
+        "member1@prime.com",
+        "member2@prime.com",
+        "member3@prime.com"
+      ],
+      "description": "The email of a member record.",
+      "expr": "email",
+      "data_type": "TEXT"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:joinDate",
+      "@type": "Column",
+      "name": "joinDate",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "MEMBERS",
+      "sample_values": [
+        "2025-06-13",
+        "2025-01-13",
+        "2025-03-04"
+      ],
+      "description": "The join date of a member record.",
+      "expr": "joinDate",
+      "data_type": "DATE"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:loyaltyTier",
+      "@type": "Column",
+      "name": "loyaltyTier",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "MEMBERS",
+      "sample_values": [
+        "Gold",
+        "Platinum",
+        "Silver"
+      ],
+      "description": "The loyalty tier of a member record.",
+      "expr": "loyaltyTier",
+      "data_type": "TEXT"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:memberId",
+      "@type": "Column",
+      "name": "memberId",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "MEMBERS",
+      "sample_values": [
+        "MEM-00001",
+        "MEM-00002",
+        "MEM-00003"
+      ],
+      "description": "The member id of a member record.",
+      "expr": "memberId",
+      "data_type": "TEXT"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:status",
+      "@type": "Column",
+      "name": "status",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "MEMBERS",
+      "sample_values": [
+        "Active",
+        "Suspended",
+        "Inactive"
+      ],
+      "description": "The status of a member record.",
+      "expr": "status",
+      "data_type": "TEXT"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:totalSpend",
+      "@type": "Column",
+      "name": "totalSpend",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "MEMBERS",
+      "sample_values": [
+        "45646.15",
+        "7984.99",
+        "46093.93"
+      ],
+      "description": "The total spend of a member record.",
+      "expr": "totalSpend",
+      "data_type": "NUMBER"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS:annualPrice",
+      "@type": "Column",
+      "name": "annualPrice",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "PLANS",
+      "sample_values": [
+        "99",
+        "999",
+        "1499"
+      ],
+      "description": "The annual price of a plan record.",
+      "expr": "annualPrice",
+      "data_type": "NUMBER"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS:maxConcurrentStreams",
+      "@type": "Column",
+      "name": "maxConcurrentStreams",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "PLANS",
+      "sample_values": [
+        "2",
+        "1",
+        "3"
+      ],
+      "description": "The max concurrent streams of a plan record.",
+      "expr": "maxConcurrentStreams",
+      "data_type": "NUMBER"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS:maxDevices",
+      "@type": "Column",
+      "name": "maxDevices",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "PLANS",
+      "sample_values": [
+        "2",
+        "5"
+      ],
+      "description": "The max devices of a plan record.",
+      "expr": "maxDevices",
+      "data_type": "NUMBER"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS:monthlyPrice",
+      "@type": "Column",
+      "name": "monthlyPrice",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "PLANS",
+      "sample_values": [
+        "8.25",
+        "83.25",
+        "124.91666666666667"
+      ],
+      "description": "The monthly price of a plan record.",
+      "expr": "monthlyPrice",
+      "data_type": "NUMBER"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS:planId",
+      "@type": "Column",
+      "name": "planId",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "PLANS",
+      "sample_values": [
+        "PLAN-001",
+        "PLAN-002",
+        "PLAN-003"
+      ],
+      "description": "The plan id of a plan record.",
+      "expr": "planId",
+      "data_type": "TEXT"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS:planName",
+      "@type": "Column",
+      "name": "planName",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "PLANS",
+      "sample_values": [
+        "Standard",
+        "Prime",
+        "Prime Plus"
+      ],
+      "description": "The plan name of a plan record.",
+      "expr": "planName",
+      "data_type": "TEXT"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS:autoRenew",
+      "@type": "Column",
+      "name": "autoRenew",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "RENEWALS",
+      "sample_values": [
+        "True",
+        "False"
+      ],
+      "description": "The auto renew of a renewal record.",
+      "expr": "autoRenew",
+      "data_type": "BOOLEAN"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS:lastRenewalDate",
+      "@type": "Column",
+      "name": "lastRenewalDate",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "RENEWALS",
+      "sample_values": [
+        "2026-08-25",
+        "2026-08-04",
+        "2026-08-13"
+      ],
+      "description": "The last renewal date of a renewal record.",
+      "expr": "lastRenewalDate",
+      "data_type": "DATE"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS:memberId",
+      "@type": "Column",
+      "name": "memberId",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "RENEWALS",
+      "sample_values": [
+        "MEM-00008",
+        "MEM-00019",
+        "MEM-00005"
+      ],
+      "description": "The member id of a renewal record.",
+      "expr": "memberId",
+      "data_type": "TEXT",
+      "rel:referencesColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:memberId"
+        }
+      ]
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS:nextRenewalDate",
+      "@type": "Column",
+      "name": "nextRenewalDate",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "RENEWALS",
+      "sample_values": [
+        "2026-09-24",
+        "2026-09-03",
+        "2026-09-12"
+      ],
+      "description": "The next renewal date of a renewal record.",
+      "expr": "nextRenewalDate",
+      "data_type": "DATE"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS:paymentMethod",
+      "@type": "Column",
+      "name": "paymentMethod",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "RENEWALS",
+      "sample_values": [
+        "UPI",
+        "Card",
+        "Bank Transfer"
+      ],
+      "description": "The payment method of a renewal record.",
+      "expr": "paymentMethod",
+      "data_type": "TEXT"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS:renewalId",
+      "@type": "Column",
+      "name": "renewalId",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "RENEWALS",
+      "sample_values": [
+        "REN-00001",
+        "REN-00002",
+        "REN-00003"
+      ],
+      "description": "The renewal id of a renewal record.",
+      "expr": "renewalId",
+      "data_type": "TEXT"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:TRANSACTIONS:amount",
+      "@type": "Column",
+      "name": "amount",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "TRANSACTIONS",
+      "sample_values": [
+        "1557.62",
+        "1477.53",
+        "4586.7"
+      ],
+      "description": "The amount of a transaction record.",
+      "expr": "amount",
+      "data_type": "NUMBER"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:TRANSACTIONS:memberId",
+      "@type": "Column",
+      "name": "memberId",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "TRANSACTIONS",
+      "sample_values": [
+        "MEM-00017",
+        "MEM-00015",
+        "MEM-00012"
+      ],
+      "description": "The member id of a transaction record.",
+      "expr": "memberId",
+      "data_type": "TEXT",
+      "rel:referencesColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:memberId"
+        }
+      ]
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:TRANSACTIONS:transactionDate",
+      "@type": "Column",
+      "name": "transactionDate",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "TRANSACTIONS",
+      "sample_values": [
+        "2026-08-17",
+        "2026-08-26",
+        "2026-08-02"
+      ],
+      "description": "The transaction date of a transaction record.",
+      "expr": "transactionDate",
+      "data_type": "DATE"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:TRANSACTIONS:transactionId",
+      "@type": "Column",
+      "name": "transactionId",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "TRANSACTIONS",
+      "sample_values": [
+        "TXN-00001",
+        "TXN-00002",
+        "TXN-00003"
+      ],
+      "description": "The transaction id of a transaction record.",
+      "expr": "transactionId",
+      "data_type": "TEXT"
+    },
+    {
+      "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:TRANSACTIONS:type",
+      "@type": "Column",
+      "name": "type",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "TRANSACTIONS",
+      "sample_values": [
+        "Subscription",
+        "Refund",
+        "Purchase"
+      ],
+      "description": "The type of a transaction record.",
+      "expr": "type",
+      "data_type": "TEXT"
+    },
+    {
+      "@id": "primary-key:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:BENEFITS:benefitId",
+      "@type": "PrimaryKey",
+      "name": "benefitId",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "BENEFITS",
+      "columns": [
+        "benefitId"
+      ],
+      "is_composite": false,
+      "rel:usesColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:BENEFITS:benefitId"
+        }
+      ]
+    },
+    {
+      "@id": "primary-key:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS:pointsId",
+      "@type": "PrimaryKey",
+      "name": "pointsId",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "LOYALTY_POINTS",
+      "columns": [
+        "pointsId"
+      ],
+      "is_composite": false,
+      "rel:usesColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS:pointsId"
+        }
+      ]
+    },
+    {
+      "@id": "primary-key:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:memberId",
+      "@type": "PrimaryKey",
+      "name": "memberId",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "MEMBERS",
+      "columns": [
+        "memberId"
+      ],
+      "is_composite": false,
+      "rel:usesColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:memberId"
+        }
+      ]
+    },
+    {
+      "@id": "primary-key:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS:planId",
+      "@type": "PrimaryKey",
+      "name": "planId",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "PLANS",
+      "columns": [
+        "planId"
+      ],
+      "is_composite": false,
+      "rel:usesColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:PLANS:planId"
+        }
+      ]
+    },
+    {
+      "@id": "primary-key:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS:renewalId",
+      "@type": "PrimaryKey",
+      "name": "renewalId",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "RENEWALS",
+      "columns": [
+        "renewalId"
+      ],
+      "is_composite": false,
+      "rel:usesColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS:renewalId"
+        }
+      ]
+    },
+    {
+      "@id": "primary-key:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:TRANSACTIONS:transactionId",
+      "@type": "PrimaryKey",
+      "name": "transactionId",
+      "database_name": "CALIBO_CSL_QA",
+      "schema_name": "PRIME_MEMBERSHIPS",
+      "table_name": "TRANSACTIONS",
+      "columns": [
+        "transactionId"
+      ],
+      "is_composite": false,
+      "rel:usesColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:TRANSACTIONS:transactionId"
+        }
+      ]
+    },
+    {
+      "@id": "relationship:LOYALTY_POINTS_TO_MEMBERS:LOYALTY_POINTS:memberId:MEMBERS:memberId",
+      "@type": "Relationship",
+      "name": "LOYALTY_POINTS_TO_MEMBERS",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "left_database": "CALIBO_CSL_QA",
+      "left_schema": "PRIME_MEMBERSHIPS",
+      "left_table": "LOYALTY_POINTS",
+      "left_column": "memberId",
+      "left_columns": [
+        "memberId"
+      ],
+      "right_database": "CALIBO_CSL_QA",
+      "right_schema": "PRIME_MEMBERSHIPS",
+      "right_table": "MEMBERS",
+      "right_column": "memberId",
+      "right_columns": [
+        "memberId"
+      ],
+      "column_pairs": [
+        {
+          "left_column": "memberId",
+          "right_column": "memberId"
+        }
+      ],
+      "is_composite": false,
+      "rel:referencesTable": [
+        {
+          "@id": "table:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS"
+        }
+      ],
+      "rel:fromColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:LOYALTY_POINTS:memberId"
+        }
+      ],
+      "rel:referencesColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:memberId"
+        }
+      ]
+    },
+    {
+      "@id": "relationship:RENEWALS_TO_MEMBERS:RENEWALS:memberId:MEMBERS:memberId",
+      "@type": "Relationship",
+      "name": "RENEWALS_TO_MEMBERS",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "left_database": "CALIBO_CSL_QA",
+      "left_schema": "PRIME_MEMBERSHIPS",
+      "left_table": "RENEWALS",
+      "left_column": "memberId",
+      "left_columns": [
+        "memberId"
+      ],
+      "right_database": "CALIBO_CSL_QA",
+      "right_schema": "PRIME_MEMBERSHIPS",
+      "right_table": "MEMBERS",
+      "right_column": "memberId",
+      "right_columns": [
+        "memberId"
+      ],
+      "column_pairs": [
+        {
+          "left_column": "memberId",
+          "right_column": "memberId"
+        }
+      ],
+      "is_composite": false,
+      "rel:referencesTable": [
+        {
+          "@id": "table:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS"
+        }
+      ],
+      "rel:fromColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:RENEWALS:memberId"
+        }
+      ],
+      "rel:referencesColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:memberId"
+        }
+      ]
+    },
+    {
+      "@id": "relationship:TRANSACTIONS_TO_MEMBERS:TRANSACTIONS:memberId:MEMBERS:memberId",
+      "@type": "Relationship",
+      "name": "TRANSACTIONS_TO_MEMBERS",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "left_database": "CALIBO_CSL_QA",
+      "left_schema": "PRIME_MEMBERSHIPS",
+      "left_table": "TRANSACTIONS",
+      "left_column": "memberId",
+      "left_columns": [
+        "memberId"
+      ],
+      "right_database": "CALIBO_CSL_QA",
+      "right_schema": "PRIME_MEMBERSHIPS",
+      "right_table": "MEMBERS",
+      "right_column": "memberId",
+      "right_columns": [
+        "memberId"
+      ],
+      "column_pairs": [
+        {
+          "left_column": "memberId",
+          "right_column": "memberId"
+        }
+      ],
+      "is_composite": false,
+      "rel:referencesTable": [
+        {
+          "@id": "table:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS"
+        }
+      ],
+      "rel:fromColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:TRANSACTIONS:memberId"
+        }
+      ],
+      "rel:referencesColumn": [
+        {
+          "@id": "column:CALIBO_CSL_QA:PRIME_MEMBERSHIPS:MEMBERS:memberId"
+        }
+      ]
+    }
+  ],
+  "ann:domainIdentifier": "retail",
+  "ann:inputDocuments": [
+    {
+      "ann:s3Location": "s3://csl-test-10oct/Automation_Ontologies/Data_Dictionaries/prime_memberships/data_dictionary.json",
+      "ann:fileType": "json",
+      "ann:fileHash": "3d6f79384d0cd53db25b4d8ce77a19ec1c4dfd4f5abdc0acb4b62cb8eac43569"
+    }
+  ],
+  "ann:backendName": "f9bed2fe-cd06-413c-862f-424c259067c8",
+  "ann:owner": "Ontology Team",
+  "ann:sourceSystem": "Ontology Management Pipeline",
+  "ann:sourceVersion": "v1.0.0"
+}

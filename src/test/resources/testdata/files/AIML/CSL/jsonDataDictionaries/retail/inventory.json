@@ -1,0 +1,122 @@
+[
+  {
+    "sku": "PROD-00001",
+    "warehouse": "WH-East",
+    "stock_count": 26,
+    "reorder_point": 85
+  },
+  {
+    "sku": "PROD-00002",
+    "warehouse": "WH-Central",
+    "stock_count": 491,
+    "reorder_point": 138
+  },
+  {
+    "sku": "PROD-00003",
+    "warehouse": "WH-Central",
+    "stock_count": 254,
+    "reorder_point": 141
+  },
+  {
+    "sku": "PROD-00004",
+    "warehouse": "WH-East",
+    "stock_count": 178,
+    "reorder_point": 160
+  },
+  {
+    "sku": "PROD-00005",
+    "warehouse": "WH-Central",
+    "stock_count": 421,
+    "reorder_point": 56
+  },
+  {
+    "sku": "PROD-00006",
+    "warehouse": "WH-West",
+    "stock_count": 17,
+    "reorder_point": 133
+  },
+  {
+    "sku": "PROD-00007",
+    "warehouse": "WH-Central",
+    "stock_count": 242,
+    "reorder_point": 192
+  },
+  {
+    "sku": "PROD-00008",
+    "warehouse": "WH-East",
+    "stock_count": 81,
+    "reorder_point": 152
+  },
+  {
+    "sku": "PROD-00009",
+    "warehouse": "WH-East",
+    "stock_count": 148,
+    "reorder_point": 151
+  },
+  {
+    "sku": "PROD-00010",
+    "warehouse": "WH-Central",
+    "stock_count": 454,
+    "reorder_point": 64
+  },
+  {
+    "sku": "PROD-00011",
+    "warehouse": "WH-Central",
+    "stock_count": 47,
+    "reorder_point": 93
+  },
+  {
+    "sku": "PROD-00012",
+    "warehouse": "WH-West",
+    "stock_count": 496,
+    "reorder_point": 93
+  },
+  {
+    "sku": "PROD-00013",
+    "warehouse": "WH-East",
+    "stock_count": 292,
+    "reorder_point": 176
+  },
+  {
+    "sku": "PROD-00014",
+    "warehouse": "WH-West",
+    "stock_count": 159,
+    "reorder_point": 61
+  },
+  {
+    "sku": "PROD-00015",
+    "warehouse": "WH-East",
+    "stock_count": 71,
+    "reorder_point": 54
+  },
+  {
+    "sku": "PROD-00016",
+    "warehouse": "WH-Central",
+    "stock_count": 175,
+    "reorder_point": 196
+  },
+  {
+    "sku": "PROD-00017",
+    "warehouse": "WH-East",
+    "stock_count": 251,
+    "reorder_point": 132
+  },
+  {
+    "sku": "PROD-00018",
+    "warehouse": "WH-Central",
+    "stock_count": 369,
+    "reorder_point": 158
+  },
+  {
+    "sku": "PROD-00019",
+    "warehouse": "WH-West",
+    "stock_count": 289,
+    "reorder_point": 168
+  },
+  {
+    "sku": "PROD-00020",
+    "warehouse": "WH-Central",
+    "stock_count": 415,
+    "reorder_point": 137
+  }
+]

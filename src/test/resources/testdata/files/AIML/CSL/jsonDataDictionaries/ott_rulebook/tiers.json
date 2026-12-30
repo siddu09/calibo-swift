@@ -1,0 +1,26 @@
+[
+  {
+    "tierId": "TIER-001",
+    "tierName": "Standard",
+    "maxResolution": "480p",
+    "maxAudio": "Stereo",
+    "monthlyPrice": 99,
+    "maxDevices": 3
+  },
+  {
+    "tierId": "TIER-002",
+    "tierName": "HD",
+    "maxResolution": "1080p",
+    "maxAudio": "5.1",
+    "monthlyPrice": 199,
+    "maxDevices": 4
+  },
+  {
+    "tierId": "TIER-003",
+    "tierName": "4K",
+    "maxResolution": "4K",
+    "maxAudio": "Atmos",
+    "monthlyPrice": 299,
+    "maxDevices": 3
+  }
+]

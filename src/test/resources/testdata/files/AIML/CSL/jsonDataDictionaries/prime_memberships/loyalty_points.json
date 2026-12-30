@@ -1,0 +1,162 @@
+[
+  {
+    "pointsId": "PTS-00001",
+    "memberId": "MEM-00002",
+    "pointsEarned": 870,
+    "pointsRedeemed": 737,
+    "currentBalance": 133,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00002",
+    "memberId": "MEM-00017",
+    "pointsEarned": 563,
+    "pointsRedeemed": 456,
+    "currentBalance": 107,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00003",
+    "memberId": "MEM-00002",
+    "pointsEarned": 731,
+    "pointsRedeemed": 592,
+    "currentBalance": 139,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00004",
+    "memberId": "MEM-00005",
+    "pointsEarned": 793,
+    "pointsRedeemed": 130,
+    "currentBalance": 663,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00005",
+    "memberId": "MEM-00011",
+    "pointsEarned": 724,
+    "pointsRedeemed": 397,
+    "currentBalance": 327,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00006",
+    "memberId": "MEM-00020",
+    "pointsEarned": 149,
+    "pointsRedeemed": 127,
+    "currentBalance": 22,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00007",
+    "memberId": "MEM-00003",
+    "pointsEarned": 486,
+    "pointsRedeemed": 76,
+    "currentBalance": 410,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00008",
+    "memberId": "MEM-00020",
+    "pointsEarned": 982,
+    "pointsRedeemed": 447,
+    "currentBalance": 535,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00009",
+    "memberId": "MEM-00014",
+    "pointsEarned": 225,
+    "pointsRedeemed": 208,
+    "currentBalance": 17,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00010",
+    "memberId": "MEM-00018",
+    "pointsEarned": 936,
+    "pointsRedeemed": 850,
+    "currentBalance": 86,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00011",
+    "memberId": "MEM-00007",
+    "pointsEarned": 466,
+    "pointsRedeemed": 225,
+    "currentBalance": 241,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00012",
+    "memberId": "MEM-00004",
+    "pointsEarned": 156,
+    "pointsRedeemed": 37,
+    "currentBalance": 119,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00013",
+    "memberId": "MEM-00007",
+    "pointsEarned": 553,
+    "pointsRedeemed": 342,
+    "currentBalance": 211,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00014",
+    "memberId": "MEM-00015",
+    "pointsEarned": 787,
+    "pointsRedeemed": 493,
+    "currentBalance": 294,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00015",
+    "memberId": "MEM-00019",
+    "pointsEarned": 986,
+    "pointsRedeemed": 724,
+    "currentBalance": 262,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00016",
+    "memberId": "MEM-00011",
+    "pointsEarned": 574,
+    "pointsRedeemed": 193,
+    "currentBalance": 381,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00017",
+    "memberId": "MEM-00005",
+    "pointsEarned": 459,
+    "pointsRedeemed": 429,
+    "currentBalance": 30,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00018",
+    "memberId": "MEM-00020",
+    "pointsEarned": 533,
+    "pointsRedeemed": 296,
+    "currentBalance": 237,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00019",
+    "memberId": "MEM-00004",
+    "pointsEarned": 278,
+    "pointsRedeemed": 206,
+    "currentBalance": 72,
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "pointsId": "PTS-00020",
+    "memberId": "MEM-00013",
+    "pointsEarned": 241,
+    "pointsRedeemed": 240,
+    "currentBalance": 1,
+    "expiryDate": "2027-08-31"
+  }
+]

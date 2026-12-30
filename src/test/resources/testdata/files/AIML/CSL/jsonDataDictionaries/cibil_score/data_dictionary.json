@@ -1,0 +1,520 @@
+{
+  "tables": [
+    {
+      "name": "CREDIT_ACCOUNTS",
+      "description": "Records describing credit accounts in the cibil score domain. Each row is one credit_account.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "CIBIL_SCORE",
+        "table": "CREDIT_ACCOUNTS"
+      },
+      "dimensions": [
+        {
+          "name": "accountId",
+          "description": "The account id of a credit_account record.",
+          "expr": "accountId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "ACC-00001",
+            "ACC-00002",
+            "ACC-00003"
+          ]
+        },
+        {
+          "name": "consumerId",
+          "description": "The consumer id of a credit_account record.",
+          "expr": "consumerId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "CONS-08267",
+            "CONS-02300",
+            "CONS-07399"
+          ]
+        },
+        {
+          "name": "accountType",
+          "description": "The account type of a credit_account record.",
+          "expr": "accountType",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Credit Card",
+            "Loan",
+            "Auto Loan"
+          ]
+        },
+        {
+          "name": "creditorName",
+          "description": "The creditor name of a credit_account record.",
+          "expr": "creditorName",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Bank A",
+            "Bank B",
+            "Bank C"
+          ]
+        },
+        {
+          "name": "accountStatus",
+          "description": "The account status of a credit_account record.",
+          "expr": "accountStatus",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Closed",
+            "Open",
+            "Delinquent"
+          ]
+        },
+        {
+          "name": "creditLimit",
+          "description": "The credit limit of a credit_account record.",
+          "expr": "creditLimit",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "100000",
+            "250000",
+            "1000000"
+          ]
+        },
+        {
+          "name": "currentBalance",
+          "description": "The current balance of a credit_account record.",
+          "expr": "currentBalance",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "66373",
+            "384170",
+            "90793"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "accountId"
+        ]
+      },
+      "time_dimensions": [
+        {
+          "name": "openDate",
+          "description": "The open date of a credit_account record.",
+          "expr": "openDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2019-10-02",
+            "2021-06-29",
+            "2021-06-10"
+          ]
+        },
+        {
+          "name": "lastPaymentDate",
+          "description": "The last payment date of a credit_account record.",
+          "expr": "lastPaymentDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2026-08-18",
+            "2026-08-09",
+            "2026-08-28"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DEFAULTS",
+      "description": "Records describing defaults in the cibil score domain. Each row is one default.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "CIBIL_SCORE",
+        "table": "DEFAULTS"
+      },
+      "dimensions": [
+        {
+          "name": "defaultId",
+          "description": "The default id of a default record.",
+          "expr": "defaultId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "DEF-00001",
+            "DEF-00002",
+            "DEF-00003"
+          ]
+        },
+        {
+          "name": "accountId",
+          "description": "The account id of a default record.",
+          "expr": "accountId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "ACC-00018",
+            "ACC-00007",
+            "ACC-00003"
+          ]
+        },
+        {
+          "name": "defaultAmount",
+          "description": "The default amount of a default record.",
+          "expr": "defaultAmount",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "362304",
+            "389899",
+            "268843"
+          ]
+        },
+        {
+          "name": "status",
+          "description": "The status of a default record.",
+          "expr": "status",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Active",
+            "Disputed"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "defaultId"
+        ]
+      },
+      "time_dimensions": [
+        {
+          "name": "defaultDate",
+          "description": "The default date of a default record.",
+          "expr": "defaultDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2025-12-12",
+            "2021-10-08",
+            "2022-04-11"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "INQUIRIES",
+      "description": "Records describing inquiries in the cibil score domain. Each row is one inquirie.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "CIBIL_SCORE",
+        "table": "INQUIRIES"
+      },
+      "dimensions": [
+        {
+          "name": "inquiryId",
+          "description": "The inquiry id of a inquirie record.",
+          "expr": "inquiryId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "INQ-00001",
+            "INQ-00002",
+            "INQ-00003"
+          ]
+        },
+        {
+          "name": "consumerId",
+          "description": "The consumer id of a inquirie record.",
+          "expr": "consumerId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "CONS-04008",
+            "CONS-09557",
+            "CONS-09258"
+          ]
+        },
+        {
+          "name": "inquiryType",
+          "description": "The inquiry type of a inquirie record.",
+          "expr": "inquiryType",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Soft",
+            "Hard"
+          ]
+        },
+        {
+          "name": "inquiringEntity",
+          "description": "The inquiring entity of a inquirie record.",
+          "expr": "inquiringEntity",
+          "data_type": "TEXT",
+          "sample_values": [
+            "NBFC",
+            "Bank",
+            "Fintech"
+          ]
+        },
+        {
+          "name": "purpose",
+          "description": "The purpose of a inquirie record.",
+          "expr": "purpose",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Credit Card",
+            "Loan Application",
+            "Pre-approval"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "inquiryId"
+        ]
+      },
+      "time_dimensions": [
+        {
+          "name": "inquiryDate",
+          "description": "The inquiry date of a inquirie record.",
+          "expr": "inquiryDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2026-08-30",
+            "2026-08-19",
+            "2026-08-18"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PAYMENT_HISTORY",
+      "description": "Records describing payment history in the cibil score domain. Each row is one payment_history.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "CIBIL_SCORE",
+        "table": "PAYMENT_HISTORY"
+      },
+      "dimensions": [
+        {
+          "name": "paymentId",
+          "description": "The payment id of a payment_history record.",
+          "expr": "paymentId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "PAY-00001",
+            "PAY-00002",
+            "PAY-00003"
+          ]
+        },
+        {
+          "name": "accountId",
+          "description": "The account id of a payment_history record.",
+          "expr": "accountId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "ACC-00018",
+            "ACC-00017",
+            "ACC-00013"
+          ]
+        },
+        {
+          "name": "amountDue",
+          "description": "The amount due of a payment_history record.",
+          "expr": "amountDue",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "6034",
+            "47396",
+            "12571"
+          ]
+        },
+        {
+          "name": "amountPaid",
+          "description": "The amount paid of a payment_history record.",
+          "expr": "amountPaid",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "6034",
+            "47396",
+            "12571"
+          ]
+        },
+        {
+          "name": "paymentStatus",
+          "description": "The payment status of a payment_history record.",
+          "expr": "paymentStatus",
+          "data_type": "TEXT",
+          "sample_values": [
+            "On-time",
+            "Late"
+          ]
+        },
+        {
+          "name": "daysOverdue",
+          "description": "The days overdue of a payment_history record.",
+          "expr": "daysOverdue",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "0",
+            "74",
+            "9"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "paymentId"
+        ]
+      },
+      "time_dimensions": [
+        {
+          "name": "paymentDate",
+          "description": "The payment date of a payment_history record.",
+          "expr": "paymentDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2026-08-28",
+            "2026-08-23",
+            "2026-08-03"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCORES",
+      "description": "Records describing scores in the cibil score domain. Each row is one score.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "CIBIL_SCORE",
+        "table": "SCORES"
+      },
+      "dimensions": [
+        {
+          "name": "scoreId",
+          "description": "The score id of a score record.",
+          "expr": "scoreId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "SCORE-00001",
+            "SCORE-00002",
+            "SCORE-00003"
+          ]
+        },
+        {
+          "name": "consumerId",
+          "description": "The consumer id of a score record.",
+          "expr": "consumerId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "CONS-05200",
+            "CONS-07516",
+            "CONS-09625"
+          ]
+        },
+        {
+          "name": "scoreValue",
+          "description": "The score value of a score record.",
+          "expr": "scoreValue",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "494",
+            "409",
+            "856"
+          ]
+        },
+        {
+          "name": "scoreRange",
+          "description": "The score range of a score record.",
+          "expr": "scoreRange",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Poor",
+            "Excellent",
+            "Good"
+          ]
+        },
+        {
+          "name": "paymentHistoryWeight",
+          "description": "The payment history weight of a score record.",
+          "expr": "paymentHistoryWeight",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "35"
+          ]
+        },
+        {
+          "name": "creditUtilizationWeight",
+          "description": "The credit utilization weight of a score record.",
+          "expr": "creditUtilizationWeight",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "30"
+          ]
+        },
+        {
+          "name": "creditMixWeight",
+          "description": "The credit mix weight of a score record.",
+          "expr": "creditMixWeight",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "15"
+          ]
+        },
+        {
+          "name": "inquiriesWeight",
+          "description": "The inquiries weight of a score record.",
+          "expr": "inquiriesWeight",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "10"
+          ]
+        },
+        {
+          "name": "creditAgeWeight",
+          "description": "The credit age weight of a score record.",
+          "expr": "creditAgeWeight",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "10"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "scoreId"
+        ]
+      },
+      "time_dimensions": [
+        {
+          "name": "calculationDate",
+          "description": "The calculation date of a score record.",
+          "expr": "calculationDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2026-08-31"
+          ]
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "DEFAULTS_TO_CREDIT_ACCOUNTS",
+      "left_table": "DEFAULTS",
+      "right_table": "CREDIT_ACCOUNTS",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "relationship_columns": [
+        {
+          "left_column": "accountId",
+          "right_column": "accountId"
+        }
+      ]
+    },
+    {
+      "name": "PAYMENT_HISTORY_TO_CREDIT_ACCOUNTS",
+      "left_table": "PAYMENT_HISTORY",
+      "right_table": "CREDIT_ACCOUNTS",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "relationship_columns": [
+        {
+          "left_column": "accountId",
+          "right_column": "accountId"
+        }
+      ]
+    }
+  ],
+  "sample_queries": [
+    {
+      "text": "How many records are there per credit_accounts?",
+      "sql": "select count(*) from CREDIT_ACCOUNTS"
+    }
+  ]
+}

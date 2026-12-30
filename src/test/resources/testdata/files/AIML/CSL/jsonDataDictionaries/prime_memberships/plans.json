@@ -1,0 +1,26 @@
+[
+  {
+    "planId": "PLAN-001",
+    "planName": "Standard",
+    "monthlyPrice": 8.25,
+    "annualPrice": 99,
+    "maxDevices": 2,
+    "maxConcurrentStreams": 2
+  },
+  {
+    "planId": "PLAN-002",
+    "planName": "Prime",
+    "monthlyPrice": 83.25,
+    "annualPrice": 999,
+    "maxDevices": 5,
+    "maxConcurrentStreams": 1
+  },
+  {
+    "planId": "PLAN-003",
+    "planName": "Prime Plus",
+    "monthlyPrice": 124.91666666666667,
+    "annualPrice": 1499,
+    "maxDevices": 5,
+    "maxConcurrentStreams": 3
+  }
+]

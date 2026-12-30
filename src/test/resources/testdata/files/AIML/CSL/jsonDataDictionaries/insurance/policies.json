@@ -1,0 +1,112 @@
+[
+  {
+    "policyId": "POL-2026-00001",
+    "type": "Home",
+    "holder": "CUST-INS-0003",
+    "premium": 149.95,
+    "coverage": 250000,
+    "startDate": "2025-02-12",
+    "endDate": "2026-02-12",
+    "status": "Terminated",
+    "riskLevel": "Low"
+  },
+  {
+    "policyId": "POL-2026-00002",
+    "type": "Home",
+    "holder": "CUST-INS-0003",
+    "premium": 464.2,
+    "coverage": 1000000,
+    "startDate": "2025-12-11",
+    "endDate": "2026-12-11",
+    "status": "Terminated",
+    "riskLevel": "Critical"
+  },
+  {
+    "policyId": "POL-2026-00003",
+    "type": "Health",
+    "holder": "CUST-INS-0003",
+    "premium": 292.33,
+    "coverage": 250000,
+    "startDate": "2025-11-23",
+    "endDate": "2026-11-23",
+    "status": "Lapsed",
+    "riskLevel": "High"
+  },
+  {
+    "policyId": "POL-2026-00004",
+    "type": "Life",
+    "holder": "CUST-INS-0005",
+    "premium": 145.44,
+    "coverage": 250000,
+    "startDate": "2025-05-02",
+    "endDate": "2026-05-02",
+    "status": "Lapsed",
+    "riskLevel": "Medium"
+  },
+  {
+    "policyId": "POL-2026-00005",
+    "type": "Health",
+    "holder": "CUST-INS-0005",
+    "premium": 88.96,
+    "coverage": 750000,
+    "startDate": "2025-07-26",
+    "endDate": "2026-07-26",
+    "status": "Active",
+    "riskLevel": "Medium"
+  },
+  {
+    "policyId": "POL-2026-00006",
+    "type": "Home",
+    "holder": "CUST-INS-0005",
+    "premium": 85.61,
+    "coverage": 1000000,
+    "startDate": "2025-09-20",
+    "endDate": "2026-09-20",
+    "status": "Terminated",
+    "riskLevel": "Medium"
+  },
+  {
+    "policyId": "POL-2026-00007",
+    "type": "Health",
+    "holder": "CUST-INS-0001",
+    "premium": 303.95,
+    "coverage": 1500000,
+    "startDate": "2025-08-19",
+    "endDate": "2026-08-19",
+    "status": "Lapsed",
+    "riskLevel": "Low"
+  },
+  {
+    "policyId": "POL-2026-00008",
+    "type": "Auto",
+    "holder": "CUST-INS-0002",
+    "premium": 494.34,
+    "coverage": 750000,
+    "startDate": "2025-02-03",
+    "endDate": "2026-02-03",
+    "status": "Lapsed",
+    "riskLevel": "High"
+  },
+  {
+    "policyId": "POL-2026-00009",
+    "type": "Home",
+    "holder": "CUST-INS-0003",
+    "premium": 128.03,
+    "coverage": 500000,
+    "startDate": "2025-08-07",
+    "endDate": "2026-08-07",
+    "status": "Lapsed",
+    "riskLevel": "High"
+  },
+  {
+    "policyId": "POL-2026-00010",
+    "type": "Auto",
+    "holder": "CUST-INS-0002",
+    "premium": 350.49,
+    "coverage": 250000,
+    "startDate": "2025-01-04",
+    "endDate": "2026-01-04",
+    "status": "Lapsed",
+    "riskLevel": "High"
+  }
+]

@@ -1,0 +1,26 @@
+ProductID;ProductName;Category;Brand;AgeGroup;UnitPrice;StockQuantity;Rating;ReviewCount;Availability;Material;SKU
+BABY-03-001;BabyBjörn Refill Rings for Diaper Pail (6-Pack);Diapering & Potty;BabyBjörn;0-3 Months;25.15;95;4.7;626;In Stock;Natural Bamboo;SKU-BBY-1051
+BABY-03-002;BabyBjörn Refill Rings for Diaper Pail (6-Pack);Diapering & Potty;BabyBjörn;3-6 Months;24.32;107;4.3;1854;Low Stock;Non-Toxic Plastic;SKU-BBY-1052
+BABY-03-003;Pampers Odor-Locking Steel Diaper Pail;Diapering & Potty;Pampers;0-24 Months;64.40;217;4.9;77;In Stock;100% Organic Cotton;SKU-BBY-1053
+BABY-03-004;Skip Hop Odor-Locking Steel Diaper Pail;Diapering & Potty;Skip Hop;3-6 Months;73.42;222;4.1;1480;Pre-order;BPA-Free Silicone;SKU-BBY-1054
+BABY-03-005;Skip Hop Zinc Oxide Diaper Rash Cream 4oz;Diapering & Potty;Skip Hop;6-12 Months;11.14;172;4.8;736;In Stock;Natural Bamboo;SKU-BBY-1055
+BABY-03-006;Graco Refill Rings for Diaper Pail (6-Pack);Diapering & Potty;Graco;3-6 Months;24.17;343;4.9;2194;Low Stock;Solid Beechwood;SKU-BBY-1056
+BABY-03-007;Fisher-Price Zinc Oxide Diaper Rash Cream 4oz;Diapering & Potty;Fisher-Price;6-12 Months;9.42;268;4.5;996;In Stock;Natural Bamboo;SKU-BBY-1057
+BABY-03-008;BabyBjörn Sensitive Skin Water Baby Wipes (12-Pack);Diapering & Potty;BabyBjörn;0-3 Months;30.41;196;4.7;189;In Stock;Natural Bamboo;SKU-BBY-1058
+BABY-03-009;Fisher-Price Sensitive Skin Water Baby Wipes (12-Pack);Diapering & Potty;Fisher-Price;12-24 Months;28.13;182;5.0;268;In Stock;Natural Bamboo;SKU-BBY-1059
+BABY-03-010;Graco Portable Wipe-Clean Changing Mat;Diapering & Potty;Graco;0-24 Months;17.92;126;4.2;2227;In Stock;100% Organic Cotton;SKU-BBY-1060
+BABY-03-011;Munchkin Refill Rings for Diaper Pail (6-Pack);Diapering & Potty;Munchkin;0-24 Months;21.26;312;4.1;620;In Stock;Solid Beechwood;SKU-BBY-1061
+BABY-03-012;Philips Avent Hypoallergenic Diapers Size 1 (160ct);Diapering & Potty;Philips Avent;3-6 Months;47.36;175;4.6;1558;Pre-order;Recycled Poly / Steel;SKU-BBY-1062
+BABY-03-013;Gerber Flushable Training Pants 2T-3T;Diapering & Potty;Gerber;6-12 Months;32.87;130;4.4;281;In Stock;Recycled Poly / Steel;SKU-BBY-1063
+BABY-03-014;Graco Zinc Oxide Diaper Rash Cream 4oz;Diapering & Potty;Graco;0-24 Months;10.89;102;4.1;1296;In Stock;Recycled Poly / Steel;SKU-BBY-1064
+BABY-03-015;Philips Avent Portable Wipe-Clean Changing Mat;Diapering & Potty;Philips Avent;6-12 Months;18.25;128;4.2;168;Pre-order;BPA-Free Silicone;SKU-BBY-1065
+BABY-03-016;BabyBjörn Cloth Diaper Starter Kit with Inserts;Diapering & Potty;BabyBjörn;6-12 Months;49.71;190;4.8;1671;Low Stock;Natural Bamboo;SKU-BBY-1066
+BABY-03-017;Pampers Flushable Training Pants 2T-3T;Diapering & Potty;Pampers;3-6 Months;33.40;147;4.3;1953;In Stock;Natural Bamboo;SKU-BBY-1067
+BABY-03-018;Chicco Odor-Locking Steel Diaper Pail;Diapering & Potty;Chicco;0-24 Months;66.93;96;4.1;2162;In Stock;Non-Toxic Plastic;SKU-BBY-1068
+BABY-03-019;Graco Portable Wipe-Clean Changing Mat;Diapering & Potty;Graco;3-6 Months;20.11;252;4.1;686;In Stock;Recycled Poly / Steel;SKU-BBY-1069
+BABY-03-020;Graco Sensitive Skin Water Baby Wipes (12-Pack);Diapering & Potty;Graco;3-6 Months;30.55;330;4.7;1169;In Stock;Solid Beechwood;SKU-BBY-1070
+BABY-03-021;FridaBaby Stand-Alone Toddler Training Potty;Diapering & Potty;FridaBaby;0-24 Months;27.07;43;4.4;723;Low Stock;Solid Beechwood;SKU-BBY-1071
+BABY-03-022;Skip Hop Hypoallergenic Diapers Size 1 (160ct);Diapering & Potty;Skip Hop;3-6 Months;42.79;114;4.5;1627;In Stock;Natural Bamboo;SKU-BBY-1072
+BABY-03-023;Skip Hop Flushable Training Pants 2T-3T;Diapering & Potty;Skip Hop;12-24 Months;33.70;271;4.9;431;Pre-order;BPA-Free Silicone;SKU-BBY-1073
+BABY-03-024;Skip Hop Odor-Locking Steel Diaper Pail;Diapering & Potty;Skip Hop;0-24 Months;74.39;95;4.7;1071;Pre-order;Non-Toxic Plastic;SKU-BBY-1074
+BABY-03-025;Burt's Bees Baby Silicone Diaper Cream Brush Applicator;Diapering & Potty;Burt's Bees Baby;3-6 Months;7.44;69;4.7;779;In Stock;Solid Beechwood;SKU-BBY-1075

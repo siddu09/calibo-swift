@@ -1,0 +1,151 @@
+OrderID;CustomerID;CustomerName;OrderDate;ProductID;ProductName;Category;Quantity;UnitPrice;TotalAmount;PaymentMethod;OrderStatus;ShippingCity;ShippingCountry
+ORD-2026001;CUST-1015;James Rodriguez;2026-05-06;PRD-104;Mechanical Gaming Keyboard;Electronics;2;89.99;179.98;Credit Card;Cancelled;Los Angeles;USA
+ORD-2026002;CUST-1076;Susan Johnson;2026-01-16;PRD-102;Ergonomic Office Chair;Furniture;2;249.50;499.00;PayPal;Cancelled;Melbourne;Australia
+ORD-2026003;CUST-1004;Sarah Miller;2026-08-03;PRD-104;Mechanical Gaming Keyboard;Electronics;4;89.99;359.96;Bank Transfer;Processing;Paris;France
+ORD-2026004;CUST-1001;Anthony Garcia;2026-08-05;PRD-106;Smart Fitness Watch;Electronics;3;199.00;597.00;PayPal;Shipped;Paris;France
+ORD-2026005;CUST-1044;Patricia Williams;2026-07-14;PRD-102;Ergonomic Office Chair;Furniture;3;249.50;748.50;Debit Card;Cancelled;Toronto;Canada
+ORD-2026006;CUST-1006;Lisa Anderson;2026-03-05;PRD-115;Merino Wool Winter Beanie;Apparel;4;34.00;136.00;Credit Card;Cancelled;Toronto;Canada
+ORD-2026007;CUST-1080;Donald Lopez;2026-04-09;PRD-112;Waterproof Hiking Backpack;Outdoors;1;79.99;79.99;Credit Card;Shipped;Paris;France
+ORD-2026008;CUST-1038;John Davis;2026-02-21;PRD-107;Electric Pour-Over Kettle;Home & Kitchen;3;64.50;193.50;Apple Pay;Processing;Chicago;USA
+ORD-2026009;CUST-1048;Barbara Miller;2026-05-17;PRD-112;Waterproof Hiking Backpack;Outdoors;1;79.99;79.99;Bank Transfer;Shipped;Sydney;Australia
+ORD-2026010;CUST-1032;Jennifer Anderson;2026-07-14;PRD-105;Organic Cotton Bed Sheets;Home & Kitchen;5;59.99;299.95;PayPal;Processing;Tokyo;Japan
+ORD-2026011;CUST-1008;Linda Johnson;2026-06-11;PRD-107;Electric Pour-Over Kettle;Home & Kitchen;3;64.50;193.50;Credit Card;Shipped;Singapore;Singapore
+ORD-2026012;CUST-1073;Donald Hernandez;2026-04-19;PRD-111;Ceramic Non-Stick Skillet;Home & Kitchen;4;45.00;180.00;Apple Pay;Delivered;Chicago;USA
+ORD-2026013;CUST-1034;Robert Davis;2026-05-15;PRD-112;Waterproof Hiking Backpack;Outdoors;5;79.99;399.95;Apple Pay;Cancelled;London;UK
+ORD-2026014;CUST-1047;Linda Jones;2026-09-18;PRD-108;Adjustable Standing Desk;Furniture;1;389.00;389.00;Credit Card;Completed;Chicago;USA
+ORD-2026015;CUST-1021;Betty Wilson;2026-02-02;PRD-107;Electric Pour-Over Kettle;Home & Kitchen;4;64.50;258.00;Bank Transfer;Delivered;Sydney;Australia
+ORD-2026016;CUST-1033;Sarah Smith;2026-02-28;PRD-111;Ceramic Non-Stick Skillet;Home & Kitchen;5;45.00;225.00;Debit Card;Processing;Los Angeles;USA
+ORD-2026017;CUST-1038;Susan Garcia;2026-08-21;PRD-101;Wireless Noise-Canceling Headphones;Electronics;3;129.99;389.97;Bank Transfer;Shipped;Sydney;Australia
+ORD-2026018;CUST-1014;Margaret Martinez;2026-09-17;PRD-110;Running Shoes - Men/Women;Apparel;2;115.00;230.00;PayPal;Processing;Paris;France
+ORD-2026019;CUST-1021;Sarah Taylor;2026-01-01;PRD-110;Running Shoes - Men/Women;Apparel;3;115.00;345.00;Apple Pay;Completed;Los Angeles;USA
+ORD-2026020;CUST-1047;Donald Martinez;2026-05-03;PRD-101;Wireless Noise-Canceling Headphones;Electronics;2;129.99;259.98;Bank Transfer;Completed;Los Angeles;USA
+ORD-2026021;CUST-1063;Mark Williams;2026-03-06;PRD-103;Stainless Steel Water Bottle;Home & Kitchen;4;24.95;99.80;Bank Transfer;Shipped;Toronto;Canada
+ORD-2026022;CUST-1068;Margaret Martin;2026-08-05;PRD-104;Mechanical Gaming Keyboard;Electronics;5;89.99;449.95;PayPal;Processing;London;UK
+ORD-2026023;CUST-1048;Joseph Taylor;2026-08-20;PRD-102;Ergonomic Office Chair;Furniture;2;249.50;499.00;PayPal;Completed;Vancouver;Canada
+ORD-2026024;CUST-1003;Charles Moore;2026-04-28;PRD-110;Running Shoes - Men/Women;Apparel;2;115.00;230.00;Credit Card;Completed;Munich;Germany
+ORD-2026025;CUST-1008;Linda Williams;2026-01-17;PRD-114;Bluetooth Portable Speaker;Electronics;3;49.99;149.97;Credit Card;Cancelled;Houston;USA
+ORD-2026026;CUST-1036;Nancy Thomas;2026-04-20;PRD-109;4K Ultra HD Action Camera;Electronics;2;149.95;299.90;Bank Transfer;Cancelled;Manchester;UK
+ORD-2026027;CUST-1032;Betty Thomas;2026-07-28;PRD-104;Mechanical Gaming Keyboard;Electronics;1;89.99;89.99;Credit Card;Delivered;Vancouver;Canada
+ORD-2026028;CUST-1055;Susan Anderson;2026-01-28;PRD-111;Ceramic Non-Stick Skillet;Home & Kitchen;1;45.00;45.00;Credit Card;Delivered;Munich;Germany
+ORD-2026029;CUST-1044;Betty Brown;2026-05-08;PRD-104;Mechanical Gaming Keyboard;Electronics;2;89.99;179.98;Bank Transfer;Delivered;Chicago;USA
+ORD-2026030;CUST-1055;Jennifer Rodriguez;2026-08-25;PRD-104;Mechanical Gaming Keyboard;Electronics;1;89.99;89.99;Apple Pay;Cancelled;Los Angeles;USA
+ORD-2026031;CUST-1007;Daniel Moore;2026-01-08;PRD-102;Ergonomic Office Chair;Furniture;2;249.50;499.00;PayPal;Delivered;Manchester;UK
+ORD-2026032;CUST-1062;Michael Gonzalez;2026-01-31;PRD-103;Stainless Steel Water Bottle;Home & Kitchen;4;24.95;99.80;Credit Card;Delivered;Toronto;Canada
+ORD-2026033;CUST-1059;Elizabeth Wilson;2026-09-07;PRD-103;Stainless Steel Water Bottle;Home & Kitchen;2;24.95;49.90;Debit Card;Shipped;New York;USA
+ORD-2026034;CUST-1075;Lisa Moore;2026-02-01;PRD-112;Waterproof Hiking Backpack;Outdoors;3;79.99;239.97;Credit Card;Completed;Melbourne;Australia
+ORD-2026035;CUST-1062;Thomas Taylor;2026-03-22;PRD-101;Wireless Noise-Canceling Headphones;Electronics;5;129.99;649.95;Credit Card;Shipped;Los Angeles;USA
+ORD-2026036;CUST-1077;John Davis;2026-07-26;PRD-102;Ergonomic Office Chair;Furniture;5;249.50;1247.50;PayPal;Cancelled;Melbourne;Australia
+ORD-2026037;CUST-1006;Karen Williams;2026-08-03;PRD-111;Ceramic Non-Stick Skillet;Home & Kitchen;5;45.00;225.00;Bank Transfer;Cancelled;Vancouver;Canada
+ORD-2026038;CUST-1034;Michael Hernandez;2026-05-03;PRD-105;Organic Cotton Bed Sheets;Home & Kitchen;4;59.99;239.96;PayPal;Processing;Manchester;UK
+ORD-2026039;CUST-1041;Sandra Williams;2026-01-05;PRD-108;Adjustable Standing Desk;Furniture;5;389.00;1945.00;Bank Transfer;Completed;Los Angeles;USA
+ORD-2026040;CUST-1069;Michael Taylor;2026-05-16;PRD-103;Stainless Steel Water Bottle;Home & Kitchen;3;24.95;74.85;Credit Card;Shipped;Vancouver;Canada
+ORD-2026041;CUST-1037;Jennifer Anderson;2026-06-04;PRD-110;Running Shoes - Men/Women;Apparel;5;115.00;575.00;Credit Card;Cancelled;Toronto;Canada
+ORD-2026042;CUST-1014;Donald Jones;2026-05-16;PRD-102;Ergonomic Office Chair;Furniture;1;249.50;249.50;Bank Transfer;Shipped;Toronto;Canada
+ORD-2026043;CUST-1037;Karen Miller;2026-06-25;PRD-104;Mechanical Gaming Keyboard;Electronics;3;89.99;269.97;Bank Transfer;Delivered;Toronto;Canada
+ORD-2026044;CUST-1007;John Wilson;2026-05-22;PRD-101;Wireless Noise-Canceling Headphones;Electronics;1;129.99;129.99;Debit Card;Shipped;Berlin;Germany
+ORD-2026045;CUST-1034;Jennifer Anderson;2026-08-07;PRD-109;4K Ultra HD Action Camera;Electronics;1;149.95;149.95;Credit Card;Completed;Singapore;Singapore
+ORD-2026046;CUST-1020;Sarah Johnson;2026-07-09;PRD-110;Running Shoes - Men/Women;Apparel;5;115.00;575.00;PayPal;Delivered;Chicago;USA
+ORD-2026047;CUST-1006;Elizabeth Lopez;2026-01-21;PRD-115;Merino Wool Winter Beanie;Apparel;3;34.00;102.00;PayPal;Shipped;Berlin;Germany
+ORD-2026048;CUST-1014;Barbara Moore;2026-07-28;PRD-110;Running Shoes - Men/Women;Apparel;2;115.00;230.00;PayPal;Shipped;Paris;France
+ORD-2026049;CUST-1023;Donald Wilson;2026-01-13;PRD-103;Stainless Steel Water Bottle;Home & Kitchen;3;24.95;74.85;Apple Pay;Shipped;Toronto;Canada
+ORD-2026050;CUST-1021;Betty Brown;2026-07-15;PRD-114;Bluetooth Portable Speaker;Electronics;1;49.99;49.99;Apple Pay;Shipped;Houston;USA
+ORD-2026051;CUST-1059;Barbara Martinez;2026-04-27;PRD-104;Mechanical Gaming Keyboard;Electronics;1;89.99;89.99;PayPal;Delivered;Vancouver;Canada
+ORD-2026052;CUST-1036;Margaret Williams;2026-05-23;PRD-106;Smart Fitness Watch;Electronics;5;199.00;995.00;Apple Pay;Cancelled;Vancouver;Canada
+ORD-2026053;CUST-1004;Patricia Rodriguez;2026-04-02;PRD-110;Running Shoes - Men/Women;Apparel;3;115.00;345.00;Credit Card;Completed;Melbourne;Australia
+ORD-2026054;CUST-1056;Barbara Hernandez;2026-08-12;PRD-110;Running Shoes - Men/Women;Apparel;5;115.00;575.00;Credit Card;Delivered;Singapore;Singapore
+ORD-2026055;CUST-1074;Michael Rodriguez;2026-01-23;PRD-112;Waterproof Hiking Backpack;Outdoors;4;79.99;319.96;Credit Card;Cancelled;Singapore;Singapore
+ORD-2026056;CUST-1069;Nancy Miller;2026-07-06;PRD-107;Electric Pour-Over Kettle;Home & Kitchen;1;64.50;64.50;Debit Card;Cancelled;Vancouver;Canada
+ORD-2026057;CUST-1016;Lisa Martinez;2026-09-17;PRD-105;Organic Cotton Bed Sheets;Home & Kitchen;4;59.99;239.96;Debit Card;Delivered;Munich;Germany
+ORD-2026058;CUST-1038;Sarah Jones;2026-04-09;PRD-107;Electric Pour-Over Kettle;Home & Kitchen;4;64.50;258.00;PayPal;Cancelled;Melbourne;Australia
+ORD-2026059;CUST-1039;Richard Moore;2026-01-01;PRD-105;Organic Cotton Bed Sheets;Home & Kitchen;3;59.99;179.97;PayPal;Delivered;Paris;France
+ORD-2026060;CUST-1075;Karen Hernandez;2026-08-27;PRD-108;Adjustable Standing Desk;Furniture;4;389.00;1556.00;PayPal;Cancelled;Manchester;UK
+ORD-2026061;CUST-1022;Nancy Williams;2026-05-26;PRD-109;4K Ultra HD Action Camera;Electronics;5;149.95;749.75;Debit Card;Completed;Tokyo;Japan
+ORD-2026062;CUST-1031;Nancy Martinez;2026-04-26;PRD-113;Thermal Insulated Travel Mug;Home & Kitchen;2;29.99;59.98;PayPal;Completed;New York;USA
+ORD-2026063;CUST-1032;Jessica Martin;2026-02-07;PRD-108;Adjustable Standing Desk;Furniture;4;389.00;1556.00;Bank Transfer;Shipped;Munich;Germany
+ORD-2026064;CUST-1050;Jessica Gonzalez;2026-05-05;PRD-103;Stainless Steel Water Bottle;Home & Kitchen;1;24.95;24.95;Credit Card;Delivered;Houston;USA
+ORD-2026065;CUST-1023;Betty Taylor;2026-08-26;PRD-101;Wireless Noise-Canceling Headphones;Electronics;5;129.99;649.95;PayPal;Completed;Manchester;UK
+ORD-2026066;CUST-1018;Betty Anderson;2026-06-12;PRD-113;Thermal Insulated Travel Mug;Home & Kitchen;4;29.99;119.96;Bank Transfer;Cancelled;London;UK
+ORD-2026067;CUST-1071;Joseph Garcia;2026-09-01;PRD-108;Adjustable Standing Desk;Furniture;3;389.00;1167.00;PayPal;Processing;Paris;France
+ORD-2026068;CUST-1067;Jessica Davis;2026-05-21;PRD-108;Adjustable Standing Desk;Furniture;1;389.00;389.00;Debit Card;Shipped;Toronto;Canada
+ORD-2026069;CUST-1043;David Moore;2026-02-11;PRD-103;Stainless Steel Water Bottle;Home & Kitchen;2;24.95;49.90;PayPal;Delivered;Munich;Germany
+ORD-2026070;CUST-1020;Matthew Miller;2026-02-02;PRD-107;Electric Pour-Over Kettle;Home & Kitchen;4;64.50;258.00;Debit Card;Cancelled;Manchester;UK
+ORD-2026071;CUST-1054;Mary Miller;2026-08-04;PRD-107;Electric Pour-Over Kettle;Home & Kitchen;5;64.50;322.50;Credit Card;Cancelled;London;UK
+ORD-2026072;CUST-1062;James Lopez;2026-06-02;PRD-113;Thermal Insulated Travel Mug;Home & Kitchen;4;29.99;119.96;Apple Pay;Cancelled;Munich;Germany
+ORD-2026073;CUST-1070;Betty Martin;2026-04-23;PRD-108;Adjustable Standing Desk;Furniture;2;389.00;778.00;Debit Card;Delivered;Manchester;UK
+ORD-2026074;CUST-1004;Richard Hernandez;2026-07-27;PRD-112;Waterproof Hiking Backpack;Outdoors;2;79.99;159.98;Apple Pay;Shipped;Melbourne;Australia
+ORD-2026075;CUST-1069;James Gonzalez;2026-01-14;PRD-102;Ergonomic Office Chair;Furniture;4;249.50;998.00;PayPal;Delivered;Chicago;USA
+ORD-2026076;CUST-1007;William Gonzalez;2026-06-17;PRD-104;Mechanical Gaming Keyboard;Electronics;4;89.99;359.96;Debit Card;Processing;Paris;France
+ORD-2026077;CUST-1049;William Wilson;2026-05-10;PRD-114;Bluetooth Portable Speaker;Electronics;1;49.99;49.99;Apple Pay;Completed;Munich;Germany
+ORD-2026078;CUST-1070;Mary Lopez;2026-04-25;PRD-111;Ceramic Non-Stick Skillet;Home & Kitchen;1;45.00;45.00;Credit Card;Completed;Houston;USA
+ORD-2026079;CUST-1026;Mark Smith;2026-03-20;PRD-104;Mechanical Gaming Keyboard;Electronics;2;89.99;179.98;Apple Pay;Completed;Melbourne;Australia
+ORD-2026080;CUST-1028;Joseph Rodriguez;2026-07-08;PRD-103;Stainless Steel Water Bottle;Home & Kitchen;5;24.95;124.75;Bank Transfer;Completed;Paris;France
+ORD-2026081;CUST-1021;Elizabeth Brown;2026-01-14;PRD-115;Merino Wool Winter Beanie;Apparel;3;34.00;102.00;Bank Transfer;Delivered;London;UK
+ORD-2026082;CUST-1026;John Jackson;2026-05-05;PRD-102;Ergonomic Office Chair;Furniture;3;249.50;748.50;Bank Transfer;Completed;Paris;France
+ORD-2026083;CUST-1073;Betty Johnson;2026-06-27;PRD-109;4K Ultra HD Action Camera;Electronics;4;149.95;599.80;Debit Card;Completed;Sydney;Australia
+ORD-2026084;CUST-1044;James Wilson;2026-09-08;PRD-102;Ergonomic Office Chair;Furniture;4;249.50;998.00;Debit Card;Delivered;Munich;Germany
+ORD-2026085;CUST-1020;Susan Garcia;2026-09-25;PRD-111;Ceramic Non-Stick Skillet;Home & Kitchen;3;45.00;135.00;Bank Transfer;Cancelled;Paris;France
+ORD-2026086;CUST-1062;Joseph Wilson;2026-05-18;PRD-106;Smart Fitness Watch;Electronics;2;199.00;398.00;Credit Card;Processing;Singapore;Singapore
+ORD-2026087;CUST-1058;Linda Anderson;2026-07-14;PRD-106;Smart Fitness Watch;Electronics;1;199.00;199.00;Apple Pay;Processing;Chicago;USA
+ORD-2026088;CUST-1063;Michael Lopez;2026-05-13;PRD-106;Smart Fitness Watch;Electronics;3;199.00;597.00;Bank Transfer;Processing;Sydney;Australia
+ORD-2026089;CUST-1002;Thomas Miller;2026-02-13;PRD-104;Mechanical Gaming Keyboard;Electronics;4;89.99;359.96;Apple Pay;Cancelled;Paris;France
+ORD-2026090;CUST-1031;Matthew Thomas;2026-09-09;PRD-108;Adjustable Standing Desk;Furniture;1;389.00;389.00;Credit Card;Processing;Houston;USA
+ORD-2026091;CUST-1052;Matthew Davis;2026-06-06;PRD-111;Ceramic Non-Stick Skillet;Home & Kitchen;5;45.00;225.00;Debit Card;Delivered;Sydney;Australia
+ORD-2026092;CUST-1068;Barbara Wilson;2026-06-19;PRD-106;Smart Fitness Watch;Electronics;4;199.00;796.00;Debit Card;Processing;Toronto;Canada
+ORD-2026093;CUST-1030;Patricia Miller;2026-06-11;PRD-102;Ergonomic Office Chair;Furniture;5;249.50;1247.50;PayPal;Shipped;Houston;USA
+ORD-2026094;CUST-1062;William Jackson;2026-09-26;PRD-110;Running Shoes - Men/Women;Apparel;3;115.00;345.00;Credit Card;Shipped;Toronto;Canada
+ORD-2026095;CUST-1030;Barbara Garcia;2026-06-04;PRD-101;Wireless Noise-Canceling Headphones;Electronics;5;129.99;649.95;PayPal;Processing;New York;USA
+ORD-2026096;CUST-1007;Sarah Martinez;2026-03-06;PRD-111;Ceramic Non-Stick Skillet;Home & Kitchen;4;45.00;180.00;Credit Card;Completed;Melbourne;Australia
+ORD-2026097;CUST-1037;Jessica Thomas;2026-08-14;PRD-106;Smart Fitness Watch;Electronics;2;199.00;398.00;Credit Card;Processing;Tokyo;Japan
+ORD-2026098;CUST-1062;Patricia Williams;2026-07-25;PRD-108;Adjustable Standing Desk;Furniture;1;389.00;389.00;Bank Transfer;Completed;Chicago;USA
+ORD-2026099;CUST-1020;Betty Jackson;2026-06-05;PRD-102;Ergonomic Office Chair;Furniture;2;249.50;499.00;Credit Card;Cancelled;Paris;France
+ORD-2026100;CUST-1054;Karen Martin;2026-04-26;PRD-113;Thermal Insulated Travel Mug;Home & Kitchen;5;29.99;149.95;Apple Pay;Delivered;Singapore;Singapore
+ORD-2026101;CUST-1057;Elizabeth Jackson;2026-08-08;PRD-105;Organic Cotton Bed Sheets;Home & Kitchen;5;59.99;299.95;Bank Transfer;Completed;Melbourne;Australia
+ORD-2026102;CUST-1013;Anthony Miller;2026-04-19;PRD-105;Organic Cotton Bed Sheets;Home & Kitchen;1;59.99;59.99;PayPal;Shipped;Chicago;USA
+ORD-2026103;CUST-1071;John Garcia;2026-01-02;PRD-107;Electric Pour-Over Kettle;Home & Kitchen;4;64.50;258.00;Bank Transfer;Delivered;Toronto;Canada
+ORD-2026104;CUST-1005;Linda Martinez;2026-05-25;PRD-112;Waterproof Hiking Backpack;Outdoors;4;79.99;319.96;Credit Card;Shipped;Singapore;Singapore
+ORD-2026105;CUST-1034;Betty Jackson;2026-04-12;PRD-107;Electric Pour-Over Kettle;Home & Kitchen;1;64.50;64.50;Bank Transfer;Shipped;Berlin;Germany
+ORD-2026106;CUST-1020;Sandra Rodriguez;2026-03-14;PRD-102;Ergonomic Office Chair;Furniture;1;249.50;249.50;PayPal;Processing;Melbourne;Australia
+ORD-2026107;CUST-1073;Sandra Martinez;2026-08-13;PRD-102;Ergonomic Office Chair;Furniture;4;249.50;998.00;Debit Card;Delivered;Toronto;Canada
+ORD-2026108;CUST-1065;Sarah Thomas;2026-08-13;PRD-102;Ergonomic Office Chair;Furniture;5;249.50;1247.50;Credit Card;Delivered;Munich;Germany
+ORD-2026109;CUST-1042;Karen Rodriguez;2026-01-14;PRD-102;Ergonomic Office Chair;Furniture;2;249.50;499.00;Bank Transfer;Cancelled;New York;USA
+ORD-2026110;CUST-1035;Charles Johnson;2026-03-31;PRD-108;Adjustable Standing Desk;Furniture;5;389.00;1945.00;Apple Pay;Processing;Chicago;USA
+ORD-2026111;CUST-1075;Susan Thomas;2026-02-16;PRD-108;Adjustable Standing Desk;Furniture;3;389.00;1167.00;Apple Pay;Processing;Vancouver;Canada
+ORD-2026112;CUST-1014;Margaret Garcia;2026-06-18;PRD-107;Electric Pour-Over Kettle;Home & Kitchen;4;64.50;258.00;Debit Card;Delivered;Tokyo;Japan
+ORD-2026113;CUST-1071;Mary Anderson;2026-02-15;PRD-106;Smart Fitness Watch;Electronics;3;199.00;597.00;Debit Card;Completed;Paris;France
+ORD-2026114;CUST-1052;Margaret Taylor;2026-01-01;PRD-111;Ceramic Non-Stick Skillet;Home & Kitchen;5;45.00;225.00;Apple Pay;Delivered;New York;USA
+ORD-2026115;CUST-1025;Thomas Lopez;2026-09-13;PRD-111;Ceramic Non-Stick Skillet;Home & Kitchen;4;45.00;180.00;Credit Card;Shipped;Toronto;Canada
+ORD-2026116;CUST-1071;Robert Martinez;2026-08-13;PRD-115;Merino Wool Winter Beanie;Apparel;4;34.00;136.00;Credit Card;Completed;Berlin;Germany
+ORD-2026117;CUST-1078;Betty Davis;2026-03-23;PRD-105;Organic Cotton Bed Sheets;Home & Kitchen;5;59.99;299.95;Credit Card;Cancelled;London;UK
+ORD-2026118;CUST-1012;Linda Brown;2026-08-25;PRD-102;Ergonomic Office Chair;Furniture;2;249.50;499.00;Apple Pay;Processing;Sydney;Australia
+ORD-2026119;CUST-1035;Susan Thomas;2026-08-30;PRD-104;Mechanical Gaming Keyboard;Electronics;4;89.99;359.96;Bank Transfer;Shipped;London;UK
+ORD-2026120;CUST-1025;Sandra Martin;2026-09-18;PRD-112;Waterproof Hiking Backpack;Outdoors;2;79.99;159.98;Credit Card;Processing;Paris;France
+ORD-2026121;CUST-1054;David Taylor;2026-05-17;PRD-114;Bluetooth Portable Speaker;Electronics;1;49.99;49.99;Debit Card;Processing;Tokyo;Japan
+ORD-2026122;CUST-1076;Charles Thomas;2026-03-18;PRD-108;Adjustable Standing Desk;Furniture;5;389.00;1945.00;Apple Pay;Processing;Vancouver;Canada
+ORD-2026123;CUST-1071;Anthony Moore;2026-07-13;PRD-108;Adjustable Standing Desk;Furniture;3;389.00;1167.00;PayPal;Shipped;Melbourne;Australia
+ORD-2026124;CUST-1050;Linda Wilson;2026-01-23;PRD-106;Smart Fitness Watch;Electronics;4;199.00;796.00;Apple Pay;Delivered;Berlin;Germany
+ORD-2026125;CUST-1020;Jessica Johnson;2026-03-06;PRD-109;4K Ultra HD Action Camera;Electronics;5;149.95;749.75;Debit Card;Completed;Tokyo;Japan
+ORD-2026126;CUST-1057;Patricia Taylor;2026-08-22;PRD-101;Wireless Noise-Canceling Headphones;Electronics;2;129.99;259.98;Apple Pay;Shipped;Los Angeles;USA
+ORD-2026127;CUST-1061;Betty Rodriguez;2026-06-23;PRD-110;Running Shoes - Men/Women;Apparel;4;115.00;460.00;Credit Card;Processing;Tokyo;Japan
+ORD-2026128;CUST-1069;Richard Hernandez;2026-09-07;PRD-114;Bluetooth Portable Speaker;Electronics;5;49.99;249.95;Credit Card;Cancelled;Los Angeles;USA
+ORD-2026129;CUST-1031;Daniel Martinez;2026-04-27;PRD-112;Waterproof Hiking Backpack;Outdoors;1;79.99;79.99;Apple Pay;Completed;Paris;France
+ORD-2026130;CUST-1013;Joseph Garcia;2026-06-03;PRD-115;Merino Wool Winter Beanie;Apparel;1;34.00;34.00;Credit Card;Processing;Paris;France
+ORD-2026131;CUST-1008;Elizabeth Lopez;2026-07-11;PRD-107;Electric Pour-Over Kettle;Home & Kitchen;2;64.50;129.00;PayPal;Cancelled;London;UK
+ORD-2026132;CUST-1073;Nancy Garcia;2026-03-29;PRD-103;Stainless Steel Water Bottle;Home & Kitchen;1;24.95;24.95;Bank Transfer;Delivered;Melbourne;Australia
+ORD-2026133;CUST-1031;Jessica Jackson;2026-03-15;PRD-104;Mechanical Gaming Keyboard;Electronics;4;89.99;359.96;Debit Card;Delivered;Toronto;Canada
+ORD-2026134;CUST-1002;Donald Anderson;2026-05-28;PRD-111;Ceramic Non-Stick Skillet;Home & Kitchen;5;45.00;225.00;PayPal;Completed;Manchester;UK
+ORD-2026135;CUST-1045;Charles Martinez;2026-08-06;PRD-112;Waterproof Hiking Backpack;Outdoors;3;79.99;239.97;Apple Pay;Processing;Houston;USA
+ORD-2026136;CUST-1050;Margaret Thomas;2026-02-24;PRD-104;Mechanical Gaming Keyboard;Electronics;4;89.99;359.96;Bank Transfer;Processing;Melbourne;Australia
+ORD-2026137;CUST-1038;Matthew Martinez;2026-01-12;PRD-114;Bluetooth Portable Speaker;Electronics;4;49.99;199.96;Debit Card;Completed;Melbourne;Australia
+ORD-2026138;CUST-1007;Sandra Martin;2026-09-12;PRD-114;Bluetooth Portable Speaker;Electronics;3;49.99;149.97;PayPal;Cancelled;Paris;France
+ORD-2026139;CUST-1046;Linda Miller;2026-05-09;PRD-111;Ceramic Non-Stick Skillet;Home & Kitchen;2;45.00;90.00;Credit Card;Completed;Toronto;Canada
+ORD-2026140;CUST-1057;Mary Jackson;2026-07-06;PRD-112;Waterproof Hiking Backpack;Outdoors;2;79.99;159.98;Credit Card;Processing;Vancouver;Canada
+ORD-2026141;CUST-1054;Jennifer Miller;2026-03-09;PRD-113;Thermal Insulated Travel Mug;Home & Kitchen;5;29.99;149.95;Debit Card;Cancelled;Sydney;Australia
+ORD-2026142;CUST-1035;Mark Garcia;2026-05-12;PRD-115;Merino Wool Winter Beanie;Apparel;4;34.00;136.00;Debit Card;Processing;Paris;France
+ORD-2026143;CUST-1015;Joseph Williams;2026-03-14;PRD-113;Thermal Insulated Travel Mug;Home & Kitchen;2;29.99;59.98;Apple Pay;Cancelled;Vancouver;Canada
+ORD-2026144;CUST-1012;Betty Gonzalez;2026-01-08;PRD-105;Organic Cotton Bed Sheets;Home & Kitchen;5;59.99;299.95;Credit Card;Delivered;Vancouver;Canada
+ORD-2026145;CUST-1034;Charles Gonzalez;2026-07-10;PRD-102;Ergonomic Office Chair;Furniture;2;249.50;499.00;Apple Pay;Completed;Melbourne;Australia
+ORD-2026146;CUST-1072;David Martin;2026-04-24;PRD-111;Ceramic Non-Stick Skillet;Home & Kitchen;1;45.00;45.00;Apple Pay;Processing;Berlin;Germany
+ORD-2026147;CUST-1053;Patricia Jones;2026-01-24;PRD-101;Wireless Noise-Canceling Headphones;Electronics;3;129.99;389.97;Apple Pay;Completed;Los Angeles;USA
+ORD-2026148;CUST-1031;Donald Moore;2026-03-11;PRD-107;Electric Pour-Over Kettle;Home & Kitchen;4;64.50;258.00;Debit Card;Cancelled;London;UK
+ORD-2026149;CUST-1076;Lisa Jones;2026-08-01;PRD-111;Ceramic Non-Stick Skillet;Home & Kitchen;1;45.00;45.00;Apple Pay;Cancelled;London;UK
+ORD-2026150;CUST-1036;Mary Lopez;2026-04-22;PRD-108;Adjustable Standing Desk;Furniture;4;389.00;1556.00;PayPal;Processing;Los Angeles;USA

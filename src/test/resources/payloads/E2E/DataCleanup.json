@@ -1,0 +1,34 @@
+{
+  "comment": "delete automation record",
+  "listLimit": 1000,
+  "portfolioTitlePrefixes": [
+    "Automation Report Portfolio",
+    "Automation Public Portfolio",
+    "Automation Portfolio Edited",
+    "Automation Portfolio_",
+    "AutomationPortfolio",
+    "Updated Existing Product Portfolio"
+  ],
+  "productTitlePrefixes": [
+    "AutomationE2EProduct",
+    "Automation Product_",
+    "Automation Public Product",
+    "Automation Private Release Product",
+    "Automation Private Release Membership Product",
+    "Automation Public Custom Fields Product",
+    "Automation Private Define Design Product",
+    "Automation Private Define Product",
+    "Automation Private Design Product",
+    "Automation Private Dependency Product",
+    "Automation Private Develop Design Product",
+    "Automation Private Phase Update Product",
+    "Automation Mandatory Validation Product",
+    "Automation Private Team Allocation Product",
+    "Middle East Customer Service Product",
+    "Middle East Customer Service Product Dependency",
+    "Automation Private Product Maturity Assessment",
+    "Automation Private Product Team Maturity Assessment",
+    "Automation Private Product Team Sprint Maturity Assessment",
+    "Customer Experience Design Product"
+  ]
+}

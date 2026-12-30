@@ -1,0 +1,23 @@
+[
+  {
+    "defaultId": "DEF-00001",
+    "accountId": "ACC-00018",
+    "defaultAmount": 362304,
+    "defaultDate": "2025-12-12",
+    "status": "Active"
+  },
+  {
+    "defaultId": "DEF-00002",
+    "accountId": "ACC-00007",
+    "defaultAmount": 389899,
+    "defaultDate": "2021-10-08",
+    "status": "Disputed"
+  },
+  {
+    "defaultId": "DEF-00003",
+    "accountId": "ACC-00003",
+    "defaultAmount": 268843,
+    "defaultDate": "2022-04-11",
+    "status": "Disputed"
+  }
+]

@@ -1,0 +1,13 @@
+# core.autocrlf=true rewrites line endings on checkout, which corrupts a
+# binary file. These must be passed through byte for byte.
+*.pdf   binary
+*.xlsx  binary
+*.xls   binary
+*.docx  binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+
+# Test data compared byte for byte, or parsed by tools that dislike CRLF.
+*.jsonld  -text
+*.json    -text

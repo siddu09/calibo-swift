@@ -1,0 +1,422 @@
+{
+  "@context": {
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "ann": "https://calibo.com/ontology/annotations/",
+    "rel": "https://calibo.com/ontology/relations/",
+    "ann:semanticRole": "ann:semanticRole",
+    "ann:primaryDomain": "ann:primaryDomain",
+    "ann:owner": "ann:owner",
+    "ann:sourceSystem": "ann:sourceSystem",
+    "ann:sourceCode": "ann:sourceCode",
+    "ann:sourceVersion": "ann:sourceVersion"
+  },
+  "@graph": [
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Patient",
+      "@type": "owl:Class",
+      "rdfs:label": "Patient",
+      "rdfs:comment": "An individual receiving medical care or treatment from a healthcare provider",
+      "ann:semanticRole": "Core",
+      "ann:primaryDomain": "HealthCare",
+      "ann:owner": "Healthcare Semantic",
+      "ann:sourceSystem": "HL7-FHIR",
+      "ann:sourceCode": "Patient",
+      "ann:sourceVersion": "R4",
+      "ann:classificationConfidence": 1,
+      "ann:classificationEvidence": {
+        "domainScores": {
+          "RetailCPG": 0,
+          "Finance": 0,
+          "LifeSciences": 1,
+          "Manufacturing": 0,
+          "Automotive": 0
+        }
+      },
+      "ann:needsHITL": false,
+      "rel:refersTo": [
+        { "@id": "https://calibo.com/ontology/healthcare/Appointment" },
+        { "@id": "https://calibo.com/ontology/healthcare/MedicalRecord" },
+        { "@id": "https://calibo.com/ontology/healthcare/Allergy" }
+      ]
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Physician",
+      "@type": "owl:Class",
+      "rdfs:label": "Physician",
+      "rdfs:comment": "A licensed medical professional qualified to diagnose and treat patients",
+      "ann:semanticRole": "Core",
+      "ann:primaryDomain": "HealthCare",
+      "ann:owner": "Healthcare Semantic",
+      "ann:sourceSystem": "HL7-FHIR",
+      "ann:sourceCode": "Practitioner",
+      "ann:sourceVersion": "R4",
+      "ann:classificationConfidence": 1,
+      "ann:classificationEvidence": {
+        "domainScores": {
+          "RetailCPG": 0,
+          "Finance": 0,
+          "LifeSciences": 1,
+          "Manufacturing": 0,
+          "Automotive": 0
+        }
+      },
+      "ann:needsHITL": false,
+      "rel:classifies": { "@id": "https://calibo.com/ontology/healthcare/Patient" },
+      "rel:refersTo": [
+        { "@id": "https://calibo.com/ontology/healthcare/Department" },
+        { "@id": "https://calibo.com/ontology/healthcare/Prescription" }
+      ]
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Hospital",
+      "@type": "owl:Class",
+      "rdfs:label": "Hospital",
+      "rdfs:comment": "A healthcare facility providing inpatient and outpatient medical services",
+      "ann:semanticRole": "Core",
+      "ann:primaryDomain": "HealthCare",
+      "ann:owner": "Healthcare Semantic",
+      "ann:sourceSystem": "HL7-FHIR",
+      "ann:sourceCode": "Organization",
+      "ann:sourceVersion": "R4",
+      "ann:classificationConfidence": 1,
+      "ann:classificationEvidence": {
+        "domainScores": {
+          "RetailCPG": 0,
+          "Finance": 0,
+          "LifeSciences": 1,
+          "Manufacturing": 0,
+          "Automotive": 0
+        }
+      },
+      "ann:needsHITL": false,
+      "rel:refersTo": [
+        { "@id": "https://calibo.com/ontology/healthcare/Department" },
+        { "@id": "https://calibo.com/ontology/healthcare/Physician" }
+      ]
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Appointment",
+      "@type": "owl:Class",
+      "rdfs:label": "Appointment",
+      "rdfs:comment": "A scheduled encounter between a patient and a healthcare provider",
+      "ann:semanticRole": "Core",
+      "ann:primaryDomain": "HealthCare",
+      "ann:owner": "Healthcare Semantic",
+      "ann:sourceSystem": "HL7-FHIR",
+      "ann:sourceCode": "Appointment",
+      "ann:sourceVersion": "R4",
+      "ann:classificationConfidence": 1,
+      "ann:classificationEvidence": {
+        "domainScores": {
+          "RetailCPG": 0,
+          "Finance": 0,
+          "LifeSciences": 1,
+          "Manufacturing": 0,
+          "Automotive": 0
+        }
+      },
+      "ann:needsHITL": false,
+      "rel:refersTo": [
+        { "@id": "https://calibo.com/ontology/healthcare/Patient" },
+        { "@id": "https://calibo.com/ontology/healthcare/Physician" }
+      ]
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Diagnosis",
+      "@type": "owl:Class",
+      "rdfs:label": "Diagnosis",
+      "rdfs:comment": "The identification of a medical condition based on symptoms and clinical examination",
+      "ann:semanticRole": "Core",
+      "ann:primaryDomain": "HealthCare",
+      "ann:owner": "Healthcare Semantic",
+      "ann:sourceSystem": "HL7-FHIR",
+      "ann:sourceCode": "Condition",
+      "ann:sourceVersion": "R4",
+      "ann:classificationConfidence": 1,
+      "ann:classificationEvidence": {
+        "domainScores": {
+          "RetailCPG": 0,
+          "Finance": 0,
+          "LifeSciences": 1,
+          "Manufacturing": 0,
+          "Automotive": 0
+        }
+      },
+      "ann:needsHITL": false,
+      "rel:classifies": { "@id": "https://calibo.com/ontology/healthcare/Patient" },
+      "rel:refersTo": [
+        { "@id": "https://calibo.com/ontology/healthcare/Prescription" },
+        { "@id": "https://calibo.com/ontology/healthcare/Treatment" }
+      ]
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/MedicalRecord",
+      "@type": "owl:Class",
+      "rdfs:label": "MedicalRecord",
+      "rdfs:comment": "A comprehensive document of a patient's medical history, diagnoses and treatments",
+      "ann:semanticRole": "Reference",
+      "ann:primaryDomain": "HealthCare",
+      "ann:owner": "Healthcare Semantic",
+      "ann:sourceSystem": "HL7-FHIR",
+      "ann:sourceCode": "DocumentReference",
+      "ann:sourceVersion": "R4",
+      "ann:classificationConfidence": 0.95,
+      "ann:classificationEvidence": {
+        "domainScores": {
+          "RetailCPG": 0,
+          "Finance": 0,
+          "LifeSciences": 0.95,
+          "Manufacturing": 0,
+          "Automotive": 0
+        }
+      },
+      "ann:needsHITL": false,
+      "rel:refersTo": [
+        { "@id": "https://calibo.com/ontology/healthcare/Diagnosis" },
+        { "@id": "https://calibo.com/ontology/healthcare/LabTest" },
+        { "@id": "https://calibo.com/ontology/healthcare/VitalSign" }
+      ]
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Prescription",
+      "@type": "owl:Class",
+      "rdfs:label": "Prescription",
+      "rdfs:comment": "A physician's order for medication to be dispensed to a patient",
+      "ann:semanticRole": "Reference",
+      "ann:primaryDomain": "HealthCare",
+      "ann:owner": "Healthcare Semantic",
+      "ann:sourceSystem": "HL7-FHIR",
+      "ann:sourceCode": "MedicationRequest",
+      "ann:sourceVersion": "R4",
+      "ann:classificationConfidence": 1,
+      "ann:classificationEvidence": {
+        "domainScores": {
+          "RetailCPG": 0,
+          "Finance": 0,
+          "LifeSciences": 1,
+          "Manufacturing": 0,
+          "Automotive": 0
+        }
+      },
+      "ann:needsHITL": false,
+      "rel:classifies": { "@id": "https://calibo.com/ontology/healthcare/Medication" },
+      "rel:refersTo": [
+        { "@id": "https://calibo.com/ontology/healthcare/Patient" },
+        { "@id": "https://calibo.com/ontology/healthcare/Physician" }
+      ]
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Medication",
+      "@type": "owl:Class",
+      "rdfs:label": "Medication",
+      "rdfs:comment": "A pharmaceutical substance used to prevent, treat or cure a medical condition",
+      "ann:semanticRole": "Reference",
+      "ann:primaryDomain": "HealthCare",
+      "ann:owner": "Healthcare Semantic",
+      "ann:sourceSystem": "HL7-FHIR",
+      "ann:sourceCode": "Medication",
+      "ann:sourceVersion": "R4",
+      "ann:classificationConfidence": 1,
+      "ann:classificationEvidence": {
+        "domainScores": {
+          "RetailCPG": 0.1,
+          "Finance": 0,
+          "LifeSciences": 1,
+          "Manufacturing": 0,
+          "Automotive": 0
+        }
+      },
+      "ann:needsHITL": false,
+      "rel:refersTo": [
+        { "@id": "https://calibo.com/ontology/healthcare/Prescription" }
+      ]
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Treatment",
+      "@type": "owl:Class",
+      "rdfs:label": "Treatment",
+      "rdfs:comment": "A medical procedure or intervention administered to manage or cure a patient's condition",
+      "ann:semanticRole": "Reference",
+      "ann:primaryDomain": "HealthCare",
+      "ann:owner": "Healthcare Semantic",
+      "ann:sourceSystem": "HL7-FHIR",
+      "ann:sourceCode": "Procedure",
+      "ann:sourceVersion": "R4",
+      "ann:classificationConfidence": 1,
+      "ann:classificationEvidence": {
+        "domainScores": {
+          "RetailCPG": 0,
+          "Finance": 0,
+          "LifeSciences": 1,
+          "Manufacturing": 0,
+          "Automotive": 0
+        }
+      },
+      "ann:needsHITL": false,
+      "rel:refersTo": [
+        { "@id": "https://calibo.com/ontology/healthcare/Patient" },
+        { "@id": "https://calibo.com/ontology/healthcare/InsuranceClaim" }
+      ]
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/LabTest",
+      "@type": "owl:Class",
+      "rdfs:label": "LabTest",
+      "rdfs:comment": "A diagnostic procedure performed on biological specimens to obtain clinical information",
+      "ann:semanticRole": "Reference",
+      "ann:primaryDomain": "HealthCare",
+      "ann:owner": "Healthcare Semantic",
+      "ann:sourceSystem": "HL7-FHIR",
+      "ann:sourceCode": "ServiceRequest",
+      "ann:sourceVersion": "R4",
+      "ann:classificationConfidence": 0.95,
+      "ann:classificationEvidence": {
+        "domainScores": {
+          "RetailCPG": 0,
+          "Finance": 0,
+          "LifeSciences": 0.95,
+          "Manufacturing": 0,
+          "Automotive": 0
+        }
+      },
+      "ann:needsHITL": false,
+      "rel:classifies": { "@id": "https://calibo.com/ontology/healthcare/Patient" },
+      "rel:refersTo": [
+        { "@id": "https://calibo.com/ontology/healthcare/LabResult" }
+      ]
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/LabResult",
+      "@type": "owl:Class",
+      "rdfs:label": "LabResult",
+      "rdfs:comment": "The outcome of a laboratory test performed on a patient's specimen",
+      "ann:semanticRole": "Reference",
+      "ann:primaryDomain": "HealthCare",
+      "ann:owner": "Healthcare Semantic",
+      "ann:sourceSystem": "HL7-FHIR",
+      "ann:sourceCode": "Observation",
+      "ann:sourceVersion": "R4",
+      "ann:classificationConfidence": 0.95,
+      "ann:classificationEvidence": {
+        "domainScores": {
+          "RetailCPG": 0,
+          "Finance": 0,
+          "LifeSciences": 0.95,
+          "Manufacturing": 0,
+          "Automotive": 0
+        }
+      },
+      "ann:needsHITL": false,
+      "rel:refersTo": [
+        { "@id": "https://calibo.com/ontology/healthcare/Diagnosis" }
+      ]
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/InsuranceClaim",
+      "@type": "owl:Class",
+      "rdfs:label": "InsuranceClaim",
+      "rdfs:comment": "A formal request to an insurance provider for reimbursement of medical expenses",
+      "ann:semanticRole": "Reference",
+      "ann:primaryDomain": "HealthCare",
+      "ann:owner": "Healthcare Semantic",
+      "ann:sourceSystem": "HL7-FHIR",
+      "ann:sourceCode": "Claim",
+      "ann:sourceVersion": "R4",
+      "ann:classificationConfidence": 0.85,
+      "ann:classificationEvidence": {
+        "domainScores": {
+          "RetailCPG": 0,
+          "Finance": 0.3,
+          "LifeSciences": 0.85,
+          "Manufacturing": 0,
+          "Automotive": 0
+        }
+      },
+      "ann:needsHITL": false,
+      "rel:refersTo": [
+        { "@id": "https://calibo.com/ontology/healthcare/Patient" },
+        { "@id": "https://calibo.com/ontology/healthcare/Treatment" }
+      ]
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Department",
+      "@type": "owl:Class",
+      "rdfs:label": "Department",
+      "rdfs:comment": "A specialized unit within a hospital responsible for a specific area of medical care",
+      "ann:semanticRole": "Reference",
+      "ann:primaryDomain": "HealthCare",
+      "ann:owner": "Healthcare Semantic",
+      "ann:sourceSystem": "HL7-FHIR",
+      "ann:sourceCode": "OrganizationAffiliation",
+      "ann:sourceVersion": "R4",
+      "ann:classificationConfidence": 0.9,
+      "ann:classificationEvidence": {
+        "domainScores": {
+          "RetailCPG": 0,
+          "Finance": 0,
+          "LifeSciences": 0.9,
+          "Manufacturing": 0.1,
+          "Automotive": 0
+        }
+      },
+      "ann:needsHITL": false,
+      "rel:classifies": { "@id": "https://calibo.com/ontology/healthcare/Physician" },
+      "rel:refersTo": [
+        { "@id": "https://calibo.com/ontology/healthcare/Hospital" }
+      ]
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/VitalSign",
+      "@type": "owl:Class",
+      "rdfs:label": "VitalSign",
+      "rdfs:comment": "A key physiological measurement indicating a patient's basic body functions",
+      "ann:semanticRole": "Reference",
+      "ann:primaryDomain": "HealthCare",
+      "ann:owner": "Healthcare Semantic",
+      "ann:sourceSystem": "HL7-FHIR",
+      "ann:sourceCode": "Observation",
+      "ann:sourceVersion": "R4",
+      "ann:classificationConfidence": 1,
+      "ann:classificationEvidence": {
+        "domainScores": {
+          "RetailCPG": 0,
+          "Finance": 0,
+          "LifeSciences": 1,
+          "Manufacturing": 0,
+          "Automotive": 0
+        }
+      },
+      "ann:needsHITL": false,
+      "rel:classifies": { "@id": "https://calibo.com/ontology/healthcare/Patient" }
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Allergy",
+      "@type": "owl:Class",
+      "rdfs:label": "Allergy",
+      "rdfs:comment": "An adverse immune response to a substance recorded in a patient's medical profile",
+      "ann:semanticRole": "Reference",
+      "ann:primaryDomain": "HealthCare",
+      "ann:owner": "Healthcare Semantic",
+      "ann:sourceSystem": "HL7-FHIR",
+      "ann:sourceCode": "AllergyIntolerance",
+      "ann:sourceVersion": "R4",
+      "ann:classificationConfidence": 1,
+      "ann:classificationEvidence": {
+        "domainScores": {
+          "RetailCPG": 0,
+          "Finance": 0,
+          "LifeSciences": 1,
+          "Manufacturing": 0,
+          "Automotive": 0
+        }
+      },
+      "ann:needsHITL": false,
+      "rel:classifies": { "@id": "https://calibo.com/ontology/healthcare/Patient" },
+      "rel:refersTo": [
+        { "@id": "https://calibo.com/ontology/healthcare/Medication" }
+      ]
+    }
+  ]
+}

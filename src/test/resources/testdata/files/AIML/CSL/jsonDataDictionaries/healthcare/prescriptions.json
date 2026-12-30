@@ -1,0 +1,137 @@
+[
+  {
+    "prescriptionId": "RX-00001",
+    "appointmentId": "APT-00017",
+    "medication": "Ibuprofen",
+    "dosage": "1000mg",
+    "frequency": "Three times daily",
+    "duration": "20 days",
+    "dateIssued": "2026-08-31"
+  },
+  {
+    "prescriptionId": "RX-00002",
+    "appointmentId": "APT-00018",
+    "medication": "Lisinopril",
+    "dosage": "500mg",
+    "frequency": "Once daily",
+    "duration": "17 days",
+    "dateIssued": "2026-08-31"
+  },
+  {
+    "prescriptionId": "RX-00003",
+    "appointmentId": "APT-00007",
+    "medication": "Ibuprofen",
+    "dosage": "1000mg",
+    "frequency": "Three times daily",
+    "duration": "30 days",
+    "dateIssued": "2026-08-31"
+  },
+  {
+    "prescriptionId": "RX-00004",
+    "appointmentId": "APT-00005",
+    "medication": "Metformin",
+    "dosage": "1000mg",
+    "frequency": "As needed",
+    "duration": "23 days",
+    "dateIssued": "2026-08-31"
+  },
+  {
+    "prescriptionId": "RX-00005",
+    "appointmentId": "APT-00015",
+    "medication": "Lisinopril",
+    "dosage": "1000mg",
+    "frequency": "As needed",
+    "duration": "11 days",
+    "dateIssued": "2026-08-31"
+  },
+  {
+    "prescriptionId": "RX-00006",
+    "appointmentId": "APT-00010",
+    "medication": "Aspirin",
+    "dosage": "250mg",
+    "frequency": "Twice daily",
+    "duration": "10 days",
+    "dateIssued": "2026-08-31"
+  },
+  {
+    "prescriptionId": "RX-00007",
+    "appointmentId": "APT-00005",
+    "medication": "Aspirin",
+    "dosage": "1000mg",
+    "frequency": "Twice daily",
+    "duration": "6 days",
+    "dateIssued": "2026-08-31"
+  },
+  {
+    "prescriptionId": "RX-00008",
+    "appointmentId": "APT-00017",
+    "medication": "Ibuprofen",
+    "dosage": "250mg",
+    "frequency": "Three times daily",
+    "duration": "10 days",
+    "dateIssued": "2026-08-31"
+  },
+  {
+    "prescriptionId": "RX-00009",
+    "appointmentId": "APT-00010",
+    "medication": "Lisinopril",
+    "dosage": "1000mg",
+    "frequency": "Once daily",
+    "duration": "20 days",
+    "dateIssued": "2026-08-31"
+  },
+  {
+    "prescriptionId": "RX-00010",
+    "appointmentId": "APT-00014",
+    "medication": "Atorvastatin",
+    "dosage": "500mg",
+    "frequency": "Once daily",
+    "duration": "20 days",
+    "dateIssued": "2026-08-31"
+  },
+  {
+    "prescriptionId": "RX-00011",
+    "appointmentId": "APT-00015",
+    "medication": "Atorvastatin",
+    "dosage": "1000mg",
+    "frequency": "Twice daily",
+    "duration": "11 days",
+    "dateIssued": "2026-08-31"
+  },
+  {
+    "prescriptionId": "RX-00012",
+    "appointmentId": "APT-00006",
+    "medication": "Lisinopril",
+    "dosage": "250mg",
+    "frequency": "Once daily",
+    "duration": "25 days",
+    "dateIssued": "2026-08-31"
+  },
+  {
+    "prescriptionId": "RX-00013",
+    "appointmentId": "APT-00020",
+    "medication": "Atorvastatin",
+    "dosage": "500mg",
+    "frequency": "As needed",
+    "duration": "28 days",
+    "dateIssued": "2026-08-31"
+  },
+  {
+    "prescriptionId": "RX-00014",
+    "appointmentId": "APT-00013",
+    "medication": "Ibuprofen",
+    "dosage": "1000mg",
+    "frequency": "Once daily",
+    "duration": "14 days",
+    "dateIssued": "2026-08-31"
+  },
+  {
+    "prescriptionId": "RX-00015",
+    "appointmentId": "APT-00017",
+    "medication": "Metformin",
+    "dosage": "1000mg",
+    "frequency": "As needed",
+    "duration": "26 days",
+    "dateIssued": "2026-08-31"
+  }
+]

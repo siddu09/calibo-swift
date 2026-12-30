@@ -1,0 +1,5 @@
+id;age;status;score;system_flag;experience_years;salary;role;access_tier;email;username
+209;60;ACTIVE;87.3;VERIFIED;30;140000;ENG;ADMIN;nina.s@company.com;nsmith
+210;30;ACTIVE;79.5;OK;4;62000;DES;USER;oscar.b@company.com;obrown
+211;41;ACTIVE;96.1;ACTIVE_USER;14;105000;MGR;OPERATOR;priya.n@company.com;pnair
+212;23;ACTIVE;80.0;NEW;1;38000;HR;STANDARD;quinn.d@company.com;qdavis

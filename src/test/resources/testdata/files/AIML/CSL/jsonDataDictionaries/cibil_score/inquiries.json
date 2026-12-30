@@ -1,0 +1,82 @@
+[
+  {
+    "inquiryId": "INQ-00001",
+    "consumerId": "CONS-04008",
+    "inquiryType": "Soft",
+    "inquiryDate": "2026-08-30",
+    "inquiringEntity": "NBFC",
+    "purpose": "Credit Card"
+  },
+  {
+    "inquiryId": "INQ-00002",
+    "consumerId": "CONS-09557",
+    "inquiryType": "Hard",
+    "inquiryDate": "2026-08-19",
+    "inquiringEntity": "Bank",
+    "purpose": "Credit Card"
+  },
+  {
+    "inquiryId": "INQ-00003",
+    "consumerId": "CONS-09258",
+    "inquiryType": "Hard",
+    "inquiryDate": "2026-08-18",
+    "inquiringEntity": "Fintech",
+    "purpose": "Loan Application"
+  },
+  {
+    "inquiryId": "INQ-00004",
+    "consumerId": "CONS-05987",
+    "inquiryType": "Hard",
+    "inquiryDate": "2026-08-04",
+    "inquiringEntity": "NBFC",
+    "purpose": "Pre-approval"
+  },
+  {
+    "inquiryId": "INQ-00005",
+    "consumerId": "CONS-09243",
+    "inquiryType": "Soft",
+    "inquiryDate": "2026-08-16",
+    "inquiringEntity": "Fintech",
+    "purpose": "Loan Application"
+  },
+  {
+    "inquiryId": "INQ-00006",
+    "consumerId": "CONS-00974",
+    "inquiryType": "Soft",
+    "inquiryDate": "2026-08-01",
+    "inquiringEntity": "Bank",
+    "purpose": "Credit Card"
+  },
+  {
+    "inquiryId": "INQ-00007",
+    "consumerId": "CONS-01946",
+    "inquiryType": "Soft",
+    "inquiryDate": "2026-08-01",
+    "inquiringEntity": "Fintech",
+    "purpose": "Pre-approval"
+  },
+  {
+    "inquiryId": "INQ-00008",
+    "consumerId": "CONS-00650",
+    "inquiryType": "Hard",
+    "inquiryDate": "2026-08-09",
+    "inquiringEntity": "Bank",
+    "purpose": "Credit Card"
+  },
+  {
+    "inquiryId": "INQ-00009",
+    "consumerId": "CONS-04583",
+    "inquiryType": "Soft",
+    "inquiryDate": "2026-08-13",
+    "inquiringEntity": "Fintech",
+    "purpose": "Credit Card"
+  },
+  {
+    "inquiryId": "INQ-00010",
+    "consumerId": "CONS-01410",
+    "inquiryType": "Soft",
+    "inquiryDate": "2026-08-20",
+    "inquiringEntity": "Fintech",
+    "purpose": "Credit Card"
+  }
+]

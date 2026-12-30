@@ -1,0 +1,19 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Data cleanup suite: deletes automation-created products, then portfolios (see DataCleanup.json for the prefixes).
+     Run on its own, never together with other API tests.
+     Dry run (nothing deleted): add -Dcleanup.dryRun=true -->
+<suite name="API Data Cleanup Suite">
+    <parameter name="category" value="api"/>
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="listeners.AllureListener"/>
+        <listener class-name="listeners.FailureAnalyticsListener"/>
+        <listener class-name="listeners.SuiteListener"/>
+        <listener class-name="listeners.TestListener"/>
+    </listeners>
+    <test name="Data Cleanup">
+        <classes>
+            <class name="tests.api.PRO.CleanupApiTests"/>
+        </classes>
+    </test>
+</suite>

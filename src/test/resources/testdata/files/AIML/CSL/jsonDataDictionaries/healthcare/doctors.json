@@ -1,0 +1,32 @@
+[
+  {
+    "doctorId": "DOC-0001",
+    "name": "Dr. Aa",
+    "specialization": "Cardiology",
+    "license": "LIC-496361"
+  },
+  {
+    "doctorId": "DOC-0002",
+    "name": "Dr. Bb",
+    "specialization": "Orthopedics",
+    "license": "LIC-894629"
+  },
+  {
+    "doctorId": "DOC-0003",
+    "name": "Dr. Cc",
+    "specialization": "Neurology",
+    "license": "LIC-597297"
+  },
+  {
+    "doctorId": "DOC-0004",
+    "name": "Dr. Dd",
+    "specialization": "Orthopedics",
+    "license": "LIC-148833"
+  },
+  {
+    "doctorId": "DOC-0005",
+    "name": "Dr. Ee",
+    "specialization": "General",
+    "license": "LIC-747504"
+  }
+]

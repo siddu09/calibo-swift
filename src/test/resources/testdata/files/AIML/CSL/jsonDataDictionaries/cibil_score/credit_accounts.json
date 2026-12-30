@@ -1,0 +1,222 @@
+[
+  {
+    "accountId": "ACC-00001",
+    "consumerId": "CONS-08267",
+    "accountType": "Credit Card",
+    "creditorName": "Bank A",
+    "accountStatus": "Closed",
+    "creditLimit": 100000,
+    "currentBalance": 66373,
+    "openDate": "2019-10-02",
+    "lastPaymentDate": "2026-08-18"
+  },
+  {
+    "accountId": "ACC-00002",
+    "consumerId": "CONS-02300",
+    "accountType": "Loan",
+    "creditorName": "Bank B",
+    "accountStatus": "Closed",
+    "creditLimit": 250000,
+    "currentBalance": 384170,
+    "openDate": "2021-06-29",
+    "lastPaymentDate": "2026-08-09"
+  },
+  {
+    "accountId": "ACC-00003",
+    "consumerId": "CONS-07399",
+    "accountType": "Auto Loan",
+    "creditorName": "Bank C",
+    "accountStatus": "Open",
+    "creditLimit": 100000,
+    "currentBalance": 90793,
+    "openDate": "2021-06-10",
+    "lastPaymentDate": "2026-08-18"
+  },
+  {
+    "accountId": "ACC-00004",
+    "consumerId": "CONS-07332",
+    "accountType": "Loan",
+    "creditorName": "Bank D",
+    "accountStatus": "Delinquent",
+    "creditLimit": 100000,
+    "currentBalance": 75508,
+    "openDate": "2025-05-15",
+    "lastPaymentDate": "2026-08-28"
+  },
+  {
+    "accountId": "ACC-00005",
+    "consumerId": "CONS-00540",
+    "accountType": "Auto Loan",
+    "creditorName": "Bank E",
+    "accountStatus": "Delinquent",
+    "creditLimit": 1000000,
+    "currentBalance": 477528,
+    "openDate": "2024-05-18",
+    "lastPaymentDate": "2026-08-09"
+  },
+  {
+    "accountId": "ACC-00006",
+    "consumerId": "CONS-06733",
+    "accountType": "Personal Loan",
+    "creditorName": "Bank F",
+    "accountStatus": "Open",
+    "creditLimit": 500000,
+    "currentBalance": 439249,
+    "openDate": "2023-07-28",
+    "lastPaymentDate": "2026-08-11"
+  },
+  {
+    "accountId": "ACC-00007",
+    "consumerId": "CONS-04237",
+    "accountType": "Mortgage",
+    "creditorName": "Bank G",
+    "accountStatus": "Open",
+    "creditLimit": 50000,
+    "currentBalance": 243290,
+    "openDate": "2021-04-25",
+    "lastPaymentDate": "2026-08-07"
+  },
+  {
+    "accountId": "ACC-00008",
+    "consumerId": "CONS-03301",
+    "accountType": "Auto Loan",
+    "creditorName": "Bank H",
+    "accountStatus": "Delinquent",
+    "creditLimit": 250000,
+    "currentBalance": 489870,
+    "openDate": "2020-11-02",
+    "lastPaymentDate": "2026-08-29"
+  },
+  {
+    "accountId": "ACC-00009",
+    "consumerId": "CONS-09742",
+    "accountType": "Credit Card",
+    "creditorName": "Bank I",
+    "accountStatus": "Open",
+    "creditLimit": 100000,
+    "currentBalance": 297338,
+    "openDate": "2018-11-14",
+    "lastPaymentDate": "2026-08-16"
+  },
+  {
+    "accountId": "ACC-00010",
+    "consumerId": "CONS-08220",
+    "accountType": "Loan",
+    "creditorName": "Bank J",
+    "accountStatus": "Delinquent",
+    "creditLimit": 100000,
+    "currentBalance": 195049,
+    "openDate": "2025-05-29",
+    "lastPaymentDate": "2026-08-02"
+  },
+  {
+    "accountId": "ACC-00011",
+    "consumerId": "CONS-02719",
+    "accountType": "Mortgage",
+    "creditorName": "Bank K",
+    "accountStatus": "Delinquent",
+    "creditLimit": 500000,
+    "currentBalance": 382920,
+    "openDate": "2024-01-03",
+    "lastPaymentDate": "2026-08-04"
+  },
+  {
+    "accountId": "ACC-00012",
+    "consumerId": "CONS-01668",
+    "accountType": "Mortgage",
+    "creditorName": "Bank L",
+    "accountStatus": "Delinquent",
+    "creditLimit": 500000,
+    "currentBalance": 377605,
+    "openDate": "2025-06-13",
+    "lastPaymentDate": "2026-08-23"
+  },
+  {
+    "accountId": "ACC-00013",
+    "consumerId": "CONS-03206",
+    "accountType": "Personal Loan",
+    "creditorName": "Bank M",
+    "accountStatus": "Delinquent",
+    "creditLimit": 250000,
+    "currentBalance": 394654,
+    "openDate": "2017-12-03",
+    "lastPaymentDate": "2026-08-14"
+  },
+  {
+    "accountId": "ACC-00014",
+    "consumerId": "CONS-06973",
+    "accountType": "Mortgage",
+    "creditorName": "Bank N",
+    "accountStatus": "Delinquent",
+    "creditLimit": 1000000,
+    "currentBalance": 51656,
+    "openDate": "2016-09-12",
+    "lastPaymentDate": "2026-08-04"
+  },
+  {
+    "accountId": "ACC-00015",
+    "consumerId": "CONS-05678",
+    "accountType": "Loan",
+    "creditorName": "Bank O",
+    "accountStatus": "Closed",
+    "creditLimit": 1000000,
+    "currentBalance": 179418,
+    "openDate": "2021-06-27",
+    "lastPaymentDate": "2026-08-23"
+  },
+  {
+    "accountId": "ACC-00016",
+    "consumerId": "CONS-04720",
+    "accountType": "Credit Card",
+    "creditorName": "Bank P",
+    "accountStatus": "Delinquent",
+    "creditLimit": 250000,
+    "currentBalance": 384765,
+    "openDate": "2022-10-22",
+    "lastPaymentDate": "2026-08-18"
+  },
+  {
+    "accountId": "ACC-00017",
+    "consumerId": "CONS-02502",
+    "accountType": "Personal Loan",
+    "creditorName": "Bank Q",
+    "accountStatus": "Delinquent",
+    "creditLimit": 250000,
+    "currentBalance": 368583,
+    "openDate": "2025-06-24",
+    "lastPaymentDate": "2026-08-16"
+  },
+  {
+    "accountId": "ACC-00018",
+    "consumerId": "CONS-00443",
+    "accountType": "Mortgage",
+    "creditorName": "Bank R",
+    "accountStatus": "Closed",
+    "creditLimit": 50000,
+    "currentBalance": 54190,
+    "openDate": "2018-12-22",
+    "lastPaymentDate": "2026-08-14"
+  },
+  {
+    "accountId": "ACC-00019",
+    "consumerId": "CONS-02856",
+    "accountType": "Credit Card",
+    "creditorName": "Bank S",
+    "accountStatus": "Closed",
+    "creditLimit": 100000,
+    "currentBalance": 333359,
+    "openDate": "2019-05-27",
+    "lastPaymentDate": "2026-08-29"
+  },
+  {
+    "accountId": "ACC-00020",
+    "consumerId": "CONS-09263",
+    "accountType": "Credit Card",
+    "creditorName": "Bank T",
+    "accountStatus": "Open",
+    "creditLimit": 500000,
+    "currentBalance": 1784,
+    "openDate": "2018-10-13",
+    "lastPaymentDate": "2026-08-14"
+  }
+]

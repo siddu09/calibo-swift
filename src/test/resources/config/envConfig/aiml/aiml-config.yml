@@ -1,0 +1,80 @@
+# AIML
+# Environment-based URLs and settings
+
+environments:
+  # TODO: confirm UAT base URL and tenant name before running UAT tests.
+  # Set -Denvironment=uat -Dtenant=UAT when invoking the suite against UAT.
+  uat:
+    baseUrl: "https://accelerate-uat.calibo.com"
+    loginTargetUrl: "https://accelerate-uat.calibo.com/login"
+    postLoginUrl: "https://accelerate-uat.calibo.com/landing-page"
+    csl_dataInjectionUrl: "https://accelerate-uat.calibo.com/semantic-layer/data-integration"
+    csl_ontologyManagementUrl: "https://accelerate-uat.calibo.com/semantic-layer/ontology-management"
+    featureName: "RAG Automation Feature"
+    tenant: "UAT_ Tenant280673"
+    # Neo4j for UAT - supply via CSL_NEO4J_USER / CSL_NEO4J_PASSWORD env vars
+    neo4jBoltUri: ""
+    neo4jBrowserUri: ""
+
+  qa:
+    baseUrl: "https://accelerate-qa.calibo.com"
+    loginTargetUrl: "https://accelerate-qa.calibo.com/login"
+    # Where an authenticated user belongs. loginTargetUrl above is the login page
+    # itself, so it cannot double as the post-login destination.
+    postLoginUrl: "https://accelerate-qa.calibo.com/landing-page"
+    projectViewUrl: "https://accelerate-qa.calibo.com/projects/project-view/your-project-id#WORKSTREAMS"
+    csl_dataInjectionUrl: "https://accelerate-qa.calibo.com/semantic-layer/data-integration"
+    csl_ontologyManagementUrl: "https://accelerate-qa.calibo.com/semantic-layer/ontology-management"
+    featureName: "RAG Automation Feature"
+    tenant: "QA_Tenant_604134"
+    StructureRagBuilderNodeName: "StructuredRAGBuilder3"
+    # Graph store the ingestion job populates. Credentials are NOT here - they live
+    # in the Databricks secret scope 'dbx-neo4j-qa' (keys neo4j_username_key /
+    # neo4j_password_key). Supply them as env vars CSL_NEO4J_USER and
+    # CSL_NEO4J_PASSWORD, or -Dcsl.neo4j.user= / -Dcsl.neo4j.password=
+    neo4jBoltUri: "bolt://csl-neo4j-nlb-qa-a0e4655fcd52ca32.elb.us-east-1.amazonaws.com:7687"
+    neo4jBrowserUri: "http://54.221.126.140:7474"
+    # Ontology generation LLM block (v1.28, Amazon Bedrock) - Generate, Data Dictionary
+    # and Upload from Source all use these instead of the old Claude/Qwen dropdown
+    ontologyLlmConfiguration: "QA-CSL-Orch"
+    # v1.29: only the Haiku profile works on QA; the other Model Profiles are broken there
+    ontologyLlmModelProfile: "Haiku -5-5"
+    ontologyLlmEmbeddingProfile: "embed_8oct"
+    ontologyClusterInstance: "QA-DBX-CSL-UC-2026 - Retained"
+    # v1.29 job wizard Step 4: Neo4j Graph Configuration (the automation login needs access to it).
+    # graphDatabase is optional - leave it out to keep what the page preselects.
+    graphConfiguration: "CSL-AWS-orch"
+    # graphDatabase: "<database name>"
+    # Optional: Model Profile per row LLM (Claude / Qwen rows). Without these the default
+    # ontologyLlmModelProfile is used and the report notes the fallback.
+    # ontologyLlmModelProfileClaude: "Auto-sonnet-LLM"
+    # ontologyLlmModelProfileQwen: "<Qwen model profile name in QA>"
+    # Optional: LLM values for a new Semantic Layer AI Component (CSL_AIML_096-097);
+    # default to the ontology LLM values above.
+    # aiComponentLlmSource: "Amazon Bedrock"
+    # aiComponentLlmConfiguration: "QA-CSL-Orch"
+    # aiComponentModelProfile: "Auto-sonnet-LLM"
+    # aiComponentEmbeddingProfile: "embed_8oct"
+
+# Tenants the CSL suites can run against.
+#
+# The key is what you pass as -Dtenant (QA, Automation, UAT) and also names the
+# run-manager folder: runManagers/Tenant_<key>/. The value is the exact text in the
+# tenant dropdown, which is what the login selects.
+tenants:
+  QA: "QA_Tenant_604134"
+  Automation: "Automation"
+  UAT: "UAT_ Tenant280673"
+
+# Wait timeouts (in milliseconds)
+waits:
+  pageLoadTimeout: 5000
+  loginRedirectTimeout: 10000
+  navigationTimeout: 3000
+  elementLoadTimeout: 2000
+
+# Feature detection
+featureDetection:
+  retryAttempts: 3
+  retryDelayMs: 1000
+

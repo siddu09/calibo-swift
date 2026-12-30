@@ -1,0 +1,479 @@
+{
+  "tables": [
+    {
+      "name": "APPOINTMENTS",
+      "description": "Records describing appointments in the healthcare domain. Each row is one appointment.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "HEALTHCARE",
+        "table": "APPOINTMENTS"
+      },
+      "dimensions": [
+        {
+          "name": "appointmentId",
+          "description": "The appointment id of a appointment record.",
+          "expr": "appointmentId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "APT-00001",
+            "APT-00002",
+            "APT-00003"
+          ]
+        },
+        {
+          "name": "patientId",
+          "description": "The patient id of a appointment record.",
+          "expr": "patientId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "PAT-0004",
+            "PAT-0011",
+            "PAT-0010"
+          ]
+        },
+        {
+          "name": "doctorId",
+          "description": "The doctor id of a appointment record.",
+          "expr": "doctorId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "DOC-0003",
+            "DOC-0004",
+            "DOC-0002"
+          ]
+        },
+        {
+          "name": "reason",
+          "description": "The reason of a appointment record.",
+          "expr": "reason",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Checkup",
+            "Consultation",
+            "Follow-up"
+          ]
+        },
+        {
+          "name": "status",
+          "description": "The status of a appointment record.",
+          "expr": "status",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Cancelled",
+            "Completed",
+            "No-show"
+          ]
+        },
+        {
+          "name": "notes",
+          "description": "The notes of a appointment record.",
+          "expr": "notes",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Clinical notes 1",
+            "Clinical notes 2",
+            "Clinical notes 3"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "appointmentId"
+        ]
+      },
+      "time_dimensions": [
+        {
+          "name": "appointmentDate",
+          "description": "The appointment date of a appointment record.",
+          "expr": "appointmentDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2026-09-24",
+            "2026-09-27",
+            "2026-09-18"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DOCTORS",
+      "description": "Records describing doctors in the healthcare domain. Each row is one doctor.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "HEALTHCARE",
+        "table": "DOCTORS"
+      },
+      "dimensions": [
+        {
+          "name": "doctorId",
+          "description": "The doctor id of a doctor record.",
+          "expr": "doctorId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "DOC-0001",
+            "DOC-0002",
+            "DOC-0003"
+          ]
+        },
+        {
+          "name": "name",
+          "description": "The name of a doctor record.",
+          "expr": "name",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Dr. Aa",
+            "Dr. Bb",
+            "Dr. Cc"
+          ]
+        },
+        {
+          "name": "specialization",
+          "description": "The specialization of a doctor record.",
+          "expr": "specialization",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Cardiology",
+            "Orthopedics",
+            "Neurology"
+          ]
+        },
+        {
+          "name": "license",
+          "description": "The license of a doctor record.",
+          "expr": "license",
+          "data_type": "TEXT",
+          "sample_values": [
+            "LIC-496361",
+            "LIC-894629",
+            "LIC-597297"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "doctorId"
+        ]
+      }
+    },
+    {
+      "name": "MEDICAL_RECORDS",
+      "description": "Records describing medical records in the healthcare domain. Each row is one medical_record.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "HEALTHCARE",
+        "table": "MEDICAL_RECORDS"
+      },
+      "dimensions": [
+        {
+          "name": "recordId",
+          "description": "The record id of a medical_record record.",
+          "expr": "recordId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "REC-00001",
+            "REC-00002",
+            "REC-00003"
+          ]
+        },
+        {
+          "name": "patientId",
+          "description": "The patient id of a medical_record record.",
+          "expr": "patientId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "PAT-0004",
+            "PAT-0012",
+            "PAT-0015"
+          ]
+        },
+        {
+          "name": "recordType",
+          "description": "The record type of a medical_record record.",
+          "expr": "recordType",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Blood Test",
+            "ECG",
+            "Lab Result"
+          ]
+        },
+        {
+          "name": "result",
+          "description": "The result of a medical_record record.",
+          "expr": "result",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Abnormal",
+            "Inconclusive",
+            "Normal"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "recordId"
+        ]
+      },
+      "time_dimensions": [
+        {
+          "name": "recordDate",
+          "description": "The record date of a medical_record record.",
+          "expr": "recordDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2026-01-08",
+            "2026-03-31",
+            "2026-07-13"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PATIENTS",
+      "description": "Records describing patients in the healthcare domain. Each row is one patient.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "HEALTHCARE",
+        "table": "PATIENTS"
+      },
+      "dimensions": [
+        {
+          "name": "patientId",
+          "description": "The patient id of a patient record.",
+          "expr": "patientId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "PAT-0001",
+            "PAT-0002",
+            "PAT-0003"
+          ]
+        },
+        {
+          "name": "name",
+          "description": "The name of a patient record.",
+          "expr": "name",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Patient 1",
+            "Patient 2",
+            "Patient 3"
+          ]
+        },
+        {
+          "name": "gender",
+          "description": "The gender of a patient record.",
+          "expr": "gender",
+          "data_type": "TEXT",
+          "sample_values": [
+            "F",
+            "M"
+          ]
+        },
+        {
+          "name": "bloodType",
+          "description": "The blood type of a patient record.",
+          "expr": "bloodType",
+          "data_type": "TEXT",
+          "sample_values": [
+            "O-",
+            "O+",
+            "A-"
+          ]
+        },
+        {
+          "name": "allergies",
+          "description": "The allergies of a patient record.",
+          "expr": "allergies",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Penicillin, Aspirin",
+            "Shellfish",
+            "Aspirin, Penicillin"
+          ]
+        },
+        {
+          "name": "chronicConditions",
+          "description": "The chronic conditions of a patient record.",
+          "expr": "chronicConditions",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Diabetes, Hypertension",
+            "Hypertension, Diabetes",
+            "Heart Disease"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "patientId"
+        ]
+      },
+      "time_dimensions": [
+        {
+          "name": "dob",
+          "description": "The dob of a patient record.",
+          "expr": "dob",
+          "data_type": "DATE",
+          "sample_values": [
+            "1976-02-19",
+            "1956-07-20",
+            "1951-02-07"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PRESCRIPTIONS",
+      "description": "Records describing prescriptions in the healthcare domain. Each row is one prescription.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "HEALTHCARE",
+        "table": "PRESCRIPTIONS"
+      },
+      "dimensions": [
+        {
+          "name": "prescriptionId",
+          "description": "The prescription id of a prescription record.",
+          "expr": "prescriptionId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "RX-00001",
+            "RX-00002",
+            "RX-00003"
+          ]
+        },
+        {
+          "name": "appointmentId",
+          "description": "The appointment id of a prescription record.",
+          "expr": "appointmentId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "APT-00017",
+            "APT-00018",
+            "APT-00007"
+          ]
+        },
+        {
+          "name": "medication",
+          "description": "The medication of a prescription record.",
+          "expr": "medication",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Ibuprofen",
+            "Lisinopril",
+            "Metformin"
+          ]
+        },
+        {
+          "name": "dosage",
+          "description": "The dosage of a prescription record.",
+          "expr": "dosage",
+          "data_type": "TEXT",
+          "sample_values": [
+            "1000mg",
+            "500mg",
+            "250mg"
+          ]
+        },
+        {
+          "name": "frequency",
+          "description": "The frequency of a prescription record.",
+          "expr": "frequency",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Three times daily",
+            "Once daily",
+            "As needed"
+          ]
+        },
+        {
+          "name": "duration",
+          "description": "The duration of a prescription record.",
+          "expr": "duration",
+          "data_type": "TEXT",
+          "sample_values": [
+            "20 days",
+            "17 days",
+            "30 days"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "prescriptionId"
+        ]
+      },
+      "time_dimensions": [
+        {
+          "name": "dateIssued",
+          "description": "The date issued of a prescription record.",
+          "expr": "dateIssued",
+          "data_type": "DATE",
+          "sample_values": [
+            "2026-08-31"
+          ]
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "PRESCRIPTIONS_TO_APPOINTMENTS",
+      "left_table": "PRESCRIPTIONS",
+      "right_table": "APPOINTMENTS",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "relationship_columns": [
+        {
+          "left_column": "appointmentId",
+          "right_column": "appointmentId"
+        }
+      ]
+    },
+    {
+      "name": "APPOINTMENTS_TO_DOCTORS",
+      "left_table": "APPOINTMENTS",
+      "right_table": "DOCTORS",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "relationship_columns": [
+        {
+          "left_column": "doctorId",
+          "right_column": "doctorId"
+        }
+      ]
+    },
+    {
+      "name": "APPOINTMENTS_TO_PATIENTS",
+      "left_table": "APPOINTMENTS",
+      "right_table": "PATIENTS",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "relationship_columns": [
+        {
+          "left_column": "patientId",
+          "right_column": "patientId"
+        }
+      ]
+    },
+    {
+      "name": "MEDICAL_RECORDS_TO_PATIENTS",
+      "left_table": "MEDICAL_RECORDS",
+      "right_table": "PATIENTS",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "relationship_columns": [
+        {
+          "left_column": "patientId",
+          "right_column": "patientId"
+        }
+      ]
+    }
+  ],
+  "sample_queries": [
+    {
+      "text": "How many records are there per appointments?",
+      "sql": "select count(*) from APPOINTMENTS"
+    }
+  ]
+}

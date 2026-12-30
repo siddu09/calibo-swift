@@ -1,0 +1,37 @@
+[
+  {
+    "customerId": "CUST-INS-0001",
+    "name": "Customer 1",
+    "email": "customer1@insurance.com",
+    "phone": "555-6027",
+    "status": "Active"
+  },
+  {
+    "customerId": "CUST-INS-0002",
+    "name": "Customer 2",
+    "email": "customer2@insurance.com",
+    "phone": "555-7611",
+    "status": "Inactive"
+  },
+  {
+    "customerId": "CUST-INS-0003",
+    "name": "Customer 3",
+    "email": "customer3@insurance.com",
+    "phone": "555-3360",
+    "status": "Inactive"
+  },
+  {
+    "customerId": "CUST-INS-0004",
+    "name": "Customer 4",
+    "email": "customer4@insurance.com",
+    "phone": "555-7655",
+    "status": "Active"
+  },
+  {
+    "customerId": "CUST-INS-0005",
+    "name": "Customer 5",
+    "email": "customer5@insurance.com",
+    "phone": "555-1361",
+    "status": "Inactive"
+  }
+]

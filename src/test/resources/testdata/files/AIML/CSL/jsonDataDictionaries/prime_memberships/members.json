@@ -1,0 +1,182 @@
+[
+  {
+    "memberId": "MEM-00001",
+    "email": "member1@prime.com",
+    "joinDate": "2025-06-13",
+    "currentPlan": "Standard",
+    "status": "Active",
+    "totalSpend": 45646.15,
+    "loyaltyTier": "Gold"
+  },
+  {
+    "memberId": "MEM-00002",
+    "email": "member2@prime.com",
+    "joinDate": "2025-01-13",
+    "currentPlan": "Prime",
+    "status": "Suspended",
+    "totalSpend": 7984.99,
+    "loyaltyTier": "Platinum"
+  },
+  {
+    "memberId": "MEM-00003",
+    "email": "member3@prime.com",
+    "joinDate": "2025-03-04",
+    "currentPlan": "Prime Plus",
+    "status": "Suspended",
+    "totalSpend": 46093.93,
+    "loyaltyTier": "Silver"
+  },
+  {
+    "memberId": "MEM-00004",
+    "email": "member4@prime.com",
+    "joinDate": "2026-01-01",
+    "currentPlan": "Prime",
+    "status": "Inactive",
+    "totalSpend": 15140.19,
+    "loyaltyTier": "Bronze"
+  },
+  {
+    "memberId": "MEM-00005",
+    "email": "member5@prime.com",
+    "joinDate": "2026-01-10",
+    "currentPlan": "Prime Plus",
+    "status": "Suspended",
+    "totalSpend": 16232.69,
+    "loyaltyTier": "Bronze"
+  },
+  {
+    "memberId": "MEM-00006",
+    "email": "member6@prime.com",
+    "joinDate": "2026-03-26",
+    "currentPlan": "Prime Plus",
+    "status": "Suspended",
+    "totalSpend": 17032.67,
+    "loyaltyTier": "Gold"
+  },
+  {
+    "memberId": "MEM-00007",
+    "email": "member7@prime.com",
+    "joinDate": "2026-03-12",
+    "currentPlan": "Prime Plus",
+    "status": "Active",
+    "totalSpend": 1884.45,
+    "loyaltyTier": "Platinum"
+  },
+  {
+    "memberId": "MEM-00008",
+    "email": "member8@prime.com",
+    "joinDate": "2024-12-06",
+    "currentPlan": "Prime",
+    "status": "Inactive",
+    "totalSpend": 11665.42,
+    "loyaltyTier": "Platinum"
+  },
+  {
+    "memberId": "MEM-00009",
+    "email": "member9@prime.com",
+    "joinDate": "2026-03-01",
+    "currentPlan": "Prime",
+    "status": "Active",
+    "totalSpend": 44291.0,
+    "loyaltyTier": "Silver"
+  },
+  {
+    "memberId": "MEM-00010",
+    "email": "member10@prime.com",
+    "joinDate": "2026-04-03",
+    "currentPlan": "Standard",
+    "status": "Active",
+    "totalSpend": 29306.5,
+    "loyaltyTier": "Platinum"
+  },
+  {
+    "memberId": "MEM-00011",
+    "email": "member11@prime.com",
+    "joinDate": "2024-09-06",
+    "currentPlan": "Prime Plus",
+    "status": "Suspended",
+    "totalSpend": 26451.2,
+    "loyaltyTier": "Gold"
+  },
+  {
+    "memberId": "MEM-00012",
+    "email": "member12@prime.com",
+    "joinDate": "2025-08-14",
+    "currentPlan": "Standard",
+    "status": "Active",
+    "totalSpend": 43553.65,
+    "loyaltyTier": "Platinum"
+  },
+  {
+    "memberId": "MEM-00013",
+    "email": "member13@prime.com",
+    "joinDate": "2025-07-01",
+    "currentPlan": "Prime",
+    "status": "Suspended",
+    "totalSpend": 6058.13,
+    "loyaltyTier": "Gold"
+  },
+  {
+    "memberId": "MEM-00014",
+    "email": "member14@prime.com",
+    "joinDate": "2025-10-19",
+    "currentPlan": "Standard",
+    "status": "Suspended",
+    "totalSpend": 15317.05,
+    "loyaltyTier": "Bronze"
+  },
+  {
+    "memberId": "MEM-00015",
+    "email": "member15@prime.com",
+    "joinDate": "2025-06-20",
+    "currentPlan": "Standard",
+    "status": "Active",
+    "totalSpend": 32468.61,
+    "loyaltyTier": "Platinum"
+  },
+  {
+    "memberId": "MEM-00016",
+    "email": "member16@prime.com",
+    "joinDate": "2026-01-10",
+    "currentPlan": "Standard",
+    "status": "Inactive",
+    "totalSpend": 41430.29,
+    "loyaltyTier": "Bronze"
+  },
+  {
+    "memberId": "MEM-00017",
+    "email": "member17@prime.com",
+    "joinDate": "2025-11-20",
+    "currentPlan": "Prime",
+    "status": "Active",
+    "totalSpend": 21167.73,
+    "loyaltyTier": "Bronze"
+  },
+  {
+    "memberId": "MEM-00018",
+    "email": "member18@prime.com",
+    "joinDate": "2026-07-03",
+    "currentPlan": "Prime",
+    "status": "Active",
+    "totalSpend": 4497.4,
+    "loyaltyTier": "Platinum"
+  },
+  {
+    "memberId": "MEM-00019",
+    "email": "member19@prime.com",
+    "joinDate": "2026-01-12",
+    "currentPlan": "Prime Plus",
+    "status": "Suspended",
+    "totalSpend": 15779.23,
+    "loyaltyTier": "Bronze"
+  },
+  {
+    "memberId": "MEM-00020",
+    "email": "member20@prime.com",
+    "joinDate": "2025-10-13",
+    "currentPlan": "Prime Plus",
+    "status": "Inactive",
+    "totalSpend": 38898.78,
+    "loyaltyTier": "Silver"
+  }
+]

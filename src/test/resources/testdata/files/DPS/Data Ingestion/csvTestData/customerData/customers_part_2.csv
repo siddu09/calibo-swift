@@ -1,0 +1,18 @@
+customer_id,first_name,last_name,email,phone,street_address,city,state_province,postal_code,country,created_at,loyalty_tier
+CUST-8902,Benjamin,Roy,ben.roy8902@example.com,+1-403-555-0188,300 8th Ave SW,Calgary,AB,T2P 1C5,CA,2024-08-20T10:50:11Z,BRONZE
+CUST-2180,Matteo,Rossi,m.rossi2180@example.it,+39-02-555-0188,Via Monte Napoleone 8,Milano,MI,20121,IT,2024-05-14T11:25:19Z,PLATINUM
+CUST-5088,Paige,Barnes,pbarnes.5088@example.com,+1-515-555-0168,666 Grand Ave,Des Moines,IA,50309,US,2024-10-15T17:40:11Z,SILVER
+CUST-8302,Maya,Patel,mpatel.8302@example.com,+1-404-555-0144,340 Peachtree St NE,Atlanta,GA,30308,US,2024-08-11T14:02:10Z,GOLD
+CUST-7881,Vanessa,Sanders,vsanders.7881@example.com,+1-757-555-0182,150 Boush St,Norfolk,VA,23510,US,2023-11-02T11:10:45Z,SILVER
+CUST-9430,Levi,Perez,lperez.9430@example.com,+1-512-555-0156,500 W 2nd St,Austin,TX,78701,US,2024-02-22T11:05:15Z,BRONZE
+CUST-1823,Poppy,Davies,pdavies.1823@example.co.uk,+44-191-496-0123,7 Grey Street,Newcastle,ENG,NE1 6EE,GB,2024-07-07T13:50:45Z,PLATINUM
+CUST-9328,Harper,Reed,hreed.9328@example.com,+1-702-555-0169,300 S 4th St,Las Vegas,NV,89101,US,2024-01-29T10:35:45Z,PLATINUM
+CUST-9755,Brody,Foster,bfoster.9755@example.com,+1-207-555-0185,465 Congress St,Portland,ME,04101,US,2023-08-23T08:15:10Z,SILVER
+CUST-6180,Layla,Gomez,lgomez.6180@example.com,+1-505-555-0170,500 Marquette Ave NW,Albuquerque,NM,87102,US,2024-11-04T15:15:20Z,SILVER
+CUST-3904,Lucas,Ramirez,lramirez.3904@example.com,+1-520-555-0133,1 E Congress St,Tucson,AZ,85701,US,2024-11-29T12:10:05Z,GOLD
+CUST-1360,Stella,Phillips,sphillips.1360@example.com,+1-602-555-0189,100 N Central Ave,Phoenix,AZ,85004,US,2024-07-30T14:35:10Z,GOLD
+CUST-2831,Nova,Rossi,nrossi.2831@example.it,+39-011-555-0135,Via Roma 50,Torino,PIE,10121,IT,2024-04-03T10:10:40Z,SILVER
+CUST-2647,Elijah,Cooper,ecooper.2647@example.com,+1-615-555-0140,222 2nd Ave S,Nashville,TN,37201,US,2023-09-05T13:50:00Z,GOLD
+CUST-8742,Xavier,Cote,xcote.8742@example.com,+1-780-555-0103,10180 101 St NW,Edmonton,AB,T5J 3S4,CA,2023-12-10T12:25:35Z,GOLD
+CUST-8051,Owen,Murphy,omurphy.8051@example.com,+1-312-555-0163,233 S Wacker Dr,Chicago,IL,60606,US,2025-02-14T12:00:00Z,BRONZE
+CUST-1845,Natalie,Richardson,nrich.1845@example.com,+1-614-555-0160,100 S High St,Columbus,OH,43215,US,2023-11-15T15:30:00Z,SILVER

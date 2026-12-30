@@ -1,0 +1,3 @@
+# Calibo DPS Data Transformation
+
+For DPS transformations, DT case IDs, pipeline validation or the transformation matrix, read `.github/skills/data-transformation-e2e-tests/SKILL.md` and its two companion skills first. Work from the repository root. A case ID or range is enough to begin. Resolve inputs from the run manager, fixture files, configuration and wizard. Default an authorized test run to headless QA. For a review or plan, use only the read-only preflight. Never run an unfiltered suite for a case request. Keep ingestion code unchanged. These instructions are specific to data transformation.

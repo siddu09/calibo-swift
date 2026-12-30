@@ -1,0 +1,286 @@
+[
+  {
+    "ruleId": "RULE-00001",
+    "contentType": "Live Event",
+    "ageRating": "S",
+    "minAge": 0,
+    "maxConcurrentStreams": 6,
+    "maxResolution": "1080p",
+    "allowedRegions": [
+      "India",
+      "France",
+      "Canada",
+      "Australia"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00002",
+    "contentType": "Movie",
+    "ageRating": "S",
+    "minAge": 13,
+    "maxConcurrentStreams": 6,
+    "maxResolution": "1080p",
+    "allowedRegions": [
+      "Germany"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00003",
+    "contentType": "Movie",
+    "ageRating": "S",
+    "minAge": 0,
+    "maxConcurrentStreams": 6,
+    "maxResolution": "480p",
+    "allowedRegions": [
+      "Australia"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00004",
+    "contentType": "Movie",
+    "ageRating": "U",
+    "minAge": 18,
+    "maxConcurrentStreams": 2,
+    "maxResolution": "480p",
+    "allowedRegions": [
+      "India",
+      "Canada"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00005",
+    "contentType": "Series",
+    "ageRating": "UA",
+    "minAge": 18,
+    "maxConcurrentStreams": 6,
+    "maxResolution": "480p",
+    "allowedRegions": [
+      "Canada",
+      "US",
+      "France"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00006",
+    "contentType": "Live Event",
+    "ageRating": "UA",
+    "minAge": 18,
+    "maxConcurrentStreams": 6,
+    "maxResolution": "4K",
+    "allowedRegions": [
+      "France"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00007",
+    "contentType": "Series",
+    "ageRating": "U",
+    "minAge": 16,
+    "maxConcurrentStreams": 2,
+    "maxResolution": "4K",
+    "allowedRegions": [
+      "Germany",
+      "US",
+      "France",
+      "Canada"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00008",
+    "contentType": "Live Event",
+    "ageRating": "A",
+    "minAge": 16,
+    "maxConcurrentStreams": 6,
+    "maxResolution": "480p",
+    "allowedRegions": [
+      "India",
+      "France",
+      "UK",
+      "Germany"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00009",
+    "contentType": "Series",
+    "ageRating": "UA",
+    "minAge": 16,
+    "maxConcurrentStreams": 2,
+    "maxResolution": "480p",
+    "allowedRegions": [
+      "India",
+      "France",
+      "Germany",
+      "US"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00010",
+    "contentType": "Movie",
+    "ageRating": "S",
+    "minAge": 16,
+    "maxConcurrentStreams": 2,
+    "maxResolution": "480p",
+    "allowedRegions": [
+      "France"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00011",
+    "contentType": "Series",
+    "ageRating": "U",
+    "minAge": 13,
+    "maxConcurrentStreams": 4,
+    "maxResolution": "1080p",
+    "allowedRegions": [
+      "Germany",
+      "France",
+      "UK"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00012",
+    "contentType": "Live Event",
+    "ageRating": "S",
+    "minAge": 18,
+    "maxConcurrentStreams": 2,
+    "maxResolution": "480p",
+    "allowedRegions": [
+      "France"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00013",
+    "contentType": "Movie",
+    "ageRating": "UA",
+    "minAge": 0,
+    "maxConcurrentStreams": 6,
+    "maxResolution": "480p",
+    "allowedRegions": [
+      "UK"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00014",
+    "contentType": "Series",
+    "ageRating": "S",
+    "minAge": 18,
+    "maxConcurrentStreams": 6,
+    "maxResolution": "1080p",
+    "allowedRegions": [
+      "France",
+      "UK"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00015",
+    "contentType": "Movie",
+    "ageRating": "UA",
+    "minAge": 0,
+    "maxConcurrentStreams": 4,
+    "maxResolution": "4K",
+    "allowedRegions": [
+      "Germany"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00016",
+    "contentType": "Series",
+    "ageRating": "UA",
+    "minAge": 0,
+    "maxConcurrentStreams": 2,
+    "maxResolution": "480p",
+    "allowedRegions": [
+      "Germany",
+      "Canada",
+      "France",
+      "UK"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00017",
+    "contentType": "Live Event",
+    "ageRating": "U",
+    "minAge": 16,
+    "maxConcurrentStreams": 4,
+    "maxResolution": "4K",
+    "allowedRegions": [
+      "Australia"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00018",
+    "contentType": "Series",
+    "ageRating": "U",
+    "minAge": 0,
+    "maxConcurrentStreams": 4,
+    "maxResolution": "1080p",
+    "allowedRegions": [
+      "Germany"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00019",
+    "contentType": "Series",
+    "ageRating": "A",
+    "minAge": 16,
+    "maxConcurrentStreams": 2,
+    "maxResolution": "480p",
+    "allowedRegions": [
+      "France",
+      "UK",
+      "Canada"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  },
+  {
+    "ruleId": "RULE-00020",
+    "contentType": "Live Event",
+    "ageRating": "A",
+    "minAge": 0,
+    "maxConcurrentStreams": 4,
+    "maxResolution": "4K",
+    "allowedRegions": [
+      "India",
+      "France"
+    ],
+    "effectiveDate": "2026-08-01",
+    "expiryDate": "2027-08-31"
+  }
+]

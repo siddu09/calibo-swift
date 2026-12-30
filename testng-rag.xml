@@ -1,0 +1,43 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  RAG Builder - run-manager suite (enabled=Y rows: 27 Databricks UC, 14 Structured Snowflake, 18 Snowflake Unstructured).
+    mvn test -DsuiteXmlFile=testng-rag.xml -Dtenant=QA
+    -Dgroups=AIML_RAG | AIML_RAG_DATABRICKS | AIML_RAG_STRUCTURED | AIML_RAG_UNSTRUCTURED   (the pom passes -Dgroups to surefire - no groups block here)
+  Options:
+    -Drag.tcs=RAG_SFS_011,RAG_SFS_014   only these rows
+    -Drag.skip=RAG_DBX_010              everything except these
+    -Drag.includeDisabled=true          also the enabled=N rows (not automated yet - they fail)
+    -Ddeepeval.assert=true              a DeepEval score below threshold fails the case (default: reported only)
+    -Ddeepeval.enabled=false            skip DeepEval scoring (local Ollama llama3:8b, ~80s per answer)
+  Each test runs its rows in order E2E > CONFIGURE_AND_RUN > WIZARD_ONLY > QUERY_EXISTING,
+  so the end-to-end row builds the pipeline the others reuse.
+-->
+<suite name="RAG Suite">
+    <parameter name="category" value="ai"/>
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="listeners.AllureListener"/>
+        <listener class-name="listeners.FailureAnalyticsListener"/>
+        <listener class-name="listeners.SuiteListener"/>
+        <listener class-name="listeners.TestListener"/>
+        <listener class-name="listeners.ExecutionStatusListener"/>
+    </listeners>
+
+    <test name="RAG Structured - Snowflake">
+        <classes>
+            <class name="tests.ui.AIML.RAG.suite.RagStructuredSnowflakeTest"/>
+        </classes>
+    </test>
+
+    <test name="RAG Unstructured - Databricks UC">
+        <classes>
+            <class name="tests.ui.AIML.RAG.suite.RagDatabricksUnityCatalogTest"/>
+        </classes>
+    </test>
+
+    <test name="RAG Unstructured - Snowflake">
+        <classes>
+            <class name="tests.ui.AIML.RAG.suite.RagUnstructuredSnowflakeTest"/>
+        </classes>
+    </test>
+</suite>

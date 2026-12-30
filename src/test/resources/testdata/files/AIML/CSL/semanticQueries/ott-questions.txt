@@ -1,0 +1,18 @@
+# Semantic query questions - OTT domain
+# One per line. Blank lines and '#' ignored.
+# Keep to one active question while DeepEval is on local Ollama.
+#
+# CORPUS: OTT (Over-The-Top streaming platform) documents - subscription plans,
+# content policies, terms of service, platform guidelines.
+# Name something the documents contain - vague questions get a clarifying reply.
+
+What subscription plans and pricing are available on the platform?
+
+# --- alternatives, same corpus ---
+# What are the content availability and streaming quality described per plan?
+# What are the terms and conditions for cancellation and refund?
+# What parental control and content restriction features are documented?
+# What devices and platforms are supported for streaming?
+# What are the data usage and bandwidth requirements for streaming?
+# What content licensing and distribution policies are described?
+# What are the user account and profile management features documented?

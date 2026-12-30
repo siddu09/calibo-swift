@@ -1,0 +1,122 @@
+[
+  {
+    "orderId": "ORD-2026-00001",
+    "customerId": "CUST-RET-0722",
+    "status": "Processing",
+    "orderDate": "2026-08-09",
+    "total": 9585.78,
+    "shippingAddress": "Address 5745"
+  },
+  {
+    "orderId": "ORD-2026-00002",
+    "customerId": "CUST-RET-0237",
+    "status": "Shipped",
+    "orderDate": "2026-08-18",
+    "total": 37567.89,
+    "shippingAddress": "Address 789"
+  },
+  {
+    "orderId": "ORD-2026-00003",
+    "customerId": "CUST-RET-0158",
+    "status": "Delivered",
+    "orderDate": "2026-08-09",
+    "total": 39178.75,
+    "shippingAddress": "Address 3232"
+  },
+  {
+    "orderId": "ORD-2026-00004",
+    "customerId": "CUST-RET-0856",
+    "status": "Returned",
+    "orderDate": "2026-08-22",
+    "total": 10554.11,
+    "shippingAddress": "Address 8006"
+  },
+  {
+    "orderId": "ORD-2026-00005",
+    "customerId": "CUST-RET-0480",
+    "status": "Delivered",
+    "orderDate": "2026-08-23",
+    "total": 14341.96,
+    "shippingAddress": "Address 6358"
+  },
+  {
+    "orderId": "ORD-2026-00006",
+    "customerId": "CUST-RET-0937",
+    "status": "Shipped",
+    "orderDate": "2026-08-12",
+    "total": 7069.03,
+    "shippingAddress": "Address 218"
+  },
+  {
+    "orderId": "ORD-2026-00007",
+    "customerId": "CUST-RET-0240",
+    "status": "Returned",
+    "orderDate": "2026-08-28",
+    "total": 46853.65,
+    "shippingAddress": "Address 8034"
+  },
+  {
+    "orderId": "ORD-2026-00008",
+    "customerId": "CUST-RET-0126",
+    "status": "Pending",
+    "orderDate": "2026-08-11",
+    "total": 14052.69,
+    "shippingAddress": "Address 4000"
+  },
+  {
+    "orderId": "ORD-2026-00009",
+    "customerId": "CUST-RET-0883",
+    "status": "Delivered",
+    "orderDate": "2026-08-28",
+    "total": 42939.89,
+    "shippingAddress": "Address 8201"
+  },
+  {
+    "orderId": "ORD-2026-00010",
+    "customerId": "CUST-RET-0723",
+    "status": "Pending",
+    "orderDate": "2026-08-25",
+    "total": 1649.76,
+    "shippingAddress": "Address 6715"
+  },
+  {
+    "orderId": "ORD-2026-00011",
+    "customerId": "CUST-RET-0310",
+    "status": "Shipped",
+    "orderDate": "2026-08-07",
+    "total": 30477.49,
+    "shippingAddress": "Address 4959"
+  },
+  {
+    "orderId": "ORD-2026-00012",
+    "customerId": "CUST-RET-0016",
+    "status": "Pending",
+    "orderDate": "2026-08-16",
+    "total": 37455.38,
+    "shippingAddress": "Address 5233"
+  },
+  {
+    "orderId": "ORD-2026-00013",
+    "customerId": "CUST-RET-0675",
+    "status": "Processing",
+    "orderDate": "2026-08-26",
+    "total": 30943.56,
+    "shippingAddress": "Address 9119"
+  },
+  {
+    "orderId": "ORD-2026-00014",
+    "customerId": "CUST-RET-0944",
+    "status": "Processing",
+    "orderDate": "2026-08-04",
+    "total": 7313.46,
+    "shippingAddress": "Address 1418"
+  },
+  {
+    "orderId": "ORD-2026-00015",
+    "customerId": "CUST-RET-0264",
+    "status": "Shipped",
+    "orderDate": "2026-08-17",
+    "total": 22924.31,
+    "shippingAddress": "Address 9457"
+  }
+]

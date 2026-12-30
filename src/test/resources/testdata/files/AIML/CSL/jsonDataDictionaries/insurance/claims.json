@@ -1,0 +1,74 @@
+[
+  {
+    "claimId": "CLM-2026-00001",
+    "policyId": "POL-2026-00007",
+    "type": "Theft",
+    "amount": 92931.65,
+    "status": "Approved",
+    "filedDate": "2026-08-20",
+    "claimDate": "2026-08-19"
+  },
+  {
+    "claimId": "CLM-2026-00002",
+    "policyId": "POL-2026-00007",
+    "type": "Fire",
+    "amount": 16370.53,
+    "status": "Under Review",
+    "filedDate": "2026-08-27",
+    "claimDate": "2026-08-21"
+  },
+  {
+    "claimId": "CLM-2026-00003",
+    "policyId": "POL-2026-00001",
+    "type": "Accident",
+    "amount": 65570.88,
+    "status": "Paid",
+    "filedDate": "2026-08-10",
+    "claimDate": "2026-08-07"
+  },
+  {
+    "claimId": "CLM-2026-00004",
+    "policyId": "POL-2026-00007",
+    "type": "Illness",
+    "amount": 86352.2,
+    "status": "Under Review",
+    "filedDate": "2026-08-19",
+    "claimDate": "2026-08-13"
+  },
+  {
+    "claimId": "CLM-2026-00005",
+    "policyId": "POL-2026-00010",
+    "type": "Illness",
+    "amount": 76133.09,
+    "status": "Approved",
+    "filedDate": "2026-08-08",
+    "claimDate": "2026-08-02"
+  },
+  {
+    "claimId": "CLM-2026-00006",
+    "policyId": "POL-2026-00002",
+    "type": "Damage",
+    "amount": 82157.95,
+    "status": "Approved",
+    "filedDate": "2026-08-05",
+    "claimDate": "2026-08-01"
+  },
+  {
+    "claimId": "CLM-2026-00007",
+    "policyId": "POL-2026-00008",
+    "type": "Illness",
+    "amount": 70612.39,
+    "status": "Paid",
+    "filedDate": "2026-08-16",
+    "claimDate": "2026-08-09"
+  },
+  {
+    "claimId": "CLM-2026-00008",
+    "policyId": "POL-2026-00005",
+    "type": "Fire",
+    "amount": 7869.1,
+    "status": "Paid",
+    "filedDate": "2026-08-06",
+    "claimDate": "2026-08-04"
+  }
+]

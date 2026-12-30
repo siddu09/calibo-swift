@@ -1,0 +1,44 @@
+[
+  {
+    "benefitId": "BEN-001",
+    "benefitName": "Free Shipping",
+    "description": "Free Shipping for members",
+    "availableInPlans": [
+      "Standard",
+      "Prime Plus"
+    ]
+  },
+  {
+    "benefitId": "BEN-002",
+    "benefitName": "Prime Video",
+    "description": "Prime Video for members",
+    "availableInPlans": [
+      "Prime"
+    ]
+  },
+  {
+    "benefitId": "BEN-003",
+    "benefitName": "Prime Music",
+    "description": "Prime Music for members",
+    "availableInPlans": [
+      "Standard"
+    ]
+  },
+  {
+    "benefitId": "BEN-004",
+    "benefitName": "Exclusive Deals",
+    "description": "Exclusive Deals for members",
+    "availableInPlans": [
+      "Prime Plus"
+    ]
+  },
+  {
+    "benefitId": "BEN-005",
+    "benefitName": "Early Access Sales",
+    "description": "Early Access Sales for members",
+    "availableInPlans": [
+      "Prime",
+      "Standard"
+    ]
+  }
+]

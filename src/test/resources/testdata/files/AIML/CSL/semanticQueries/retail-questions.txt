@@ -1,0 +1,25 @@
+# Semantic query questions - Retail domain
+# One per line. Blank lines and '#' ignored.
+# Keep to one active question while DeepEval is on local Ollama.
+#
+# CORPUS: Retail domain documents ingested into Auto_Retail_Job_DO_NOT_DELETE
+# (Automation_Ontologies folder, pdf file type, Auto_Retail_Ontology_DO_NOT_DELETE).
+# Questions must name something the documents actually contain - vague questions
+# get a clarifying reply and there is nothing to score.
+#
+# If the active question returns a refusal, open the job in Calibo UAT and run a
+# manual query to see what topics the knowledge graph holds, then pick the matching
+# alternative below and make it the active line.
+
+What products, categories, and pricing information are available in the retail catalogue?
+
+# --- alternatives - swap in the one that matches your actual corpus ---
+# What are the terms and conditions of the customer loyalty or rewards programme?
+# What return, refund, and exchange policies are described in the retail documents?
+# What promotions, discounts, and seasonal offers are documented?
+# What are the inventory management and stock replenishment procedures?
+# What supplier or vendor agreements and payment terms are described?
+# What customer service standards and escalation procedures are outlined?
+# What are the store operations guidelines and opening hours policy?
+# What product warranty and after-sales service terms are documented?
+# What data privacy and customer consent policies apply to retail transactions?

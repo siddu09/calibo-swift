@@ -1,0 +1,25 @@
+testCaseId,enabled,testCaseName,expectedResult,priority,scenario,setupLevel,ragInstance,snowflakeDatastore,tableSelection,semanticViewName,cortexAgentName,inferenceModel,description,timeLimit,tokenLimit,notification,notificationEvents,runOutcome,questionSetId,coversCases,sessionGroup,sequenceNo
+# RAG Builder - Structured; Snowflake (Snowflake -> Structured RAG Builder -> Snowflake / Conversa)
+# Defaults from the workflow spec: instance SP_RAG_Aug; datastore SF_QA_RAG_2; Select All tables (~31).
+# Blank cell = default. TODO_* = value still needed. Multi-values ';' separated.
+# enabled=Y rows run; enabled=N rows wait for UI/dev answers. The data provider orders rows
+# WIZARD_BEFORE_JOB > E2E > FRESH_PIPELINE > CONFIGURE_AND_RUN > WIZARD_ONLY > QUERY_EXISTING and renumbers sequenceNo.
+# WIZARD_BEFORE_JOB: Create Job is gone once the node has a job, so these run first on a job-less pipeline that RAG_SFS_011 then reuses.
+RAG_SFS_001,Y,Select multiple tables; including from different schemas,All selected tables listed in Added Tables; Next enabled,P1,TABLES_MULTI_SCHEMA,WIZARD_BEFORE_JOB,,,AUTO:2_FROM_SCHEMA1;1_FROM_SCHEMA2,,,,,,,,,,,SFS-2;SFS-1;SFS-3,rag-sfs,1
+RAG_SFS_002,Y,Table search; removal and empty selection,Next disabled when empty; search filters list; removed table disappears,P2,TABLES_SEARCH_REMOVE,WIZARD_BEFORE_JOB,,,SEARCH:AUTO,,,,,,,,,,,SFS-4;SFS-5;SFS-6,rag-sfs,2
+RAG_SFS_003,Y,Semantic view name validation,Valid accepted; blank; special and duplicate show validation and Next disabled,P1,SEMANTIC_VIEW_NAME,WIZARD_BEFORE_JOB,,,,ragview_<ts>;BLANK;rag@view#;EXISTING,,,,,,,,,,SFS-8;SFS-7;SFS-9;SFS-10,rag-sfs,3
+RAG_SFS_004,Y,Cortex Agent name and mandatory fields,Only supported names accepted; mandatory messages shown and Next disabled,P1,AGENT_NAME_MANDATORY,WIZARD_BEFORE_JOB,,,,,RAGCortexAgent_<ts>;BLANK;rag agent;rag@agent#;EXISTING,,,,,,,,,SFS-11;SFS-12;SFU-32;SFU-39,rag-sfs,4
+RAG_SFS_005,Y,Inference model selection including Auto,Selected model saved,P1,AGENT_INFERENCE_MODEL,WIZARD_BEFORE_JOB,,,,,,Claude Opus 4.5;AUTO,,,,,,,,SFS-13;SFS-14,rag-sfs,5
+RAG_SFS_006,Y,Agent description; orchestration instruction and response format persist,Values saved; field limits enforced,P2,AGENT_TEXT_FIELDS,WIZARD_BEFORE_JOB,,,,,,,Automation-created analytics agent,,,,,,,SFS-15;SFS-16;SFS-17;SFU-34,rag-sfs,6
+RAG_SFS_007,Y,Time limit and token limit boundaries,Supported values saved; invalid values show validation,P2,AGENT_BUDGET_LIMITS,WIZARD_BEFORE_JOB,,,,,,,,AUTO;-1,AUTO;-1,,,,,SFS-18;SFS-19;SFU-37;SFU-38,rag-sfs,7
+RAG_SFS_008,Y,Target page auto-population and object mapping,Database; schema; agent name and semantic view auto-populated and mapped to source,P1,TARGET_MAPPING,WIZARD_BEFORE_JOB,,,,,,,,,,,,,,SFS-20;SFS-21,rag-sfs,8
+RAG_SFS_009,Y,SQS notification events on success and failure,Events saved; messages received for success and failure,P2,NOTIFY_SQS,FRESH_PIPELINE,,,,,,,,,,SQS,FAILED;SUCCEEDED;RUNNING;REJECTED,,,SFS-22;SFS-24;SFS-25;SFU-46,rag-sfs,9
+RAG_SFS_010,Y,SNS notification events,SNS configuration stored; notifications generated,P2,NOTIFY_SNS,FRESH_PIPELINE,,,,,,,,,,SNS,FAILED;SUCCEEDED,,,SFS-23;SFU-47,rag-sfs,10
+RAG_SFS_011,Y,Structured RAG end-to-end: create; run; semantic model; YAML editor,Pipeline created; run Succeeded; semantic model generated; YAML editor shows selected tables; dimensions; measures; relationships,P0,STRUCTURED_E2E,E2E,,,ALL,ragview_<ts>,RAGCortexAgent_<ts>,Claude Opus 4.5,,,,,,SUCCESS,SFS_SMOKE,SFS-40;SFS-26;SFS-27;SFS-29;SFS-32,rag-sfs,11
+RAG_SFS_012,N,First run failure: error message and YAML editor hidden,Run fails with appropriate error; YAML editor not displayed,P1,RUN_FIRST_FAILURE,FRESH_PIPELINE,,,,,,,,,,,,FAIL,,SFS-28;SFS-30,rag-sfs,12
+RAG_SFS_013,N,Success then failure: YAML persists; run history and summary,YAML editor still visible; all runs listed; summary shows semantic objects and agent details,P2,RUN_SUCCESS_THEN_FAILURE,FRESH_PIPELINE,,,,,,,,,,,,SUCCESS;FAIL,,SFS-31;SFS-33;SFS-34,rag-sfs,13
+RAG_SFS_014,Y,Conversa: business query answered from semantic model,Correct response generated from semantic model,P0,CONVERSA_RESPONSE,QUERY_EXISTING,,,,,,,,,,,,,SFS_BUSINESS,SFS-35,rag-sfs,14
+RAG_SFS_015,Y,Conversa: natural language to SQL,Generated SQL valid; result matches answer,P1,CONVERSA_SQL,QUERY_EXISTING,,,,,,,,,,,,,SFS_SQL,SFS-36,rag-sfs,15
+RAG_SFS_016,Y,Conversa: schema and table attribution,Correct schema/table attribution shown,P1,CONVERSA_ATTRIBUTION,QUERY_EXISTING,,,,,,,,,,,,,SFS_ATTRIBUTION,SFS-37,rag-sfs,16
+RAG_SFS_017,Y,Conversa: hallucination on unrelated question,Indicates information unavailable,P0,CONVERSA_HALLUCINATION,QUERY_EXISTING,,,,,,,,,,,,,SFS_OUT_OF_SCOPE,SFS-38,rag-sfs,17
+RAG_SFS_018,Y,Conversa: multi-turn follow-up context,Context retained across turns,P2,CONVERSA_MULTITURN,QUERY_EXISTING,,,,,,,,,,,,,SFS_MULTITURN,SFS-39,rag-sfs,18

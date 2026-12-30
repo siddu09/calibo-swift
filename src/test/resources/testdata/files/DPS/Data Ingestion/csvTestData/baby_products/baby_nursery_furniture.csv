@@ -1,0 +1,26 @@
+ProductID;ProductName;Category;Brand;AgeGroup;UnitPrice;StockQuantity;Rating;ReviewCount;Availability;Material;SKU
+BABY-01-001;Graco Baby Mobile with Ceiling Projection;Nursery & Furniture;Graco;0-24 Months;33.80;291;4.9;1943;In Stock;Solid Beechwood;SKU-BBY-1001
+BABY-01-002;FridaBaby Swivel Glider Recliner Chair;Nursery & Furniture;FridaBaby;0-3 Months;286.62;162;4.5;899;In Stock;Natural Bamboo;SKU-BBY-1002
+BABY-01-003;Graco Organic Cotton Bassinet;Nursery & Furniture;Graco;6-12 Months;131.59;242;4.8;1531;In Stock;Natural Bamboo;SKU-BBY-1003
+BABY-01-004;Gerber Swivel Glider Recliner Chair;Nursery & Furniture;Gerber;3-6 Months;329.33;231;4.2;1791;Low Stock;Recycled Poly / Steel;SKU-BBY-1004
+BABY-01-005;Gerber Breathable Crib Mattress;Nursery & Furniture;Gerber;3-6 Months;132.15;183;4.7;1124;Low Stock;Natural Bamboo;SKU-BBY-1005
+BABY-01-006;Pampers Nursery Bookcase & Toy Organizer;Nursery & Furniture;Pampers;0-3 Months;109.12;229;4.0;1930;In Stock;Non-Toxic Plastic;SKU-BBY-1006
+BABY-01-007;Chicco Compact Diaper Changing Station;Nursery & Furniture;Chicco;12-24 Months;89.34;199;4.0;2341;In Stock;BPA-Free Silicone;SKU-BBY-1007
+BABY-01-008;Munchkin Wooden Changing Table with Drawers;Nursery & Furniture;Munchkin;3-6 Months;164.04;92;4.4;1515;Pre-order;Natural Bamboo;SKU-BBY-1008
+BABY-01-009;Skip Hop Adjustable White Noise Sound Machine;Nursery & Furniture;Skip Hop;0-3 Months;34.21;107;4.7;54;In Stock;BPA-Free Silicone;SKU-BBY-1009
+BABY-01-010;Fisher-Price Baby Mobile with Ceiling Projection;Nursery & Furniture;Fisher-Price;12-24 Months;31.00;241;4.8;516;Pre-order;Non-Toxic Plastic;SKU-BBY-1010
+BABY-01-011;Gerber Wooden Changing Table with Drawers;Nursery & Furniture;Gerber;0-3 Months;169.10;117;4.7;2271;Low Stock;100% Organic Cotton;SKU-BBY-1011
+BABY-01-012;Munchkin Wooden Changing Table with Drawers;Nursery & Furniture;Munchkin;0-3 Months;176.21;49;4.1;2284;In Stock;Natural Bamboo;SKU-BBY-1012
+BABY-01-013;Munchkin Swivel Glider Recliner Chair;Nursery & Furniture;Munchkin;3-6 Months;320.92;182;4.1;660;In Stock;Natural Bamboo;SKU-BBY-1013
+BABY-01-014;Pampers Nursery Bookcase & Toy Organizer;Nursery & Furniture;Pampers;0-3 Months;112.39;178;4.2;1179;In Stock;BPA-Free Silicone;SKU-BBY-1014
+BABY-01-015;FridaBaby Nursery Bookcase & Toy Organizer;Nursery & Furniture;FridaBaby;12-24 Months;110.60;306;4.0;1408;In Stock;Recycled Poly / Steel;SKU-BBY-1015
+BABY-01-016;Skip Hop Swivel Glider Recliner Chair;Nursery & Furniture;Skip Hop;6-12 Months;314.47;176;4.3;577;In Stock;Recycled Poly / Steel;SKU-BBY-1016
+BABY-01-017;BabyBjörn Nursery Bookcase & Toy Organizer;Nursery & Furniture;BabyBjörn;0-3 Months;115.50;127;4.5;915;In Stock;Solid Beechwood;SKU-BBY-1017
+BABY-01-018;Fisher-Price Wooden Changing Table with Drawers;Nursery & Furniture;Fisher-Price;0-24 Months;166.53;27;4.4;859;In Stock;Non-Toxic Plastic;SKU-BBY-1018
+BABY-01-019;Philips Avent Swivel Glider Recliner Chair;Nursery & Furniture;Philips Avent;12-24 Months;304.37;299;4.3;1263;In Stock;100% Organic Cotton;SKU-BBY-1019
+BABY-01-020;Huggies Swivel Glider Recliner Chair;Nursery & Furniture;Huggies;12-24 Months;343.05;35;4.2;2398;In Stock;Solid Beechwood;SKU-BBY-1020
+BABY-01-021;Gerber Adjustable White Noise Sound Machine;Nursery & Furniture;Gerber;0-3 Months;31.94;298;4.7;167;Low Stock;Non-Toxic Plastic;SKU-BBY-1021
+BABY-01-022;BabyBjörn Convertible 4-in-1 Baby Crib;Nursery & Furniture;BabyBjörn;0-3 Months;282.95;155;4.8;617;Low Stock;Solid Beechwood;SKU-BBY-1022
+BABY-01-023;Burt's Bees Baby Convertible 4-in-1 Baby Crib;Nursery & Furniture;Burt's Bees Baby;6-12 Months;279.37;324;4.6;382;Pre-order;Natural Bamboo;SKU-BBY-1023
+BABY-01-024;Burt's Bees Baby Mesh Bed Guard Rail for Toddlers;Nursery & Furniture;Burt's Bees Baby;0-3 Months;39.02;255;4.7;1738;In Stock;Recycled Poly / Steel;SKU-BBY-1024
+BABY-01-025;Fisher-Price Swivel Glider Recliner Chair;Nursery & Furniture;Fisher-Price;3-6 Months;286.25;287;4.1;981;In Stock;Solid Beechwood;SKU-BBY-1025

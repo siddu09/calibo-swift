@@ -1,0 +1,19 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="AI Suite">
+    <parameter name="category" value="ai"/>
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="listeners.AllureListener"/>
+        <listener class-name="listeners.SuiteListener"/>
+        <listener class-name="listeners.TestListener"/>
+    </listeners>
+
+    <!-- Read-only. Dumps the ontologies, datastores and options the product
+         offers so run-manager rows can be written from observation. Creates
+         nothing and asserts nothing. -->
+    <test name="CSL Test Data Discovery">
+        <classes>
+            <class name="tests.ui.AIML.CSL.DataSourceDiscoveryTest"/>
+        </classes>
+    </test>
+</suite>

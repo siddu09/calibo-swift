@@ -1,0 +1,142 @@
+[
+  {
+    "transactionId": "TXN-00001",
+    "memberId": "MEM-00017",
+    "amount": 1557.62,
+    "transactionDate": "2026-08-17",
+    "type": "Subscription"
+  },
+  {
+    "transactionId": "TXN-00002",
+    "memberId": "MEM-00015",
+    "amount": 1477.53,
+    "transactionDate": "2026-08-26",
+    "type": "Refund"
+  },
+  {
+    "transactionId": "TXN-00003",
+    "memberId": "MEM-00012",
+    "amount": 4586.7,
+    "transactionDate": "2026-08-02",
+    "type": "Purchase"
+  },
+  {
+    "transactionId": "TXN-00004",
+    "memberId": "MEM-00018",
+    "amount": 1656.85,
+    "transactionDate": "2026-08-20",
+    "type": "Subscription"
+  },
+  {
+    "transactionId": "TXN-00005",
+    "memberId": "MEM-00012",
+    "amount": 2211.5,
+    "transactionDate": "2026-08-08",
+    "type": "Purchase"
+  },
+  {
+    "transactionId": "TXN-00006",
+    "memberId": "MEM-00003",
+    "amount": 497.28,
+    "transactionDate": "2026-08-18",
+    "type": "Subscription"
+  },
+  {
+    "transactionId": "TXN-00007",
+    "memberId": "MEM-00004",
+    "amount": 107.91,
+    "transactionDate": "2026-08-18",
+    "type": "Subscription"
+  },
+  {
+    "transactionId": "TXN-00008",
+    "memberId": "MEM-00017",
+    "amount": 2846.18,
+    "transactionDate": "2026-08-14",
+    "type": "Refund"
+  },
+  {
+    "transactionId": "TXN-00009",
+    "memberId": "MEM-00001",
+    "amount": 746.66,
+    "transactionDate": "2026-08-15",
+    "type": "Refund"
+  },
+  {
+    "transactionId": "TXN-00010",
+    "memberId": "MEM-00015",
+    "amount": 4184.96,
+    "transactionDate": "2026-08-12",
+    "type": "Subscription"
+  },
+  {
+    "transactionId": "TXN-00011",
+    "memberId": "MEM-00019",
+    "amount": 2443.5,
+    "transactionDate": "2026-08-07",
+    "type": "Purchase"
+  },
+  {
+    "transactionId": "TXN-00012",
+    "memberId": "MEM-00001",
+    "amount": 896.11,
+    "transactionDate": "2026-08-25",
+    "type": "Subscription"
+  },
+  {
+    "transactionId": "TXN-00013",
+    "memberId": "MEM-00020",
+    "amount": 1990.85,
+    "transactionDate": "2026-08-08",
+    "type": "Subscription"
+  },
+  {
+    "transactionId": "TXN-00014",
+    "memberId": "MEM-00003",
+    "amount": 3387.94,
+    "transactionDate": "2026-08-17",
+    "type": "Subscription"
+  },
+  {
+    "transactionId": "TXN-00015",
+    "memberId": "MEM-00019",
+    "amount": 471.28,
+    "transactionDate": "2026-08-12",
+    "type": "Purchase"
+  },
+  {
+    "transactionId": "TXN-00016",
+    "memberId": "MEM-00016",
+    "amount": 2595.62,
+    "transactionDate": "2026-08-24",
+    "type": "Refund"
+  },
+  {
+    "transactionId": "TXN-00017",
+    "memberId": "MEM-00019",
+    "amount": 4161.8,
+    "transactionDate": "2026-08-26",
+    "type": "Refund"
+  },
+  {
+    "transactionId": "TXN-00018",
+    "memberId": "MEM-00001",
+    "amount": 4869.89,
+    "transactionDate": "2026-08-11",
+    "type": "Subscription"
+  },
+  {
+    "transactionId": "TXN-00019",
+    "memberId": "MEM-00013",
+    "amount": 656.63,
+    "transactionDate": "2026-08-02",
+    "type": "Refund"
+  },
+  {
+    "transactionId": "TXN-00020",
+    "memberId": "MEM-00005",
+    "amount": 1787.48,
+    "transactionDate": "2026-08-02",
+    "type": "Subscription"
+  }
+]

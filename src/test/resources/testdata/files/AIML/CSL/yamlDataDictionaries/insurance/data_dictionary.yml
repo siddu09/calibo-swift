@@ -1,0 +1,1224 @@
+tables:
+- name: DIM_CALENDAR
+  description: The table contains records representing individual calendar dates and their associated time attributes. Each
+    record corresponds to a single date and includes hierarchical time categorizations such as day, week, month, quarter,
+    and year groupings.
+  base_table:
+    database: CALIBO_CLARITY_USECASE_DB_ASK
+    schema: DATAHUB
+    table: DIM_CALENDAR
+  dimensions:
+  - name: CALENDAR_DB_ID
+    description: Unique numeric identifier for a calendar record in the database.
+    expr: CALENDAR_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '220'
+    - '1'
+    - '69'
+  - name: CALENDAR_YEAR
+    description: The calendar year associated with a given date record.
+    expr: CALENDAR_YEAR
+    data_type: NUMBER
+    sample_values:
+    - '2015'
+    - '2016'
+    - '2017'
+  - name: DAY_NAME
+    description: The abbreviated name of the day of the week.
+    expr: DAY_NAME
+    data_type: VARCHAR
+    sample_values:
+    - Fri
+    - Thu
+    - Sat
+  - name: DAY_OF_MONTH
+    description: The numeric day of the month within a given calendar date.
+    expr: DAY_OF_MONTH
+    data_type: NUMBER
+    sample_values:
+    - '3'
+    - '2'
+    - '1'
+  - name: DAY_OF_WEEK
+    description: The numeric representation of the day of the week.
+    expr: DAY_OF_WEEK
+    data_type: NUMBER
+    sample_values:
+    - '5'
+    - '4'
+    - '6'
+  - name: MD5_CHECKSUM
+    description: MD5 checksum hash used to uniquely identify or verify the integrity of a record.
+    expr: MD5_CHECKSUM
+    data_type: VARCHAR
+    sample_values:
+    - a6e552191aaf269674f86240f178cc58
+    - 1e8b2d875bdeb2bc871e195b36f08021
+    - c711defc36a075507db27d5caed29c8b
+  - name: MODIFIED_BY
+    description: The user or process responsible for making modifications to the calendar record.
+    expr: MODIFIED_BY
+    data_type: VARCHAR
+    sample_values:
+    - MANUAL
+  - name: MONTH_NAME
+    description: The abbreviated name of the month.
+    expr: MONTH_NAME
+    data_type: VARCHAR
+    sample_values:
+    - Feb
+    - Jan
+    - Mar
+  - name: MONTH_NUMBER
+    description: The numeric representation of the month within a year.
+    expr: MONTH_NUMBER
+    data_type: NUMBER
+    sample_values:
+    - '2'
+    - '1'
+    - '3'
+  - name: MONTH_YEAR
+    description: The month and year combination representing a specific period in the calendar.
+    expr: MONTH_YEAR
+    data_type: VARCHAR
+    sample_values:
+    - Feb-2015
+    - Mar-2015
+    - Jan-2015
+  - name: QUARTER_NAME
+    description: The name of the fiscal or calendar quarter.
+    expr: QUARTER_NAME
+    data_type: VARCHAR
+    sample_values:
+    - Q2
+    - Q1
+    - Q3
+  - name: QUARTER_NUMBER
+    description: The sequential number representing the quarter within a calendar year.
+    expr: QUARTER_NUMBER
+    data_type: NUMBER
+    sample_values:
+    - '1'
+    - '3'
+    - '2'
+  - name: QUARTER_YEAR
+    description: The fiscal quarter and year combination associated with a given date.
+    expr: QUARTER_YEAR
+    data_type: VARCHAR
+    sample_values:
+    - Q2-2015
+    - Q3-2015
+    - Q1-2015
+  - name: RUN_ID
+    description: Unique identifier for the pipeline or process run that populated the record.
+    expr: RUN_ID
+    data_type: VARCHAR
+    sample_values:
+    - 9bd3dc2e-f3e9-4697-a6fe-8ac8e1e8068d
+  - name: WEEK_OF_YEAR
+    description: The week number within a calendar year.
+    expr: WEEK_OF_YEAR
+    data_type: NUMBER
+    sample_values:
+    - '3'
+    - '1'
+    - '24'
+  time_dimensions:
+  - name: CREATED_DTTM
+    description: The timestamp indicating when the calendar record was created.
+    expr: CREATED_DTTM
+    data_type: TIMESTAMP_LTZ
+    sample_values:
+    - 2025-09-02T11:49:25.937+0000
+  - name: FULL_DATE
+    description: The full calendar date associated with each record in the calendar dimension.
+    expr: FULL_DATE
+    data_type: DATE
+    sample_values:
+    - '2015-06-30'
+    - '2015-03-09'
+    - '2015-08-10'
+  - name: MODIFIED_DTTM
+    description: The date and time when the record was last modified.
+    expr: MODIFIED_DTTM
+    data_type: TIMESTAMP_LTZ
+    sample_values:
+    - 2025-09-02T11:49:25.937+0000
+  - name: WEEK_END_DATE
+    description: The date marking the end of a calendar week.
+    expr: WEEK_END_DATE
+    data_type: DATE
+    sample_values:
+    - '2016-08-21'
+    - '2019-08-18'
+    - '2022-07-17'
+  - name: WEEK_START_DATE
+    description: The date marking the start of a calendar week.
+    expr: WEEK_START_DATE
+    data_type: DATE
+    sample_values:
+    - '2015-02-02'
+    - '2017-12-11'
+    - '2023-02-27'
+  primary_key:
+    columns:
+    - CALENDAR_DB_ID
+- name: DIM_COST_CENTRE
+  description: The table contains records of cost centres used for financial and organizational categorization. Each record
+    represents a distinct cost centre and includes details about its associated entity, business unit, profit centre, currency,
+    and descriptive classification, along with validity periods and active status.
+  base_table:
+    database: CALIBO_CLARITY_USECASE_DB_ASK
+    schema: DATAHUB
+    table: DIM_COST_CENTRE
+  dimensions:
+  - name: ACTV_IND
+    description: Active indicator flag denoting whether a cost centre record is currently active.
+    expr: ACTV_IND
+    data_type: NUMBER
+    sample_values:
+    - '1'
+  - name: BU_DB_ID
+    description: The unique identifier for a business unit in the database.
+    expr: BU_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '1'
+    - '2'
+    - '8'
+  - name: CC_CATG
+    description: The category or classification of the cost centre.
+    expr: CC_CATG
+    data_type: VARCHAR
+    sample_values:
+    - Plant Maintenance team
+    - Facility security team
+    - Building Maintenance team
+  - name: CC_CRNCY
+    description: The currency associated with the cost centre.
+    expr: CC_CRNCY
+    data_type: VARCHAR
+    sample_values:
+    - EUR
+    - ILS
+    - USD
+  - name: CC_DB_ID
+    description: A unique numeric identifier for each cost centre record.
+    expr: CC_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '2'
+    - '5'
+    - '43'
+  - name: CC_DESC
+    description: Descriptive names of cost centres within the organization.
+    expr: CC_DESC
+    data_type: VARCHAR
+    sample_values:
+    - Building Maintenance team
+    - Plant Maintenance team
+    - Facility security team
+  - name: CC_ID
+    description: Unique identifier assigned to each cost centre.
+    expr: CC_ID
+    data_type: VARCHAR
+    sample_values:
+    - ADM-SEC01-100A
+    - SLM-DVSL01-100A
+    - ADM-BP01-100A
+  - name: ENTITY_ID
+    description: Unique numeric identifier for an entity associated with a cost centre.
+    expr: ENTITY_ID
+    data_type: NUMBER
+    sample_values:
+    - '100'
+    - '200'
+    - '300'
+  - name: MD5_CHECKSUM
+    description: MD5 checksum value used to detect changes or verify the integrity of a cost centre record.
+    expr: MD5_CHECKSUM
+    data_type: VARCHAR
+    sample_values:
+    - MD5_CHECKSUM
+  - name: MODIFIED_BY
+    description: The user or process responsible for the most recent modification to the record.
+    expr: MODIFIED_BY
+    data_type: VARCHAR
+    sample_values:
+    - MANUAL_DATA
+  - name: PC_DB_ID
+    description: The primary database identifier for a cost centre record.
+    expr: PC_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '5'
+    - '1'
+    - '3'
+  - name: RUN_ID
+    description: Identifier for a specific execution or processing run.
+    expr: RUN_ID
+    data_type: VARCHAR
+    sample_values:
+    - '1234'
+  - name: SRC_DEL_IND
+    description: A flag indicating whether a record has been deleted in the source system.
+    expr: SRC_DEL_IND
+    data_type: NUMBER
+    sample_values:
+    - '0'
+  time_dimensions:
+  - name: CREATED_DTTM
+    description: The date and time when the cost centre record was created.
+    expr: CREATED_DTTM
+    data_type: TIMESTAMP_NTZ
+    sample_values:
+    - 2025-09-08T04:59:40.516+0000
+  - name: MODIFIED_DTTM
+    description: The date and time when the cost centre record was last modified.
+    expr: MODIFIED_DTTM
+    data_type: TIMESTAMP_NTZ
+    sample_values:
+    - 2025-09-08T04:59:40.516+0000
+  - name: VALID_FRM_DT
+    description: The date from which a cost centre record becomes valid.
+    expr: VALID_FRM_DT
+    data_type: DATE
+    sample_values:
+    - '2025-09-08'
+  - name: VALID_TO_DT
+    description: The date until which the cost centre record is considered valid.
+    expr: VALID_TO_DT
+    data_type: DATE
+    sample_values:
+    - '2999-12-31'
+  primary_key:
+    columns:
+    - CC_DB_ID
+  foreign_keys:
+  - fkey_columns:
+    - BU_DB_ID
+    pkey_table:
+      database: CALIBO_CLARITY_USECASE_DB_ASK
+      schema: DATAHUB
+      table: DIM_BUSINESS_UNIT
+    pkey_columns:
+    - BU_DB_ID
+  - fkey_columns:
+    - ENTITY_ID
+    pkey_table:
+      database: CALIBO_CLARITY_USECASE_DB_ASK
+      schema: DATAHUB
+      table: DIM_ENTITY
+    pkey_columns:
+    - ENTITY_ID
+  - fkey_columns:
+    - PC_DB_ID
+    pkey_table:
+      database: CALIBO_CLARITY_USECASE_DB_ASK
+      schema: DATAHUB
+      table: DIM_PROFIT_CENTRE
+    pkey_columns:
+    - PC_DB_ID
+- name: DIM_CUSTOMER
+  description: The table contains records of customers, including their identifying information and classification details.
+    Each record describes a single customer and includes attributes such as customer type, geographic location (country and
+    region), contact details, and validity period indicating the active status of the record.
+  base_table:
+    database: CALIBO_CLARITY_USECASE_DB_ASK
+    schema: DATAHUB
+    table: DIM_CUSTOMER
+  dimensions:
+  - name: ACTV_IND
+    description: Indicator flag denoting whether a customer is active.
+    expr: ACTV_IND
+    data_type: NUMBER
+    sample_values:
+    - '1'
+  - name: CNTRY
+    description: The country associated with the customer.
+    expr: CNTRY
+    data_type: VARCHAR
+    sample_values:
+    - United States
+    - United Kingdom
+    - Germany
+  - name: CUST_ADD
+    description: The full address of the customer including street, district, and region.
+    expr: CUST_ADD
+    data_type: VARCHAR
+    sample_values:
+    - 501A,east street,Europe
+    - 600B, North Road,Europe
+    - 501A,east street,Americas
+  - name: CUST_CONTACT
+    description: Customer contact number associated with each customer record.
+    expr: CUST_CONTACT
+    data_type: NUMBER
+    sample_values:
+    - '5087602860'
+    - '5078769348'
+    - '6081082812'
+  - name: CUST_DB_ID
+    description: The unique numeric identifier assigned to each customer in the database.
+    expr: CUST_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '125'
+    - '19'
+    - '18'
+  - name: CUST_EMAIL_ID
+    description: The email address associated with a customer.
+    expr: CUST_EMAIL_ID
+    data_type: VARCHAR
+    sample_values:
+    - St M8165@company.com
+    - Univ8676@company.com
+    - Grou3769@company.com
+  - name: CUST_ID
+    description: Unique identifier assigned to each customer.
+    expr: CUST_ID
+    data_type: VARCHAR
+    sample_values:
+    - '362001731'
+    - '362004753'
+    - '362000459'
+  - name: CUST_NM
+    description: The name or identifier associated with a customer.
+    expr: CUST_NM
+    data_type: VARCHAR
+    sample_values:
+    - DAce4990
+    - talSpir4244
+    - TERHLE5024
+  - name: CUST_PINCODE
+    description: The postal pincode associated with a customer's location.
+    expr: CUST_PINCODE
+    data_type: NUMBER
+    sample_values:
+    - '893410'
+    - '920438'
+    - '840617'
+  - name: CUST_TYPE
+    description: The type or category of a customer.
+    expr: CUST_TYPE
+    data_type: VARCHAR
+    sample_values:
+    - CUST_3
+    - CUST_7
+    - CUST_4
+  - name: ENTITY_ID
+    description: Unique numeric identifier assigned to each customer entity.
+    expr: ENTITY_ID
+    data_type: NUMBER
+    sample_values:
+    - '100'
+    - '300'
+    - '200'
+  - name: INTERCOMPANY_CUST
+    description: Indicates whether a customer is an intercompany customer.
+    expr: INTERCOMPANY_CUST
+    data_type: VARCHAR
+    sample_values:
+    - 'false'
+    - 'true'
+  - name: MD5_CHECKSUM
+    description: MD5 checksum value used to detect changes or verify the integrity of customer records.
+    expr: MD5_CHECKSUM
+    data_type: VARCHAR
+    sample_values:
+    - MD5_CHECKSUM
+  - name: MODIFIED_BY
+    description: The user or process responsible for the most recent modification to the customer record.
+    expr: MODIFIED_BY
+    data_type: VARCHAR
+    sample_values:
+    - MANUAL_DATA
+  - name: REGN
+    description: The region associated with the customer.
+    expr: REGN
+    data_type: VARCHAR
+    sample_values:
+    - Europe
+    - Americas
+  - name: RUN_ID
+    description: Identifier for the specific execution run associated with a customer dimension record.
+    expr: RUN_ID
+    data_type: VARCHAR
+    sample_values:
+    - '1234'
+  - name: SRC_DEL_IND
+    description: Indicator flag denoting whether a customer record has been deleted in the source system.
+    expr: SRC_DEL_IND
+    data_type: NUMBER
+    sample_values:
+    - '0'
+  - name: STATUS
+    description: The current status of the customer.
+    expr: STATUS
+    data_type: VARCHAR
+    sample_values:
+    - Active
+  time_dimensions:
+  - name: CREATED_DTTM
+    description: The date and time when the customer record was created.
+    expr: CREATED_DTTM
+    data_type: TIMESTAMP_NTZ
+    sample_values:
+    - 2025-09-25T07:17:58.522+0000
+  - name: MODIFIED_DTTM
+    description: The date and time when the customer record was last modified.
+    expr: MODIFIED_DTTM
+    data_type: TIMESTAMP_NTZ
+    sample_values:
+    - 2025-09-25T07:17:58.522+0000
+  - name: VALID_FRM_DT
+    description: The date from which a customer record becomes valid.
+    expr: VALID_FRM_DT
+    data_type: DATE
+    sample_values:
+    - '2025-09-25'
+  - name: VALID_TO_DT
+    description: The date until which a customer record is considered valid.
+    expr: VALID_TO_DT
+    data_type: DATE
+    sample_values:
+    - '2999-12-31'
+  primary_key:
+    columns:
+    - CUST_DB_ID
+  foreign_keys:
+  - fkey_columns:
+    - ENTITY_ID
+    pkey_table:
+      database: CALIBO_CLARITY_USECASE_DB_ASK
+      schema: DATAHUB
+      table: DIM_ENTITY
+    pkey_columns:
+    - ENTITY_ID
+- name: DIM_ENTITY
+  description: The table contains records of organizational entities, each identified by a unique code and name. Each record
+    includes details about the entity's associated region, country, and currency configurations (local, reporting, and regional),
+    as well as its active status and validity period.
+  base_table:
+    database: CALIBO_CLARITY_USECASE_DB_ASK
+    schema: DATAHUB
+    table: DIM_ENTITY
+  dimensions:
+  - name: ACTV_IND
+    description: Active indicator flag denoting whether the entity record is currently active.
+    expr: ACTV_IND
+    data_type: NUMBER
+    sample_values:
+    - '1'
+  - name: CNTRY_CD
+    description: Two-letter country codes representing the countries associated with each entity.
+    expr: CNTRY_CD
+    data_type: VARCHAR
+    sample_values:
+    - FR
+    - US
+    - IL
+  - name: ENTITY_CD
+    description: The code identifying a legal entity.
+    expr: ENTITY_CD
+    data_type: VARCHAR
+    sample_values:
+    - ISL_LE
+    - FRA_LE
+    - USA_LE
+  - name: ENTITY_ID
+    description: Unique numeric identifier for an entity.
+    expr: ENTITY_ID
+    data_type: NUMBER
+    sample_values:
+    - '200'
+    - '100'
+    - '300'
+  - name: ENTITY_NM
+    description: The name of the entity.
+    expr: ENTITY_NM
+    data_type: VARCHAR
+    sample_values:
+    - SAMP Entity Israel
+    - SAMP Entity Unites States
+    - SAMP Entity France
+  - name: LOCAL_CRNCY_CD
+    description: The local currency code associated with an entity.
+    expr: LOCAL_CRNCY_CD
+    data_type: VARCHAR
+    sample_values:
+    - EUR
+    - ILS
+    - USD
+  - name: MD5_CHECKSUM
+    description: MD5 checksum value used to verify data integrity for each entity record.
+    expr: MD5_CHECKSUM
+    data_type: VARCHAR
+    sample_values:
+    - MD5_CHECKSUM
+  - name: MODIFIED_BY
+    description: The user or process responsible for the most recent modification to the record.
+    expr: MODIFIED_BY
+    data_type: VARCHAR
+    sample_values:
+    - MANUAL_DATA
+  - name: ORG_CD
+    description: Organization code.
+    expr: ORG_CD
+    data_type: VARCHAR
+  - name: REGN
+    description: The geographic region associated with the entity.
+    expr: REGN
+    data_type: VARCHAR
+    sample_values:
+    - Europe
+    - Americas
+  - name: REGN_CRNCY_CD
+    description: The regional currency code associated with an entity.
+    expr: REGN_CRNCY_CD
+    data_type: VARCHAR
+    sample_values:
+    - EUR
+    - ILS
+    - USD
+  - name: REPT_CRNCY_CD
+    description: The reporting currency code associated with an entity.
+    expr: REPT_CRNCY_CD
+    data_type: VARCHAR
+    sample_values:
+    - USD
+  - name: RUN_ID
+    description: Identifier for a specific execution run.
+    expr: RUN_ID
+    data_type: VARCHAR
+    sample_values:
+    - '12345'
+  - name: SEG_DB_ID
+    description: The unique identifier for a segment database.
+    expr: SEG_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '4'
+    - '3'
+  - name: SRC_DEL_IND
+    description: Indicator flag denoting whether a record has been deleted in the source system.
+    expr: SRC_DEL_IND
+    data_type: NUMBER
+    sample_values:
+    - '0'
+  - name: SRC_SYS_NM
+    description: The name of the source system from which the entity data originates.
+    expr: SRC_SYS_NM
+    data_type: VARCHAR
+    sample_values:
+    - SAP
+  time_dimensions:
+  - name: ACTIVE_FROM_DT
+    description: The date from which an entity became active.
+    expr: ACTIVE_FROM_DT
+    data_type: DATE
+    sample_values:
+    - '2023-01-01'
+  - name: ACTIVE_TO_DT
+    description: The date until which the entity record is considered active.
+    expr: ACTIVE_TO_DT
+    data_type: DATE
+    sample_values:
+    - '2034-01-01'
+  - name: CREATED_DTTM
+    description: The date and time when the entity record was created.
+    expr: CREATED_DTTM
+    data_type: TIMESTAMP_NTZ
+    sample_values:
+    - 2025-06-11T04:45:53.071+0000
+  - name: MODIFIED_DTTM
+    description: The date and time when the entity record was last modified.
+    expr: MODIFIED_DTTM
+    data_type: TIMESTAMP_NTZ
+    sample_values:
+    - 2025-06-11T04:45:53.071+0000
+  - name: VALID_FRM_DT
+    description: The date from which an entity's record or status becomes valid.
+    expr: VALID_FRM_DT
+    data_type: DATE
+    sample_values:
+    - '2025-08-07'
+  - name: VALID_TO_DT
+    description: The date until which the entity record is considered valid.
+    expr: VALID_TO_DT
+    data_type: DATE
+    sample_values:
+    - '2999-12-31'
+  primary_key:
+    columns:
+    - ENTITY_ID
+  foreign_keys:
+  - fkey_columns:
+    - SEG_DB_ID
+    pkey_table:
+      database: CALIBO_CLARITY_USECASE_DB_ASK
+      schema: DATAHUB
+      table: DIM_SEGMENT
+    pkey_columns:
+    - SEG_DB_ID
+- name: DIM_TXN_TYPE
+  description: The table contains records of transaction type definitions used for classification and reference purposes.
+    Each record represents a distinct transaction type and includes identifying details, validity date ranges, and active
+    status indicators to reflect the current state of each type.
+  base_table:
+    database: CALIBO_CLARITY_USECASE_DB_ASK
+    schema: DATAHUB
+    table: DIM_TXN_TYPE
+  dimensions:
+  - name: ACTV_IND
+    description: Active indicator flag used to denote whether a transaction type record is currently active or inactive.
+    expr: ACTV_IND
+    data_type: NUMBER
+    sample_values:
+    - '1'
+  - name: ENTITY_ID
+    description: Unique numeric identifier for an entity associated with a transaction type.
+    expr: ENTITY_ID
+    data_type: NUMBER
+    sample_values:
+    - '200'
+    - '100'
+    - '300'
+  - name: MD5_CHECKSUM
+    description: MD5 checksum value used to verify data integrity.
+    expr: MD5_CHECKSUM
+    data_type: VARCHAR
+    sample_values:
+    - MD5_CHECKSUM
+  - name: MODIFIED_BY
+    description: The user or process responsible for the last modification of the record.
+    expr: MODIFIED_BY
+    data_type: VARCHAR
+    sample_values:
+    - MANUAL_DATA
+  - name: RUN_ID
+    description: Unique identifier associated with a specific execution run.
+    expr: RUN_ID
+    data_type: VARCHAR
+    sample_values:
+    - '1234'
+  - name: SRC_DEL_IND
+    description: Indicator flag denoting whether a record has been deleted in the source system.
+    expr: SRC_DEL_IND
+    data_type: NUMBER
+    sample_values:
+    - '0'
+  - name: TXN_CD
+    description: The transaction code used to identify or classify a transaction type.
+    expr: TXN_CD
+    data_type: VARCHAR
+    sample_values:
+    - 02-Mar
+    - חלז
+    - NRT
+  - name: TXN_NM
+    description: The name of the transaction type.
+    expr: TXN_NM
+    data_type: VARCHAR
+    sample_values:
+    - Bank Transfer
+    - Return Customer Payment
+    - 2/3 VAT
+  - name: TXN_TYPE_DB_ID
+    description: The unique numeric identifier for a transaction type.
+    expr: TXN_TYPE_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '10'
+    - '87'
+    - '50'
+  - name: TXN_TYPE_ID
+    description: Unique identifier for a transaction type.
+    expr: TXN_TYPE_ID
+    data_type: VARCHAR
+    sample_values:
+    - VAT
+    - NRT
+    - CCM
+  time_dimensions:
+  - name: CREATED_DTTM
+    description: The date and time when the transaction type record was created.
+    expr: CREATED_DTTM
+    data_type: TIMESTAMP_NTZ
+    sample_values:
+    - 2025-09-22T04:21:20.169+0000
+  - name: MODIFIED_DTTM
+    description: The date and time when the transaction type record was last modified.
+    expr: MODIFIED_DTTM
+    data_type: TIMESTAMP_NTZ
+    sample_values:
+    - 2025-09-22T04:21:20.169+0000
+  - name: VALID_FRM_DT
+    description: The date from which a transaction type record becomes valid.
+    expr: VALID_FRM_DT
+    data_type: DATE
+    sample_values:
+    - '2025-09-22'
+  - name: VALID_TO_DT
+    description: The date until which a transaction type record is considered valid.
+    expr: VALID_TO_DT
+    data_type: DATE
+    sample_values:
+    - '2999-12-31'
+  primary_key:
+    columns:
+    - TXN_TYPE_DB_ID
+  foreign_keys:
+  - fkey_columns:
+    - ENTITY_ID
+    pkey_table:
+      database: CALIBO_CLARITY_USECASE_DB_ASK
+      schema: DATAHUB
+      table: DIM_ENTITY
+    pkey_columns:
+    - ENTITY_ID
+- name: FACT_GL_TRANSACTION
+  description: The table contains records of general ledger financial transactions, capturing individual line items within
+    accounting documents. Each record represents a single transaction row and includes details about the fiscal period, document
+    status, currency and exchange rates, and debit/credit amounts.
+  base_table:
+    database: CALIBO_CLARITY_USECASE_DB_ASK
+    schema: DATAHUB
+    table: FACT_GL_TRANSACTION
+  dimensions:
+  - name: ACCT_DOC_NBR
+    description: The accounting document number associated with a general ledger transaction.
+    expr: ACCT_DOC_NBR
+    data_type: NUMBER
+    sample_values:
+    - '23002214'
+    - '23006076'
+    - '23010300'
+  - name: ACCT_DOC_ROW_ID
+    description: The row identifier for an accounting document.
+    expr: ACCT_DOC_ROW_ID
+    data_type: NUMBER
+    sample_values:
+    - '1'
+    - '43'
+    - '2'
+  - name: ACCT_ROW_TEXT
+    description: A column holding data of type VARCHAR(30).
+    expr: ACCT_ROW_TEXT
+    data_type: VARCHAR
+  - name: APPROVED_BY_USER_DB_ID
+    description: The database identifier of the user who approved the general ledger transaction.
+    expr: APPROVED_BY_USER_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '976'
+    - '931'
+    - '901'
+  - name: ASSET_DB_ID
+    description: The unique identifier for an asset in the database.
+    expr: ASSET_DB_ID
+    data_type: NUMBER
+  - name: BU_DB_ID
+    description: The unique identifier for a business unit in the database.
+    expr: BU_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '3'
+    - '4'
+    - '1'
+  - name: BUD_DB_ID
+    description: The identifier referencing the associated budget database record.
+    expr: BUD_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '885'
+    - '306'
+    - '2616'
+  - name: CALENDAR_DB_ID
+    description: The database identifier linking to the calendar dimension.
+    expr: CALENDAR_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '3231'
+    - '2959'
+    - '2939'
+  - name: CC_DB_ID
+    description: The unique identifier for the cost center in the database.
+    expr: CC_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '14'
+    - '33'
+    - '8'
+  - name: COA_DB_ID
+    description: The database identifier for the Chart of Accounts entry associated with a general ledger transaction.
+    expr: COA_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '492'
+    - '334'
+    - '126'
+  - name: CUST_DB_ID
+    description: The unique identifier for a customer in the database.
+    expr: CUST_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '1546'
+    - '499'
+    - '476'
+  - name: CUST_INVOICE_ID
+    description: Customer invoice identifier associated with a general ledger transaction.
+    expr: CUST_INVOICE_ID
+    data_type: VARCHAR
+    sample_values:
+    - SI23002765
+    - EI23EU0097
+    - Not Defined
+  - name: DEBIT_CREDIT_IND
+    description: Indicator that identifies whether a general ledger transaction is a debit or a credit.
+    expr: DEBIT_CREDIT_IND
+    data_type: VARCHAR
+    sample_values:
+    - C
+    - D
+  - name: DOC_CRNCY
+    description: The document currency used in the general ledger transaction.
+    expr: DOC_CRNCY
+    data_type: VARCHAR
+    sample_values:
+    - ILS
+    - USD
+    - EUR
+  - name: DOC_HEADER_TEXT
+    description: The header text or description associated with a general ledger transaction document.
+    expr: DOC_HEADER_TEXT
+    data_type: VARCHAR
+    sample_values:
+    - J Crawford 6.12.23 Travl
+    - AKH Vienna warrant recog
+    - 10/20/23 Payroll
+  - name: DOC_STATUS
+    description: The status of a general ledger transaction document.
+    expr: DOC_STATUS
+    data_type: VARCHAR
+    sample_values:
+    - Active
+  - name: ENTERED_BY_USER_DB_ID
+    description: The database identifier of the user who entered the general ledger transaction.
+    expr: ENTERED_BY_USER_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '91'
+    - '301'
+    - '354'
+  - name: ENTITY_ID
+    description: The unique identifier for the entity associated with a general ledger transaction.
+    expr: ENTITY_ID
+    data_type: NUMBER
+    sample_values:
+    - '100'
+    - '200'
+    - '300'
+  - name: FISCAL_PERIOD
+    description: The fiscal period number within a fiscal year associated with a general ledger transaction.
+    expr: FISCAL_PERIOD
+    data_type: NUMBER
+    sample_values:
+    - '1'
+    - '4'
+    - '12'
+  - name: FISCAL_YEAR
+    description: The fiscal year associated with the general ledger transaction.
+    expr: FISCAL_YEAR
+    data_type: NUMBER
+    sample_values:
+    - '2023'
+    - '2024'
+  - name: IS_INTERCOMPANY_TXN
+    description: Indicates whether a general ledger transaction is an intercompany transaction.
+    expr: IS_INTERCOMPANY_TXN
+    data_type: VARCHAR
+    sample_values:
+    - 'false'
+    - 'true'
+  - name: LOCAL_CRNCY
+    description: The local currency used in the general ledger transaction.
+    expr: LOCAL_CRNCY
+    data_type: VARCHAR
+    sample_values:
+    - USD
+    - EUR
+    - ILS
+  - name: MATERIAL_DB_ID
+    description: The database identifier for the material associated with a general ledger transaction.
+    expr: MATERIAL_DB_ID
+    data_type: NUMBER
+  - name: MD5_CHECKSUM
+    description: MD5 checksum value used to verify data integrity for each general ledger transaction record.
+    expr: MD5_CHECKSUM
+    data_type: VARCHAR
+    sample_values:
+    - MD5_CHECKSUM
+  - name: MODIFIED_BY
+    description: The user or process that last modified the general ledger transaction record.
+    expr: MODIFIED_BY
+    data_type: VARCHAR
+    sample_values:
+    - MANUAL_DATA
+  - name: PC_DB_ID
+    description: The unique identifier for a profit center database record.
+    expr: PC_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '1'
+    - '14'
+    - '2'
+  - name: PROJ_DB_ID
+    description: The database identifier for the project associated with the general ledger transaction.
+    expr: PROJ_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '10'
+    - '1'
+  - name: REPT_CRNCY
+    description: The reporting currency used for general ledger transactions.
+    expr: REPT_CRNCY
+    data_type: VARCHAR
+    sample_values:
+    - USD
+  - name: RUN_ID
+    description: Identifier for the run associated with a general ledger transaction.
+    expr: RUN_ID
+    data_type: VARCHAR
+    sample_values:
+    - '1234'
+  - name: TXN_TYPE_DB_ID
+    description: The database identifier for the transaction type associated with a general ledger transaction.
+    expr: TXN_TYPE_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '11'
+    - '47'
+    - '62'
+  - name: VENDOR_DB_ID
+    description: The unique database identifier for a vendor associated with a general ledger transaction.
+    expr: VENDOR_DB_ID
+    data_type: NUMBER
+    sample_values:
+    - '263'
+    - '11003'
+  - name: VENDOR_INVOICE_ID
+    description: The unique identifier assigned to a vendor invoice.
+    expr: VENDOR_INVOICE_ID
+    data_type: VARCHAR
+    sample_values:
+    - SI23002765
+    - SI23003957
+  time_dimensions:
+  - name: CREATED_DTTM
+    description: The date and time when the general ledger transaction record was created.
+    expr: CREATED_DTTM
+    data_type: TIMESTAMP_NTZ
+    sample_values:
+    - 2025-11-06T03:49:16.648+0000
+  - name: CUST_INVOICE_DT
+    description: The date on which a customer invoice was issued.
+    expr: CUST_INVOICE_DT
+    data_type: DATE
+    sample_values:
+    - '2023-12-31'
+    - '2023-11-05'
+    - '2023-10-01'
+  - name: DOC_ENTRY_DT
+    description: The date on which a general ledger transaction document was entered.
+    expr: DOC_ENTRY_DT
+    data_type: DATE
+    sample_values:
+    - '2023-09-01'
+    - '2023-06-27'
+    - '2023-11-05'
+  - name: DOC_POSTING_DT
+    description: The date on which a general ledger document was posted.
+    expr: DOC_POSTING_DT
+    data_type: DATE
+    sample_values:
+    - '2024-01-06'
+    - '2024-01-09'
+    - '2024-01-07'
+  - name: MODIFIED_DTTM
+    description: The date and time when the general ledger transaction record was last modified.
+    expr: MODIFIED_DTTM
+    data_type: TIMESTAMP_NTZ
+    sample_values:
+    - 2025-11-06T03:49:16.648+0000
+  - name: VENDOR_INVOICE_DT
+    description: The date of the vendor invoice associated with the general ledger transaction.
+    expr: VENDOR_INVOICE_DT
+    data_type: DATE
+  facts:
+  - name: AMOUNT_IN_DOC_CRNCY
+    description: The monetary amount of a general ledger transaction expressed in the document currency.
+    expr: AMOUNT_IN_DOC_CRNCY
+    data_type: FLOAT
+    sample_values:
+    - '616.45'
+    - '10.74'
+    - '134.21'
+  - name: AMOUNT_IN_LOCAL_CRNCY
+    description: The transaction amount expressed in the local currency.
+    expr: AMOUNT_IN_LOCAL_CRNCY
+    data_type: FLOAT
+    sample_values:
+    - '1.81'
+    - '7.39'
+    - '1046.83'
+  - name: AMOUNT_IN_REPT_CRNCY
+    description: The transaction amount expressed in the reporting currency.
+    expr: AMOUNT_IN_REPT_CRNCY
+    data_type: FLOAT
+    sample_values:
+    - '0.66'
+    - '1987.33'
+    - '0.4'
+  - name: EXCH_RATE_DOC_TO_GROUP
+    description: The exchange rate used to convert document currency to group currency.
+    expr: EXCH_RATE_DOC_TO_GROUP
+    data_type: FLOAT
+  - name: EXCH_RATE_DOC_TO_LOCAL
+    description: The exchange rate used to convert document currency to local currency.
+    expr: EXCH_RATE_DOC_TO_LOCAL
+    data_type: FLOAT
+  primary_key:
+    columns:
+    - ENTITY_ID
+    - ACCT_DOC_NBR
+    - ACCT_DOC_ROW_ID
+    - FISCAL_YEAR
+    - FISCAL_PERIOD
+    - COA_DB_ID
+  foreign_keys:
+  - fkey_columns:
+    - BUD_DB_ID
+    pkey_table:
+      database: CALIBO_CLARITY_USECASE_DB_ASK
+      schema: DATAHUB
+      table: DIM_BUDGET
+    pkey_columns:
+    - BUD_DB_ID
+  - fkey_columns:
+    - BU_DB_ID
+    pkey_table:
+      database: CALIBO_CLARITY_USECASE_DB_ASK
+      schema: DATAHUB
+      table: DIM_BUSINESS_UNIT
+    pkey_columns:
+    - BU_DB_ID
+  - fkey_columns:
+    - CALENDAR_DB_ID
+    pkey_table:
+      database: CALIBO_CLARITY_USECASE_DB_ASK
+      schema: DATAHUB
+      table: DIM_CALENDAR
+    pkey_columns:
+    - CALENDAR_DB_ID
+  - fkey_columns:
+    - CC_DB_ID
+    pkey_table:
+      database: CALIBO_CLARITY_USECASE_DB_ASK
+      schema: DATAHUB
+      table: DIM_COST_CENTRE
+    pkey_columns:
+    - CC_DB_ID
+  - fkey_columns:
+    - ENTITY_ID
+    pkey_table:
+      database: CALIBO_CLARITY_USECASE_DB_ASK
+      schema: DATAHUB
+      table: DIM_ENTITY
+    pkey_columns:
+    - ENTITY_ID
+  - fkey_columns:
+    - ASSET_DB_ID
+    pkey_table:
+      database: CALIBO_CLARITY_USECASE_DB_ASK
+      schema: DATAHUB
+      table: DIM_FIXED_ASSET
+    pkey_columns:
+    - ASSET_DB_ID
+  - fkey_columns:
+    - PC_DB_ID
+    pkey_table:
+      database: CALIBO_CLARITY_USECASE_DB_ASK
+      schema: DATAHUB
+      table: DIM_PROFIT_CENTRE
+    pkey_columns:
+    - PC_DB_ID
+  - fkey_columns:
+    - PROJ_DB_ID
+    pkey_table:
+      database: CALIBO_CLARITY_USECASE_DB_ASK
+      schema: DATAHUB
+      table: DIM_PROJECT
+    pkey_columns:
+    - PROJ_DB_ID
+  - fkey_columns:
+    - APPROVED_BY_USER_DB_ID
+    pkey_table:
+      database: CALIBO_CLARITY_USECASE_DB_ASK
+      schema: DATAHUB
+      table: DIM_USER
+    pkey_columns:
+    - USER_DB_ID
+  - fkey_columns:
+    - ENTERED_BY_USER_DB_ID
+    pkey_table:
+      database: CALIBO_CLARITY_USECASE_DB_ASK
+      schema: DATAHUB
+      table: DIM_USER
+    pkey_columns:
+    - USER_DB_ID
+relationships:
+- name: FACT_GL_TRANSACTION_TO_DIM_ENTITY
+  left_table: FACT_GL_TRANSACTION
+  right_table: DIM_ENTITY
+  join_type: inner
+  relationship_type: many_to_one
+  relationship_columns:
+  - left_column: ENTITY_ID
+    right_column: ENTITY_ID
+- name: FACT_GL_TRANSACTION_TO_DIM_CAL
+  left_table: FACT_GL_TRANSACTION
+  right_table: DIM_CALENDAR
+  join_type: inner
+  relationship_type: many_to_one
+  relationship_columns:
+  - left_column: CALENDAR_DB_ID
+    right_column: CALENDAR_DB_ID
+- name: FACT_GL_TRANSACTION_TO_DIM_TXN_TYPE
+  left_table: FACT_GL_TRANSACTION
+  right_table: DIM_TXN_TYPE
+  join_type: inner
+  relationship_type: many_to_one
+  relationship_columns:
+  - left_column: TXN_TYPE_DB_ID
+    right_column: TXN_TYPE_DB_ID
+- name: FACT_GL_TRANSACTION_TO_DIM_CUST
+  left_table: FACT_GL_TRANSACTION
+  right_table: DIM_CUSTOMER
+  join_type: inner
+  relationship_type: many_to_one
+  relationship_columns:
+  - left_column: CUST_DB_ID
+    right_column: CUST_DB_ID
+- name: FACT_GL_TRANSACTION_TO_DIM_CC
+  left_table: FACT_GL_TRANSACTION
+  right_table: DIM_COST_CENTRE
+  join_type: inner
+  relationship_type: many_to_one
+  relationship_columns:
+  - left_column: CC_DB_ID
+    right_column: CC_DB_ID
+sample_queries:
+- text: What is total revenue (in reporting currency) in the actual year 2024?
+  sql: select * from table where year = :year

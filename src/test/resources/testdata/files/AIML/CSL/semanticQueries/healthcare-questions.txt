@@ -1,0 +1,18 @@
+# Semantic query questions - Healthcare domain
+# One per line. Blank lines and '#' ignored.
+# Keep to one active question while DeepEval is on local Ollama.
+#
+# CORPUS: Healthcare domain documents (clinical guidelines, treatment protocols,
+# formularies, hospital policies). Questions should name something the documents
+# contain - vague questions get a clarifying reply and nothing to score.
+
+What are the treatment protocols and clinical guidelines documented for patient care?
+
+# --- alternatives, same corpus ---
+# What medications or drugs are listed in the formulary?
+# What are the eligibility criteria for patient admission?
+# What diagnostic procedures are described in the clinical guidelines?
+# What are the discharge criteria and post-care instructions documented?
+# What infection control procedures are outlined in the hospital policy?
+# What are the documented steps for emergency patient triage?
+# What preventive care and screening recommendations are described?

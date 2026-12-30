@@ -1,0 +1,45 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="AI Suite">
+    <parameter name="category" value="ai"/>
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="listeners.AllureListener"/>
+        <listener class-name="listeners.FailureAnalyticsListener"/>
+        <listener class-name="listeners.SuiteListener"/>
+        <listener class-name="listeners.TestListener"/>
+        <listener class-name="listeners.ExecutionStatusListener"/>
+    </listeners>
+
+    <!-- One suite for the whole CSL track. Filtering is done by Surefire, which
+         already passes -Dgroups through <groups>${groups}</groups> in the pom -
+         do NOT add a <groups> block here. A ${groups} placeholder in this file
+         is not substituted when the suite is run from the IDE, and TestNG then
+         compiles the literal text as a regex and fails.
+
+           mvn test -DsuiteXmlFile=testng-csl.xml -Dgroups=AIML_CSL_ONTOLOGY
+           mvn test -DsuiteXmlFile=testng-csl.xml -Dgroups=AIML_CSL_SEMANTIC_JOB
+           mvn test -DsuiteXmlFile=testng-csl.xml -Dgroups=AIML_CSL_SEMATIC_QUERY
+           mvn test -DsuiteXmlFile=testng-csl.xml -Dgroups=AIML_CSL
+
+         Groups available:
+           AIML_CSL                everything in the track
+           AIML_CSL_ONTOLOGY       ontology creation and validation
+           AIML_CSL_SEMANTIC_JOB   semantic job / data ingestion
+           AIML_CSL_SEMATIC_QUERY  semantic query and AIML validation
+           AIML_CSL_ONTOLOGY_UI    UI-only ontology cases (none written yet)
+
+         From IntelliJ, set the group in the TestNG run configuration itself
+         ("Group" in the Configuration tab). A -Dgroups VM argument is a Maven
+         property and the IDE runner ignores it.
+
+         DataSourceDiscoveryTest is deliberately in no group: it is a read-only
+         diagnostic that drives the Create Ontology wizard, so it must not fire
+         during a regression run. Use testng-discovery.xml for it. Running this
+         suite with no -Dgroups at all will pick it up along with everything
+         else, so always pass a group. -->
+    <test name="CSL">
+        <packages>
+            <package name="tests.ui.AIML.CSL"/>
+        </packages>
+    </test>
+</suite>

@@ -1,0 +1,5 @@
+id,age,status,score,system_flag,experience_years,salary,role,access_tier,email,username
+205,38,ACTIVE,89.0,VERIFIED,12,94000,ENG,ADMIN,julia.r@company.com,jroberts
+206,52,ACTIVE,93.4,OK,22,128000,MGR,OPERATOR,kevin.t@company.com,ktaylor
+207,27,ACTIVE,82.5,NEW,2,49000,HR,USER,laura.w@company.com,lwilson
+208,33,ACTIVE,98.0,ACTIVE_USER,9,85000,DES,STANDARD,marcus.l@company.com,mlee

@@ -1,0 +1,12 @@
+# Insurance claim CLM-001, job AutomationJobDoNotDelete1. One question per line; '#' ignored.
+# Name the claim and the document - a vague question gets a clarifying reply and no retrieval.
+
+What documents were submitted for claim CLM-001?
+# Expect all 7: claim form, KYC declaration, policy schedule, medical bills, diagnostic reports, discharge summary, investigation notes.
+
+# --- alternatives ---
+# What waiting periods and benefit limits apply under the CLM-001 policy schedule?
+# What is recorded in the hospital discharge summary for claim CLM-001?
+# What do the provider and investigation notes say about claim CLM-001?
+# What amounts are claimed in the medical bills and receipts for CLM-001?
+# What diagnosis is recorded in the diagnostic reports for claim CLM-001?

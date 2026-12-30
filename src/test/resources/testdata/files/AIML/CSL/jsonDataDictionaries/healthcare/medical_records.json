@@ -1,0 +1,72 @@
+[
+  {
+    "recordId": "REC-00001",
+    "patientId": "PAT-0004",
+    "recordType": "Blood Test",
+    "recordDate": "2026-01-08",
+    "result": "Abnormal"
+  },
+  {
+    "recordId": "REC-00002",
+    "patientId": "PAT-0012",
+    "recordType": "ECG",
+    "recordDate": "2026-03-31",
+    "result": "Abnormal"
+  },
+  {
+    "recordId": "REC-00003",
+    "patientId": "PAT-0015",
+    "recordType": "Lab Result",
+    "recordDate": "2026-07-13",
+    "result": "Inconclusive"
+  },
+  {
+    "recordId": "REC-00004",
+    "patientId": "PAT-0010",
+    "recordType": "ECG",
+    "recordDate": "2026-01-30",
+    "result": "Abnormal"
+  },
+  {
+    "recordId": "REC-00005",
+    "patientId": "PAT-0010",
+    "recordType": "Blood Test",
+    "recordDate": "2026-06-16",
+    "result": "Inconclusive"
+  },
+  {
+    "recordId": "REC-00006",
+    "patientId": "PAT-0006",
+    "recordType": "Lab Result",
+    "recordDate": "2026-05-31",
+    "result": "Abnormal"
+  },
+  {
+    "recordId": "REC-00007",
+    "patientId": "PAT-0010",
+    "recordType": "Lab Result",
+    "recordDate": "2026-03-23",
+    "result": "Normal"
+  },
+  {
+    "recordId": "REC-00008",
+    "patientId": "PAT-0005",
+    "recordType": "Blood Test",
+    "recordDate": "2025-10-08",
+    "result": "Normal"
+  },
+  {
+    "recordId": "REC-00009",
+    "patientId": "PAT-0003",
+    "recordType": "X-Ray",
+    "recordDate": "2025-11-22",
+    "result": "Normal"
+  },
+  {
+    "recordId": "REC-00010",
+    "patientId": "PAT-0003",
+    "recordType": "Lab Result",
+    "recordDate": "2025-09-17",
+    "result": "Abnormal"
+  }
+]

@@ -1,0 +1,195 @@
+[
+  {
+    "patientId": "PAT-0001",
+    "name": "Patient 1",
+    "dob": "1976-02-19",
+    "gender": "F",
+    "bloodType": "O-",
+    "allergies": [
+      "Penicillin",
+      "Aspirin"
+    ],
+    "chronicConditions": [
+      "Diabetes",
+      "Hypertension"
+    ]
+  },
+  {
+    "patientId": "PAT-0002",
+    "name": "Patient 2",
+    "dob": "1956-07-20",
+    "gender": "M",
+    "bloodType": "O-",
+    "allergies": [],
+    "chronicConditions": [
+      "Diabetes",
+      "Hypertension"
+    ]
+  },
+  {
+    "patientId": "PAT-0003",
+    "name": "Patient 3",
+    "dob": "1951-02-07",
+    "gender": "M",
+    "bloodType": "O+",
+    "allergies": [
+      "Shellfish"
+    ],
+    "chronicConditions": [
+      "Hypertension",
+      "Diabetes"
+    ]
+  },
+  {
+    "patientId": "PAT-0004",
+    "name": "Patient 4",
+    "dob": "1998-02-04",
+    "gender": "M",
+    "bloodType": "A-",
+    "allergies": [
+      "Shellfish"
+    ],
+    "chronicConditions": [
+      "Heart Disease"
+    ]
+  },
+  {
+    "patientId": "PAT-0005",
+    "name": "Patient 5",
+    "dob": "1954-08-24",
+    "gender": "F",
+    "bloodType": "A-",
+    "allergies": [
+      "Shellfish"
+    ],
+    "chronicConditions": [
+      "Hypertension"
+    ]
+  },
+  {
+    "patientId": "PAT-0006",
+    "name": "Patient 6",
+    "dob": "1959-11-19",
+    "gender": "M",
+    "bloodType": "B-",
+    "allergies": [
+      "Aspirin",
+      "Penicillin"
+    ],
+    "chronicConditions": [
+      "Diabetes"
+    ]
+  },
+  {
+    "patientId": "PAT-0007",
+    "name": "Patient 7",
+    "dob": "1958-10-12",
+    "gender": "M",
+    "bloodType": "AB+",
+    "allergies": [
+      "Peanuts"
+    ],
+    "chronicConditions": [
+      "Diabetes"
+    ]
+  },
+  {
+    "patientId": "PAT-0008",
+    "name": "Patient 8",
+    "dob": "1999-03-12",
+    "gender": "F",
+    "bloodType": "AB-",
+    "allergies": [
+      "Aspirin"
+    ],
+    "chronicConditions": []
+  },
+  {
+    "patientId": "PAT-0009",
+    "name": "Patient 9",
+    "dob": "2002-10-12",
+    "gender": "F",
+    "bloodType": "AB-",
+    "allergies": [
+      "Peanuts",
+      "Aspirin"
+    ],
+    "chronicConditions": [
+      "Asthma",
+      "Heart Disease"
+    ]
+  },
+  {
+    "patientId": "PAT-0010",
+    "name": "Patient 10",
+    "dob": "1994-03-04",
+    "gender": "F",
+    "bloodType": "B+",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  {
+    "patientId": "PAT-0011",
+    "name": "Patient 11",
+    "dob": "1984-12-05",
+    "gender": "F",
+    "bloodType": "O-",
+    "allergies": [],
+    "chronicConditions": [
+      "Hypertension",
+      "Asthma"
+    ]
+  },
+  {
+    "patientId": "PAT-0012",
+    "name": "Patient 12",
+    "dob": "1993-08-03",
+    "gender": "M",
+    "bloodType": "AB+",
+    "allergies": [
+      "Peanuts",
+      "Penicillin"
+    ],
+    "chronicConditions": []
+  },
+  {
+    "patientId": "PAT-0013",
+    "name": "Patient 13",
+    "dob": "1998-11-23",
+    "gender": "M",
+    "bloodType": "AB+",
+    "allergies": [
+      "Peanuts",
+      "Penicillin"
+    ],
+    "chronicConditions": [
+      "Heart Disease"
+    ]
+  },
+  {
+    "patientId": "PAT-0014",
+    "name": "Patient 14",
+    "dob": "1980-10-08",
+    "gender": "M",
+    "bloodType": "O+",
+    "allergies": [
+      "Aspirin"
+    ],
+    "chronicConditions": [
+      "Asthma",
+      "Heart Disease"
+    ]
+  },
+  {
+    "patientId": "PAT-0015",
+    "name": "Patient 15",
+    "dob": "1960-09-25",
+    "gender": "F",
+    "bloodType": "O-",
+    "allergies": [
+      "Shellfish",
+      "Peanuts"
+    ],
+    "chronicConditions": []
+  }
+]

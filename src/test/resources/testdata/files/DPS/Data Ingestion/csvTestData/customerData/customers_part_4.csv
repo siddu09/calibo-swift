@@ -1,0 +1,18 @@
+customer_id,first_name,last_name,email,phone,street_address,city,state_province,postal_code,country,created_at,loyalty_tier
+CUST-2901,Victoria,Reyes,vreyes.2901@example.com,+1-813-555-0148,401 E Jackson St,Tampa,FL,33602,US,2023-08-30T16:02:18Z,SILVER
+CUST-2514,Grayson,Hayes,ghayes.2514@example.com,+1-605-555-0195,500 9th St,Rapid City,SD,57701,US,2024-09-24T15:45:25Z,GOLD
+CUST-8672,Haley,Flores,hflores.8672@example.com,+1-701-555-0194,401 3rd Rd N,Fargo,ND,58102,US,2023-11-29T16:50:40Z,BRONZE
+CUST-3150,Annabelle,Fortin,afortin.3150@example.com,+1-418-555-0163,500 Boulevard Charest E,Quebec,QC,G1K 3J1,CA,2024-08-01T12:15:25Z,GOLD
+CUST-7934,Sofia,Navarro,snavarro.7934@example.es,+34-93-555-0162,Passeig de Gracia 45,Barcelona,CT,08007,ES,2024-04-10T14:15:35Z,PLATINUM
+CUST-5892,Avery,Howard,ahoward.5892@example.com,+1-404-555-0184,1075 Peachtree St NE,Atlanta,GA,30309,US,2024-08-09T08:20:50Z,SILVER
+CUST-9128,Felix,Gagnon,fgagnon.9128@example.com,+1-613-555-0196,160 Elgin Street,Ottawa,ON,K2P 2P7,CA,2024-02-03T09:20:15Z,SILVER
+CUST-8209,Mathieu,Simard,msimard.8209@example.com,+1-204-555-0108,360 Main St,Winnipeg,MB,R3C 3Z3,CA,2024-11-18T09:30:15Z,SILVER
+CUST-9814,Hudson,Evans,hevans.9814@example.com,+1-415-555-0178,555 California St,San Francisco,CA,94104,US,2025-01-12T15:40:35Z,BRONZE
+CUST-1903,Colton,Hughes,chughes.1903@example.com,+1-601-555-0125,200 S Lamar St,Jackson,MS,39201,US,2024-04-02T10:05:10Z,SILVER
+CUST-3810,Blake,Powell,bpowell.3810@example.com,+1-505-555-0147,120 S Federal Pl,Santa Fe,NM,87501,US,2024-06-14T08:30:12Z,PLATINUM
+CUST-7204,Sierra,Long,slong.7204@example.com,+1-205-555-0138,1901 6th Ave N,Birmingham,AL,35203,US,2023-07-09T15:20:30Z,BRONZE
+CUST-7590,Garrett,Simmons,gsimmons.7590@example.com,+1-307-555-0113,2020 Carey Ave,Cheyenne,WY,82001,US,2024-03-25T11:00:50Z,BRONZE
+CUST-4401,Lukas,Weber,lweber.4401@example.de,+49-30-555-0112,Friedrichstrasse 108,Berlin,BE,10117,DE,2023-08-04T16:40:00Z,PLATINUM
+CUST-1678,Dylan,Peterson,dpeterson.1678@example.com,+1-901-555-0145,100 N Main St,Memphis,TN,38103,US,2024-01-11T10:20:15Z,BRONZE
+CUST-4261,Kaden,Griffin,kgriffin.4261@example.com,+1-808-555-0154,1003 Bishop St,Honolulu,HI,96813,US,2024-01-16T18:20:10Z,SILVER
+CUST-1390,Tristan,Russell,trussell.1390@example.com,+1-907-555-0136,550 W 7th Ave,Anchorage,AK,99501,US,2023-09-02T11:40:00Z,GOLD

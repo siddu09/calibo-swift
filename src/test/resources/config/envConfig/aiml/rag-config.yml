@@ -1,0 +1,171 @@
+# RAG Builder automation config (Phase 1)
+# Values marked "spec" come from Structured_and_Unstructured_RAG_Workflow_Automation_Specification.docx.
+# TODO = still needed. Do NOT put secrets here - credentials come from env vars / -D properties.
+# Case IDs refer to RAG_Automation_Tracker.xlsx (DBX = Databricks UC, SFU = Unstructured Snowflake,
+# SFS = Structured Snowflake).
+
+environments:
+  qa:
+    tenant: "QA_Tenant_604134"
+    featureName: "RAG Automation Feature"
+    # Prerequisites lane (-Drag.lane=prerequisites): stable products live in this existing portfolio, titled
+    # {flow}.stableProductTitle + "_<ts>". The preflight checks those products (newest first), then existingPipeline.
+    prerequisites:
+      portfolioUrl: "https://accelerate-qa.calibo.com/portfolios/portfolio-view/cd61fc27-b23f-4ceb-bfe8-d4d56e1b4461"   # RAG Automation Portfolio_Do_not_delete
+      featureName: "RAG Automation Feature"
+    # Portfolio -> Product -> Feature are created per run from testdata/files/AIML/RAG/*.json
+    # (RagEndtoEndPipelineWorkflow). Feature creation may show a confirmation dialog -> click Yes.
+
+    # ---------------- Flow 1: Snowflake + Structured RAG Builder (SFS) ----------------
+    structured:
+      stableProductTitle: "RAG Retain Stable SFS"            # Retain mid-title: the _<ts> suffix would hide a trailing one from cleanup
+      failureTrigger: ""                                     # RAG_SFS_012 - TODO from RAG devs: TABLES:<t1;t2> that make the job fail
+      builderType: "STRUCTURED_RAG"
+      technologyTitle: "Structured RAG Builder"            # spec
+      dataLakeNodeTitle: "Snowflake"
+      ragInstance: "SNOWPARK-SF-RAG-DEV-TEAM"               # RAG Builder integration instance (QA, 2026-12-04)
+      snowflakeDatastore: "SF-RAG-DEV-TEAM"                 # Snowflake datastore (QA, 2026-12-04)
+      # Database / Schema / Warehouse auto-populate from the datastore; assert they are non-empty
+      # Jenkins #12 (2026-12-21): Select All now takes 46 tables (other teams' too) and the model came out with no
+      # relationships - pick the 8 TPCH tables the question sets ask about. "ALL" = Select All.
+      tableSelection: "CUSTOMER;ORDERS;LINEITEM;PART;PARTSUPP;SUPPLIER;NATION;REGION"
+      expectedTableCount: 31                                # spec says "approximately" - TODO confirm
+      expectedTables: []                                    # TODO list names (spec: assert names, not only count)
+      semanticViewNamePrefix: "ragview_"                    # + timestamp
+      existingSemanticViewName: "ragview_1222102909"        # on stable product f3efc93f (RAG Retain Stable SFS, job SUCCEEDED 2026-12-22). SFS_003 duplicate check
+      cortexAgentName: "RAGCortexAgent"                     # spec - no spaces; base name, each job adds _<ts>
+      existingCortexAgentName: "RAGCortexAgent_1222102909"  # same stable product - an agent from a FAILED job is not checked as a duplicate (Jenkins #13). SFS_004
+      agentDescription: "Automation-created analytics agent"
+      inferenceModels: ["Claude Opus 4.5", "Claude Opus 4.6"]   # spec - combination
+      orchestrationInstructionFile: "testdata/files/AIML/RAG/prompts/orchestration_instruction.txt"
+      responseFormatFile: "testdata/files/AIML/RAG/prompts/response_format.txt"
+      jobTimeoutMinutes: 60                                 # terminal status poll timeout - TODO confirm typical run time
+      # STABLE query pipeline: RAG_SFS_014-018 ask this one (when the preflight finds its Test Endpoint URL),
+      # so a failed build in today's run cannot fail them. Never create jobs on it.
+      # Built by Jenkins #7 (2026-12-11): all 14 SFS cases passed on it, job SUCCEEDED, agent RAGCortexAgent_1211083937.
+      # Previous: 2026-12-04 pipeline 977d0891-7fb3-4e51-82d8-ffbed6f7bd62 (product adede9ef-5db5-4cd5-b111-95ba727c922f).
+      existingPipeline:
+        dpsUrl: "https://accelerate-qa.calibo.com/projects/data-flow-designer?pipelineDetailsId=74cdebb3-160e-4937-bd5d-b38e708f742d&projectId=f3c29b68-3aa3-4bbe-b036-7e592f1ee9d1&releaseId=eb787dc8-c053-44ac-9ceb-9e17876941fc&streamId=44938ef2-7f98-40a4-8b0b-69ddae20d593"   # from the product's Data Pipelines tab (draft)
+        productPageUrl: "https://accelerate-qa.calibo.com/projects/project-view/f3c29b68-3aa3-4bbe-b036-7e592f1ee9d1"
+        featureName: "RAG Automation Feature"
+
+    # ---------------- Flow 2: Databricks Unity Catalog + RAG Builder (DBX) ----------------
+    databricks:
+      stableProductTitle: "RAG Retain Stable DBX"
+      failureTrigger: ""                                     # RAG_DBX_034/035 - TODO from RAG devs: SOURCE:<sourceSelection> that makes the job fail
+      builderType: "RAG_BUILDER"
+      technologyTitle: "RAG Builder"                        # spec
+      dataLakeNodeTitle: "Databricks Unity Catalog"          # node title on the canvas - TODO confirm
+      unityCatalogInstance: "RAG_Dbx_Trail_dec14"           # Data Integration -> Databricks (user, 2026-12-17); was "Gen AI RAG QA New"
+      existingUnityCatalog: "RAG_DB_Test_dec14"             # Databases datastore, source AND target (user, 2026-12-17); was "QA-Catalog-CSL-UC-2026 - Retained" (catalog dev_poc)
+      schemaName: "dev_schema"                              # RAG_DB_Test_dec14 -> catalog dev_poc, schema dev_schema (user, 2026-12-17); docs in dev_poc.dev_schema.rag_auto
+      volumeName: "rag_auto"                                # holds Agronomy_Field_Practices_Reference.pdf + Regional_Field_Advisor_Directory_TestPII.pdf at the root
+      sourceFolder: ""                                      # documents sit at the volume root
+      sourceSelection: "FILE:Agronomy_Field_Practices_Reference.pdf"   # exact file - the PII doc shares the volume
+      extraVolumes:                                         # needed for DBX 4,5,6,7,10 - TODO
+        secondManaged: ""
+        external: ""
+      vectorConfig:
+        mode: "NEW"                                         # spec - NEW or EXISTING
+        configurationName: "VectorDB"                       # spec (NEW) - TODO make unique per run?
+        existingConfigurationName: ""                       # TODO for EXISTING mode
+        customSettings: true
+        embeddingModel: "databricks-bge-large-en"           # spec - auto-selected default
+        embeddingDimensions: 1024                           # spec
+        chunkingStrategy: "recursive"                       # recursive (default) or deterministic - lowercase, as the dropdown shows
+        chunkSize: 512                                      # spec
+        overlapPercent: 20                                  # spec
+        vectorSearchEndpoint: "rag_automation_endpoint"   # automation-owned: first run creates it, later runs reuse it (test_index_timeout_donot_delete is not on Gen AI RAG QA New, 2026-12-08)
+        indexNamePrefix: "index_"                           # spec - + timestamp
+      llmModel: "databricks-gemini-3-5-flash"               # spec
+      servingEndpointName: "rag_auto_<ts>"                # unique per job - reusing an existing name is not a valid business case (dev, 2026-12-08); rag_auto_ prefix lets cleanup find them
+      clusterName: "GEN AI RAG BUILDER QA"                  # spec
+      jobTimeoutMinutes: 90                                 # chunk + embed + index + endpoint deploy - TODO confirm
+      # STABLE query pipeline for RAG_DBX_017, 024-029, 033 (the preflight checks its Test Endpoint; if unhealthy the
+      # query cases ask this run's pipeline). Never create jobs on it; the end-of-run cleanup never deletes this product.
+      # Built 2026-12-18 on QA (RAG_Dbx_Trail_dec14 / RAG_DB_Test_dec14): job SUCCEEDED, endpoint answered the PDF questions.
+      existingPipeline:
+        dpsUrl: "https://accelerate-qa.calibo.com/projects/data-flow-designer?pipelineDetailsId=6347f0bf-be30-4a60-97a4-6981112b8d62&projectId=17afbdb8-bd76-415d-b9a7-ccf2fc23a336&releaseId=8b4f7394-d258-479c-8197-316b93963bef&streamId=b720c785-1f7d-4f62-80d9-555349792e4a"
+        productPageUrl: "https://accelerate-qa.calibo.com/projects/project-view/17afbdb8-bd76-415d-b9a7-ccf2fc23a336"
+        featureName: "RAG Automation Feature"
+      # Matrix values for DBX 13-33 - TODO from devs
+      embeddingModels:
+        - { name: "databricks-gte-large-en",         dimensions: [1024], chunkSize: { min: 1, max: 32768 } }   # live 2026-12-09
+        - { name: "databricks-bge-large-en",         dimensions: [1024], chunkSize: { min: 1, max: 32768 } }
+        - { name: "databricks-qwen3-embedding-0-6b", dimensions: [32, 64, 128, 256, 512, 1024], chunkSize: { min: 1, max: 32768 } }   # option text uses 0-6b
+      overlapPercents: [20, 50]                             # allowed 0-75 (live 2026-12-09)
+      maxOutputTokens: { min: 4000, max: 64000 }            # LLM step, live 2026-12-09
+      temperature: { min: 0, max: 1 }                       # LLM step clamps to 0-1
+
+    # ---------------- Unstructured Snowflake (SFU) - NOT in the spec ----------------
+    # Live QA map 2026-12-21: RAG Builder > Snowpark > Unstructured RAG Builder (canvas title "SF Unstructured RAG").
+    # Job wizard: Job Name > Source (Stage + files) > Vector DB > Cortex Agent > Target > Notifications.
+    snowflakeUnstructured:
+      stableProductTitle: "RAG Retain Stable SFU"
+      ragInstance: "SNOWPARK-SF-RAG-DEV-TEAM"   # "Snowflake Unstructured RAG Instance" (QA 2026-12-21)
+      datastore: "SF-RAG-DEV-TEAM"              # Source step shows Database DEV_DB, Schema TPCH_SF10_QA
+      internalStage: "RAG_TEST_STAGE"          # INTERNAL stage (QA 2026-12-21); other teams' PDFs at its root
+      externalS3Stage: "CUSTOMER_STAGE"        # the only EXTERNAL stage offered - TODO confirm it holds test files
+      sourceFolder: "rag_auto"                 # holds Agronomy_Field_Practices_Reference.pdf + Regional_Field_Advisor_Directory_TestPII.pdf (uploaded 2026-12-21)
+      sourceSelection: "FILE:Agronomy_Field_Practices_Reference.pdf"
+      vectorConfig:
+        configurationName: "sfu_vdb_<ts>"
+        embeddingModel: "snowflake-arctic-embed-m-v1.5"   # default; also -l-v2.0, -l-v2.0-8k, voyage-multilingual-2
+        chunkingStrategy: "RECURSIVE"                     # RECURSIVE (default) or MARKDOWNHEADER - no Deterministic
+        chunkSize: 1840                                   # wizard default
+        overlapPercent: 25                                # wizard default
+        cortexSearchServiceName: "RAG_SEARCH_<ts>"
+        retrievalStrategy: "Vector"                       # Vector or Hybrid
+        topK: 10                                          # 5-30
+        targetResults: 5                                  # 5-30 and <= topK
+        topKMin: 5                                        # RAG_SFU_027 boundaries (wizard shows 5-30)
+        topKMax: 30
+      cortexAgentName: "RAGSfuAgent_<ts>"
+      agentDescription: "Automation-created unstructured RAG agent"
+      inferenceModel: "Claude Opus 4.5"
+      orchestrationInstructionFile: "testdata/files/AIML/RAG/prompts/orchestration_instruction.txt"
+      responseFormatFile: "testdata/files/AIML/RAG/prompts/response_format.txt"
+      jobTimeoutMinutes: 45                                # one 43 KB PDF took ~10 min (QA 2026-12-21)
+      unsupportedFolder: ""                                # RAG_SFU_006 - TODO folder in the internal stage with CSV/XLSX/ZIP/PNG files
+      responseSlaSeconds: ""                               # RAG_SFU_028 - TODO agreed SLA for one question set; blank = report only
+      failureTrigger: ""                                   # forced failure - TODO from RAG devs: SOURCE:<sourceSelection>
+      # STABLE query pipeline for RAG_SFU_021-026. Never create jobs on it; the end-of-run cleanup never deletes this product.
+      # Built 2026-12-21 (SFU_001 in the bridge): job SUCCEEDED on rag_auto/Agronomy_Field_Practices_Reference.pdf,
+      # search service RAG_SEARCH_1221210736, agent RAGSfuAgent_1221210736; Conversa answered from the PDF.
+      existingPipeline:
+        dpsUrl: "https://accelerate-qa.calibo.com/projects/data-flow-designer?pipelineDetailsId=e4a5f252-1099-4c9b-880e-960753dcce1d&projectId=f7422dba-2916-42aa-9901-e66ce1d12060&releaseId=4efc90be-226f-42c4-932e-06ce8dcab496&streamId=8d8faca9-cff4-4cb1-824c-f7b59afdfa5b"
+        productPageUrl: "https://accelerate-qa.calibo.com/projects/project-view/f7422dba-2916-42aa-9901-e66ce1d12060"
+        featureName: "RAG Automation Feature"
+
+    notifications:               # SFU 46-47, SFS 22-25
+      sqsConfigurationName: "SQS-QA-latest"   # offered in the Notifications step (QA 2026-12-21)
+      snsConfigurationName: "SNS-QA-latest"   # offered in the Notifications step (QA 2026-12-21)
+      sqsQueueUrl: ""          # TODO - only needed to read the events back
+      snsTopicArn: ""          # TODO - only needed to read the events back
+
+    evaluation:
+      judge: "ollama/llama3:8b"  # component map - local judge, same as CSL
+      # Per-metric thresholds. Spec examples (0.70/0.80/...) vs component map (relevancy >= 0.50)
+      # vs current code (ragEvaluationThreshold=0.30) - TODO agree final numbers.
+      thresholds:
+        answerRelevancy: 0.70
+        faithfulness: 0.80        # needs real retrieval context from endpoint - TODO confirm exposed
+        contextualPrecision: 0.70
+        contextualRecall: 0.75
+        contextualRelevancy: 0.70
+        entityCoverage: 1.00      # deterministic, structured flow
+        hallucinatedEntities: 0
+      datasetFile: ""             # TODO schema: id, flow, question, expected_output,
+                                  # expected_entities, retrieval_context, metric_thresholds, tags
+
+  uat:
+    tenant: "UAT_ Tenant280673"
+    # Only the instance names are known so far; copy the remaining qa keys before running on UAT.
+    structured:
+      ragInstance: "RAG_Snowpark_UAT_New1"     # SF integration instance
+      snowflakeDatastore: "RAG_SF_UAT_NEW1"    # SF datastore
+    snowflakeUnstructured:
+      ragInstance: "RAG_Snowpark_UAT_New1"
+      datastore: "RAG_SF_UAT_NEW1"
+    databricks:
+      unityCatalogInstance: "RAG_Dbx_UAT"      # Dbx integration

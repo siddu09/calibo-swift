@@ -1,0 +1,194 @@
+[
+  {
+    "licenseId": "LIC-00001",
+    "contentId": "CONTENT-03170",
+    "licenseType": "Non-exclusive",
+    "territories": [
+      "Australia",
+      "UK"
+    ],
+    "startDate": "2026-08-03",
+    "endDate": "2027-08-03",
+    "maxStreamingHours": 10000,
+    "usedStreamingHours": 1673
+  },
+  {
+    "licenseId": "LIC-00002",
+    "contentId": "CONTENT-02367",
+    "licenseType": "Non-exclusive",
+    "territories": [
+      "Canada",
+      "Australia",
+      "US"
+    ],
+    "startDate": "2026-08-06",
+    "endDate": "2027-08-06",
+    "maxStreamingHours": 10000,
+    "usedStreamingHours": 1140
+  },
+  {
+    "licenseId": "LIC-00003",
+    "contentId": "CONTENT-04213",
+    "licenseType": "Exclusive",
+    "territories": [
+      "India"
+    ],
+    "startDate": "2026-08-04",
+    "endDate": "2027-08-04",
+    "maxStreamingHours": 10000,
+    "usedStreamingHours": 1251
+  },
+  {
+    "licenseId": "LIC-00004",
+    "contentId": "CONTENT-09312",
+    "licenseType": "Exclusive",
+    "territories": [
+      "India",
+      "US",
+      "Canada"
+    ],
+    "startDate": "2026-08-13",
+    "endDate": "2027-08-13",
+    "maxStreamingHours": 10000,
+    "usedStreamingHours": 166
+  },
+  {
+    "licenseId": "LIC-00005",
+    "contentId": "CONTENT-04679",
+    "licenseType": "Non-exclusive",
+    "territories": [
+      "India",
+      "Canada"
+    ],
+    "startDate": "2026-08-27",
+    "endDate": "2027-08-27",
+    "maxStreamingHours": 10000,
+    "usedStreamingHours": 4299
+  },
+  {
+    "licenseId": "LIC-00006",
+    "contentId": "CONTENT-03960",
+    "licenseType": "Non-exclusive",
+    "territories": [
+      "US"
+    ],
+    "startDate": "2026-08-03",
+    "endDate": "2027-08-03",
+    "maxStreamingHours": 10000,
+    "usedStreamingHours": 2667
+  },
+  {
+    "licenseId": "LIC-00007",
+    "contentId": "CONTENT-07062",
+    "licenseType": "Non-exclusive",
+    "territories": [
+      "India"
+    ],
+    "startDate": "2026-08-24",
+    "endDate": "2027-08-24",
+    "maxStreamingHours": 10000,
+    "usedStreamingHours": 781
+  },
+  {
+    "licenseId": "LIC-00008",
+    "contentId": "CONTENT-06324",
+    "licenseType": "Exclusive",
+    "territories": [
+      "India"
+    ],
+    "startDate": "2026-08-17",
+    "endDate": "2027-08-17",
+    "maxStreamingHours": 10000,
+    "usedStreamingHours": 1288
+  },
+  {
+    "licenseId": "LIC-00009",
+    "contentId": "CONTENT-00278",
+    "licenseType": "Exclusive",
+    "territories": [
+      "France",
+      "Canada",
+      "US"
+    ],
+    "startDate": "2026-08-17",
+    "endDate": "2027-08-17",
+    "maxStreamingHours": 10000,
+    "usedStreamingHours": 462
+  },
+  {
+    "licenseId": "LIC-00010",
+    "contentId": "CONTENT-00191",
+    "licenseType": "Non-exclusive",
+    "territories": [
+      "India",
+      "France"
+    ],
+    "startDate": "2026-08-16",
+    "endDate": "2027-08-16",
+    "maxStreamingHours": 10000,
+    "usedStreamingHours": 4067
+  },
+  {
+    "licenseId": "LIC-00011",
+    "contentId": "CONTENT-08922",
+    "licenseType": "Exclusive",
+    "territories": [
+      "Canada"
+    ],
+    "startDate": "2026-08-07",
+    "endDate": "2027-08-07",
+    "maxStreamingHours": 10000,
+    "usedStreamingHours": 2649
+  },
+  {
+    "licenseId": "LIC-00012",
+    "contentId": "CONTENT-04076",
+    "licenseType": "Non-exclusive",
+    "territories": [
+      "France"
+    ],
+    "startDate": "2026-08-05",
+    "endDate": "2027-08-05",
+    "maxStreamingHours": 10000,
+    "usedStreamingHours": 1081
+  },
+  {
+    "licenseId": "LIC-00013",
+    "contentId": "CONTENT-06197",
+    "licenseType": "Exclusive",
+    "territories": [
+      "Canada",
+      "India"
+    ],
+    "startDate": "2026-08-08",
+    "endDate": "2027-08-08",
+    "maxStreamingHours": 10000,
+    "usedStreamingHours": 1566
+  },
+  {
+    "licenseId": "LIC-00014",
+    "contentId": "CONTENT-01127",
+    "licenseType": "Non-exclusive",
+    "territories": [
+      "Germany",
+      "France"
+    ],
+    "startDate": "2026-08-02",
+    "endDate": "2027-08-02",
+    "maxStreamingHours": 10000,
+    "usedStreamingHours": 3523
+  },
+  {
+    "licenseId": "LIC-00015",
+    "contentId": "CONTENT-01216",
+    "licenseType": "Non-exclusive",
+    "territories": [
+      "UK",
+      "Canada"
+    ],
+    "startDate": "2026-08-01",
+    "endDate": "2027-08-01",
+    "maxStreamingHours": 10000,
+    "usedStreamingHours": 3030
+  }
+]

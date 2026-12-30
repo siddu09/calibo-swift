@@ -1,0 +1,396 @@
+{
+  "tables": [
+    {
+      "name": "INVENTORY",
+      "description": "Records describing inventory in the retail domain. Each row is one inventory.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "RETAIL",
+        "table": "INVENTORY"
+      },
+      "dimensions": [
+        {
+          "name": "sku",
+          "description": "The sku of a inventory record.",
+          "expr": "sku",
+          "data_type": "TEXT",
+          "sample_values": [
+            "PROD-00001",
+            "PROD-00002",
+            "PROD-00003"
+          ]
+        },
+        {
+          "name": "warehouse",
+          "description": "The warehouse of a inventory record.",
+          "expr": "warehouse",
+          "data_type": "TEXT",
+          "sample_values": [
+            "WH-East",
+            "WH-Central",
+            "WH-West"
+          ]
+        },
+        {
+          "name": "stock_count",
+          "description": "The stock count of a inventory record.",
+          "expr": "stock_count",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "26",
+            "491",
+            "254"
+          ]
+        },
+        {
+          "name": "reorder_point",
+          "description": "The reorder point of a inventory record.",
+          "expr": "reorder_point",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "85",
+            "138",
+            "141"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "sku"
+        ]
+      }
+    },
+    {
+      "name": "ORDER_ITEMS",
+      "description": "Records describing order items in the retail domain. Each row is one order_item.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "RETAIL",
+        "table": "ORDER_ITEMS"
+      },
+      "dimensions": [
+        {
+          "name": "itemId",
+          "description": "The item id of a order_item record.",
+          "expr": "itemId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "ITEM-1-1",
+            "ITEM-1-2",
+            "ITEM-1-3"
+          ]
+        },
+        {
+          "name": "orderId",
+          "description": "The order id of a order_item record.",
+          "expr": "orderId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "ORD-2026-00001",
+            "ORD-2026-00002",
+            "ORD-2026-00003"
+          ]
+        },
+        {
+          "name": "sku",
+          "description": "The sku of a order_item record.",
+          "expr": "sku",
+          "data_type": "TEXT",
+          "sample_values": [
+            "PROD-00010",
+            "PROD-00015",
+            "PROD-00004"
+          ]
+        },
+        {
+          "name": "quantity",
+          "description": "The quantity of a order_item record.",
+          "expr": "quantity",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "3",
+            "1",
+            "5"
+          ]
+        },
+        {
+          "name": "unitPrice",
+          "description": "The unit price of a order_item record.",
+          "expr": "unitPrice",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "722.3",
+            "465.9",
+            "4298.91"
+          ]
+        },
+        {
+          "name": "lineTotal",
+          "description": "The line total of a order_item record.",
+          "expr": "lineTotal",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "2166.8999999999996",
+            "465.9",
+            "4298.91"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "itemId"
+        ]
+      }
+    },
+    {
+      "name": "ORDERS",
+      "description": "Records describing orders in the retail domain. Each row is one order.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "RETAIL",
+        "table": "ORDERS"
+      },
+      "dimensions": [
+        {
+          "name": "orderId",
+          "description": "The order id of a order record.",
+          "expr": "orderId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "ORD-2026-00001",
+            "ORD-2026-00002",
+            "ORD-2026-00003"
+          ]
+        },
+        {
+          "name": "customerId",
+          "description": "The customer id of a order record.",
+          "expr": "customerId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "CUST-RET-0722",
+            "CUST-RET-0237",
+            "CUST-RET-0158"
+          ]
+        },
+        {
+          "name": "status",
+          "description": "The status of a order record.",
+          "expr": "status",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Processing",
+            "Shipped",
+            "Delivered"
+          ]
+        },
+        {
+          "name": "total",
+          "description": "The total of a order record.",
+          "expr": "total",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "9585.78",
+            "37567.89",
+            "39178.75"
+          ]
+        },
+        {
+          "name": "shippingAddress",
+          "description": "The shipping address of a order record.",
+          "expr": "shippingAddress",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Address 5745",
+            "Address 789",
+            "Address 3232"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "orderId"
+        ]
+      },
+      "time_dimensions": [
+        {
+          "name": "orderDate",
+          "description": "The order date of a order record.",
+          "expr": "orderDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2026-08-09",
+            "2026-08-18",
+            "2026-08-22"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PRODUCTS",
+      "description": "Records describing products in the retail domain. Each row is one product.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "RETAIL",
+        "table": "PRODUCTS"
+      },
+      "dimensions": [
+        {
+          "name": "sku",
+          "description": "The sku of a product record.",
+          "expr": "sku",
+          "data_type": "TEXT",
+          "sample_values": [
+            "PROD-00001",
+            "PROD-00002",
+            "PROD-00003"
+          ]
+        },
+        {
+          "name": "name",
+          "description": "The name of a product record.",
+          "expr": "name",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Product 1",
+            "Product 2",
+            "Product 3"
+          ]
+        },
+        {
+          "name": "category",
+          "description": "The category of a product record.",
+          "expr": "category",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Electronics",
+            "Home",
+            "Clothing"
+          ]
+        },
+        {
+          "name": "price",
+          "description": "The price of a product record.",
+          "expr": "price",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "3827.36",
+            "1821.31",
+            "4731.16"
+          ]
+        },
+        {
+          "name": "stock",
+          "description": "The stock of a product record.",
+          "expr": "stock",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "489",
+            "166",
+            "467"
+          ]
+        },
+        {
+          "name": "rating",
+          "description": "The rating of a product record.",
+          "expr": "rating",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "5.0",
+            "2.2",
+            "1.3"
+          ]
+        },
+        {
+          "name": "vendor",
+          "description": "The vendor of a product record.",
+          "expr": "vendor",
+          "data_type": "TEXT",
+          "sample_values": [
+            "VENDOR-045",
+            "VENDOR-043",
+            "VENDOR-022"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "sku"
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "name": "ORDER_ITEMS_TO_INVENTORY",
+      "left_table": "ORDER_ITEMS",
+      "right_table": "INVENTORY",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "relationship_columns": [
+        {
+          "left_column": "sku",
+          "right_column": "sku"
+        }
+      ]
+    },
+    {
+      "name": "PRODUCTS_TO_INVENTORY",
+      "left_table": "PRODUCTS",
+      "right_table": "INVENTORY",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "relationship_columns": [
+        {
+          "left_column": "sku",
+          "right_column": "sku"
+        }
+      ]
+    },
+    {
+      "name": "ORDER_ITEMS_TO_ORDERS",
+      "left_table": "ORDER_ITEMS",
+      "right_table": "ORDERS",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "relationship_columns": [
+        {
+          "left_column": "orderId",
+          "right_column": "orderId"
+        }
+      ]
+    },
+    {
+      "name": "INVENTORY_TO_PRODUCTS",
+      "left_table": "INVENTORY",
+      "right_table": "PRODUCTS",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "relationship_columns": [
+        {
+          "left_column": "sku",
+          "right_column": "sku"
+        }
+      ]
+    },
+    {
+      "name": "ORDER_ITEMS_TO_PRODUCTS",
+      "left_table": "ORDER_ITEMS",
+      "right_table": "PRODUCTS",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "relationship_columns": [
+        {
+          "left_column": "sku",
+          "right_column": "sku"
+        }
+      ]
+    }
+  ],
+  "sample_queries": [
+    {
+      "text": "How many records are there per inventory?",
+      "sql": "select count(*) from INVENTORY"
+    }
+  ]
+}

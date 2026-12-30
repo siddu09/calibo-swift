@@ -1,0 +1,53 @@
+[
+    {
+        "CUSTOMERNAME": "Lakeside Retreat",
+        "PRODUCTID": "P001",
+        "QUANTITY": 11,
+        "SALEDATE": "2023-01-15",
+        "ORDERID": "O1048",
+        "REGIONID": "R001",
+        "PRICE": 121.06458,
+        "ACTIVE": true
+    },
+    {
+        "CUSTOMERNAME": "Sunset Hotel",
+        "PRODUCTID": "P003",
+        "QUANTITY": 7,
+        "SALEDATE": "2023-07-20",
+        "ORDERID": "O1013",
+        "REGIONID": "R001",
+        "PRICE": 31.04833,
+        "ACTIVE": false
+    },
+    {
+        "CUSTOMERNAME": "Oceanfront Hotel",
+        "PRODUCTID": "P004",
+        "QUANTITY": 8,
+        "SALEDATE": "2023-12-12",
+        "ORDERID": "O1032",
+        "REGIONID": "R030",
+        "PRICE": 151.10316,
+        "ACTIVE": false
+    },
+    {
+        "CUSTOMERNAME": "The Vineyard Hotel",
+        "PRODUCTID": "P002",
+        "QUANTITY": 19,
+        "SALEDATE": "2023-01-22",
+        "ORDERID": "O1042",
+        "REGIONID": "R012",
+        "PRICE": 118.62721,
+        "ACTIVE": true
+    },
+    {
+        "CUSTOMERNAME": "Grand Oak Hotel",
+        "PRODUCTID": "P007",
+        "QUANTITY": 6,
+        "SALEDATE": "2023-03-27",
+        "ORDERID": "O1015",
+        "REGIONID": "R004",
+        "PRICE": 143.33694,
+        "ACTIVE": true
+    }
+
+]

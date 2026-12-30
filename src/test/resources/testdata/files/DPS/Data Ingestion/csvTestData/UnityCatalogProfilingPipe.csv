@@ -1,0 +1,6 @@
+id|age|status|score|system_flag|experience_years|salary|role|access_tier|email|username
+101|28|ACTIVE|88.5|OK|4|65000|ENG|USER|alice@company.com|alice_w
+102|65|ACTIVE|99.9|PENDING|15|30000|MGR|ADMIN|bob.smith@company.com|bsmith
+103|34|ACTIVE|74.0|VERIFIED|1|45000|HR|STANDARD|claire@company.com|claire_d
+104|42|ACTIVE|92.0|ACTIVE_USER|8|82000|DES|OPERATOR|dan.k@company.com|dan_k
+105|24|ACTIVE|85.0|NEW|2|52000|ENG|USER|elena@company.com|elena_v

@@ -1,0 +1,5 @@
+id;age;status;score;system_flag;experience_years;salary;role;access_tier;email;username
+201;29;ACTIVE;91.5;OK;5;72000;ENG;USER;frank.m@company.com;fmiller
+202;45;ACTIVE;84.0;VERIFIED;18;115000;MGR;ADMIN;grace.h@company.com;ghopper
+203;31;ACTIVE;77.2;ACTIVE_USER;6;58000;HR;STANDARD;hannah.k@company.com;hkhan
+204;26;ACTIVE;95.8;OK;3;68000;DES;USER;ian.p@company.com;ipatel

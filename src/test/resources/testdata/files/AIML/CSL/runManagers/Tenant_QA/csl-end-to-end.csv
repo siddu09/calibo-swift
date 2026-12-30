@@ -1,0 +1,5 @@
+domain,ontologyDomain,ontologyFolder,sourceType,dataSource,datastore,schema,folderName,fileType,cslConfiguration,databricksInstance,description,sessionGroup,sequenceNo
+Policy,Finance,Policy Docs,UNSTRUCTURED,,QA-S3-CSL-Bucket,,Policy Docs,pdf,CSL-QA-Q2-2026-QWEN,CSL-QA-Q2-2026,CSL full chain - system-defined ontology then S3 PDF ingestion,csl-e2e,1
+# Structured row - enable once a system-defined domain is confirmed for healthcare data.
+# ontology-domains.csv only proves Finance and Retail in the domain dropdown.
+# HealthCare,Retail,Policy Docs,STRUCTURED,Databricks Unity Catalog,QA-Catalog-CSL-UC-2026 - Retained,csl_health_care,,,CSL-QA-Q2-2026-QWEN,QA-DBX-CSL-UC-2026 - Retained,CSL full chain - structured Databricks source,csl-e2e,2

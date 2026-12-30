@@ -1,0 +1,525 @@
+{
+  "tables": [
+    {
+      "name": "BENEFITS",
+      "description": "Records describing benefits in the prime memberships domain. Each row is one benefit.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "PRIME_MEMBERSHIPS",
+        "table": "BENEFITS"
+      },
+      "dimensions": [
+        {
+          "name": "benefitId",
+          "description": "The benefit id of a benefit record.",
+          "expr": "benefitId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "BEN-001",
+            "BEN-002",
+            "BEN-003"
+          ]
+        },
+        {
+          "name": "benefitName",
+          "description": "The benefit name of a benefit record.",
+          "expr": "benefitName",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Free Shipping",
+            "Prime Video",
+            "Prime Music"
+          ]
+        },
+        {
+          "name": "description",
+          "description": "The description of a benefit record.",
+          "expr": "description",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Free Shipping for members",
+            "Prime Video for members",
+            "Prime Music for members"
+          ]
+        },
+        {
+          "name": "availableInPlans",
+          "description": "The available in plans of a benefit record.",
+          "expr": "availableInPlans",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Standard, Prime Plus",
+            "Prime",
+            "Standard"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "benefitId"
+        ]
+      }
+    },
+    {
+      "name": "LOYALTY_POINTS",
+      "description": "Records describing loyalty points in the prime memberships domain. Each row is one loyalty_point.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "PRIME_MEMBERSHIPS",
+        "table": "LOYALTY_POINTS"
+      },
+      "dimensions": [
+        {
+          "name": "pointsId",
+          "description": "The points id of a loyalty_point record.",
+          "expr": "pointsId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "PTS-00001",
+            "PTS-00002",
+            "PTS-00003"
+          ]
+        },
+        {
+          "name": "memberId",
+          "description": "The member id of a loyalty_point record.",
+          "expr": "memberId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "MEM-00002",
+            "MEM-00017",
+            "MEM-00005"
+          ]
+        },
+        {
+          "name": "pointsEarned",
+          "description": "The points earned of a loyalty_point record.",
+          "expr": "pointsEarned",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "870",
+            "563",
+            "731"
+          ]
+        },
+        {
+          "name": "pointsRedeemed",
+          "description": "The points redeemed of a loyalty_point record.",
+          "expr": "pointsRedeemed",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "737",
+            "456",
+            "592"
+          ]
+        },
+        {
+          "name": "currentBalance",
+          "description": "The current balance of a loyalty_point record.",
+          "expr": "currentBalance",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "133",
+            "107",
+            "139"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "pointsId"
+        ]
+      },
+      "time_dimensions": [
+        {
+          "name": "expiryDate",
+          "description": "The expiry date of a loyalty_point record.",
+          "expr": "expiryDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2027-08-31"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MEMBERS",
+      "description": "Records describing members in the prime memberships domain. Each row is one member.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "PRIME_MEMBERSHIPS",
+        "table": "MEMBERS"
+      },
+      "dimensions": [
+        {
+          "name": "memberId",
+          "description": "The member id of a member record.",
+          "expr": "memberId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "MEM-00001",
+            "MEM-00002",
+            "MEM-00003"
+          ]
+        },
+        {
+          "name": "email",
+          "description": "The email of a member record.",
+          "expr": "email",
+          "data_type": "TEXT",
+          "sample_values": [
+            "member1@prime.com",
+            "member2@prime.com",
+            "member3@prime.com"
+          ]
+        },
+        {
+          "name": "currentPlan",
+          "description": "The current plan of a member record.",
+          "expr": "currentPlan",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Standard",
+            "Prime",
+            "Prime Plus"
+          ]
+        },
+        {
+          "name": "status",
+          "description": "The status of a member record.",
+          "expr": "status",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Active",
+            "Suspended",
+            "Inactive"
+          ]
+        },
+        {
+          "name": "totalSpend",
+          "description": "The total spend of a member record.",
+          "expr": "totalSpend",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "45646.15",
+            "7984.99",
+            "46093.93"
+          ]
+        },
+        {
+          "name": "loyaltyTier",
+          "description": "The loyalty tier of a member record.",
+          "expr": "loyaltyTier",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Gold",
+            "Platinum",
+            "Silver"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "memberId"
+        ]
+      },
+      "time_dimensions": [
+        {
+          "name": "joinDate",
+          "description": "The join date of a member record.",
+          "expr": "joinDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2025-06-13",
+            "2025-01-13",
+            "2025-03-04"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PLANS",
+      "description": "Records describing plans in the prime memberships domain. Each row is one plan.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "PRIME_MEMBERSHIPS",
+        "table": "PLANS"
+      },
+      "dimensions": [
+        {
+          "name": "planId",
+          "description": "The plan id of a plan record.",
+          "expr": "planId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "PLAN-001",
+            "PLAN-002",
+            "PLAN-003"
+          ]
+        },
+        {
+          "name": "planName",
+          "description": "The plan name of a plan record.",
+          "expr": "planName",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Standard",
+            "Prime",
+            "Prime Plus"
+          ]
+        },
+        {
+          "name": "monthlyPrice",
+          "description": "The monthly price of a plan record.",
+          "expr": "monthlyPrice",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "8.25",
+            "83.25",
+            "124.91666666666667"
+          ]
+        },
+        {
+          "name": "annualPrice",
+          "description": "The annual price of a plan record.",
+          "expr": "annualPrice",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "99",
+            "999",
+            "1499"
+          ]
+        },
+        {
+          "name": "maxDevices",
+          "description": "The max devices of a plan record.",
+          "expr": "maxDevices",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "2",
+            "5"
+          ]
+        },
+        {
+          "name": "maxConcurrentStreams",
+          "description": "The max concurrent streams of a plan record.",
+          "expr": "maxConcurrentStreams",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "2",
+            "1",
+            "3"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "planId"
+        ]
+      }
+    },
+    {
+      "name": "RENEWALS",
+      "description": "Records describing renewals in the prime memberships domain. Each row is one renewal.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "PRIME_MEMBERSHIPS",
+        "table": "RENEWALS"
+      },
+      "dimensions": [
+        {
+          "name": "renewalId",
+          "description": "The renewal id of a renewal record.",
+          "expr": "renewalId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "REN-00001",
+            "REN-00002",
+            "REN-00003"
+          ]
+        },
+        {
+          "name": "memberId",
+          "description": "The member id of a renewal record.",
+          "expr": "memberId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "MEM-00008",
+            "MEM-00019",
+            "MEM-00005"
+          ]
+        },
+        {
+          "name": "autoRenew",
+          "description": "The auto renew of a renewal record.",
+          "expr": "autoRenew",
+          "data_type": "BOOLEAN",
+          "sample_values": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "name": "paymentMethod",
+          "description": "The payment method of a renewal record.",
+          "expr": "paymentMethod",
+          "data_type": "TEXT",
+          "sample_values": [
+            "UPI",
+            "Card",
+            "Bank Transfer"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "renewalId"
+        ]
+      },
+      "time_dimensions": [
+        {
+          "name": "lastRenewalDate",
+          "description": "The last renewal date of a renewal record.",
+          "expr": "lastRenewalDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2026-08-25",
+            "2026-08-04",
+            "2026-08-13"
+          ]
+        },
+        {
+          "name": "nextRenewalDate",
+          "description": "The next renewal date of a renewal record.",
+          "expr": "nextRenewalDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2026-09-24",
+            "2026-09-03",
+            "2026-09-12"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TRANSACTIONS",
+      "description": "Records describing transactions in the prime memberships domain. Each row is one transaction.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "PRIME_MEMBERSHIPS",
+        "table": "TRANSACTIONS"
+      },
+      "dimensions": [
+        {
+          "name": "transactionId",
+          "description": "The transaction id of a transaction record.",
+          "expr": "transactionId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "TXN-00001",
+            "TXN-00002",
+            "TXN-00003"
+          ]
+        },
+        {
+          "name": "memberId",
+          "description": "The member id of a transaction record.",
+          "expr": "memberId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "MEM-00017",
+            "MEM-00015",
+            "MEM-00012"
+          ]
+        },
+        {
+          "name": "amount",
+          "description": "The amount of a transaction record.",
+          "expr": "amount",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "1557.62",
+            "1477.53",
+            "4586.7"
+          ]
+        },
+        {
+          "name": "type",
+          "description": "The type of a transaction record.",
+          "expr": "type",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Subscription",
+            "Refund",
+            "Purchase"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "transactionId"
+        ]
+      },
+      "time_dimensions": [
+        {
+          "name": "transactionDate",
+          "description": "The transaction date of a transaction record.",
+          "expr": "transactionDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2026-08-17",
+            "2026-08-26",
+            "2026-08-02"
+          ]
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "LOYALTY_POINTS_TO_MEMBERS",
+      "left_table": "LOYALTY_POINTS",
+      "right_table": "MEMBERS",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "relationship_columns": [
+        {
+          "left_column": "memberId",
+          "right_column": "memberId"
+        }
+      ]
+    },
+    {
+      "name": "RENEWALS_TO_MEMBERS",
+      "left_table": "RENEWALS",
+      "right_table": "MEMBERS",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "relationship_columns": [
+        {
+          "left_column": "memberId",
+          "right_column": "memberId"
+        }
+      ]
+    },
+    {
+      "name": "TRANSACTIONS_TO_MEMBERS",
+      "left_table": "TRANSACTIONS",
+      "right_table": "MEMBERS",
+      "join_type": "inner",
+      "relationship_type": "many_to_one",
+      "relationship_columns": [
+        {
+          "left_column": "memberId",
+          "right_column": "memberId"
+        }
+      ]
+    }
+  ],
+  "sample_queries": [
+    {
+      "text": "How many records are there per benefits?",
+      "sql": "select count(*) from BENEFITS"
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "tables": [
+    {
+      "name": "CONTENT_RULES",
+      "description": "Records describing content rules in the ott rulebook domain. Each row is one content_rule.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "OTT_RULEBOOK",
+        "table": "CONTENT_RULES"
+      },
+      "dimensions": [
+        {
+          "name": "ruleId",
+          "description": "The rule id of a content_rule record.",
+          "expr": "ruleId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "RULE-00001",
+            "RULE-00002",
+            "RULE-00003"
+          ]
+        },
+        {
+          "name": "contentType",
+          "description": "The content type of a content_rule record.",
+          "expr": "contentType",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Live Event",
+            "Movie",
+            "Series"
+          ]
+        },
+        {
+          "name": "ageRating",
+          "description": "The age rating of a content_rule record.",
+          "expr": "ageRating",
+          "data_type": "TEXT",
+          "sample_values": [
+            "S",
+            "U",
+            "UA"
+          ]
+        },
+        {
+          "name": "minAge",
+          "description": "The min age of a content_rule record.",
+          "expr": "minAge",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "0",
+            "13",
+            "18"
+          ]
+        },
+        {
+          "name": "maxConcurrentStreams",
+          "description": "The max concurrent streams of a content_rule record.",
+          "expr": "maxConcurrentStreams",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "6",
+            "2",
+            "4"
+          ]
+        },
+        {
+          "name": "maxResolution",
+          "description": "The max resolution of a content_rule record.",
+          "expr": "maxResolution",
+          "data_type": "TEXT",
+          "sample_values": [
+            "1080p",
+            "480p",
+            "4K"
+          ]
+        },
+        {
+          "name": "allowedRegions",
+          "description": "The allowed regions of a content_rule record.",
+          "expr": "allowedRegions",
+          "data_type": "TEXT",
+          "sample_values": [
+            "India, France, Canada, Australia",
+            "Germany",
+            "Australia"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "ruleId"
+        ]
+      },
+      "time_dimensions": [
+        {
+          "name": "effectiveDate",
+          "description": "The effective date of a content_rule record.",
+          "expr": "effectiveDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2026-08-01"
+          ]
+        },
+        {
+          "name": "expiryDate",
+          "description": "The expiry date of a content_rule record.",
+          "expr": "expiryDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2027-08-31"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LICENSES",
+      "description": "Records describing licenses in the ott rulebook domain. Each row is one license.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "OTT_RULEBOOK",
+        "table": "LICENSES"
+      },
+      "dimensions": [
+        {
+          "name": "licenseId",
+          "description": "The license id of a license record.",
+          "expr": "licenseId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "LIC-00001",
+            "LIC-00002",
+            "LIC-00003"
+          ]
+        },
+        {
+          "name": "contentId",
+          "description": "The content id of a license record.",
+          "expr": "contentId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "CONTENT-03170",
+            "CONTENT-02367",
+            "CONTENT-04213"
+          ]
+        },
+        {
+          "name": "licenseType",
+          "description": "The license type of a license record.",
+          "expr": "licenseType",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Non-exclusive",
+            "Exclusive"
+          ]
+        },
+        {
+          "name": "territories",
+          "description": "The territories of a license record.",
+          "expr": "territories",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Australia, UK",
+            "Canada, Australia, US",
+            "India"
+          ]
+        },
+        {
+          "name": "maxStreamingHours",
+          "description": "The max streaming hours of a license record.",
+          "expr": "maxStreamingHours",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "10000"
+          ]
+        },
+        {
+          "name": "usedStreamingHours",
+          "description": "The used streaming hours of a license record.",
+          "expr": "usedStreamingHours",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "1673",
+            "1140",
+            "1251"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "licenseId"
+        ]
+      },
+      "time_dimensions": [
+        {
+          "name": "startDate",
+          "description": "The start date of a license record.",
+          "expr": "startDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2026-08-03",
+            "2026-08-06",
+            "2026-08-04"
+          ]
+        },
+        {
+          "name": "endDate",
+          "description": "The end date of a license record.",
+          "expr": "endDate",
+          "data_type": "DATE",
+          "sample_values": [
+            "2027-08-03",
+            "2027-08-06",
+            "2027-08-04"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TERRITORIES",
+      "description": "Records describing territories in the ott rulebook domain. Each row is one territorie.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "OTT_RULEBOOK",
+        "table": "TERRITORIES"
+      },
+      "dimensions": [
+        {
+          "name": "territoryId",
+          "description": "The territory id of a territorie record.",
+          "expr": "territoryId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "TERR-00001",
+            "TERR-00002",
+            "TERR-00003"
+          ]
+        },
+        {
+          "name": "region",
+          "description": "The region of a territorie record.",
+          "expr": "region",
+          "data_type": "TEXT",
+          "sample_values": [
+            "India",
+            "UK",
+            "France"
+          ]
+        },
+        {
+          "name": "languageSupport",
+          "description": "The language support of a territorie record.",
+          "expr": "languageSupport",
+          "data_type": "TEXT",
+          "sample_values": [
+            "HI",
+            "DE",
+            "FR"
+          ]
+        },
+        {
+          "name": "contentRestrictions",
+          "description": "The content restrictions of a territorie record.",
+          "expr": "contentRestrictions",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Language",
+            "Adult",
+            "Language, Adult"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "territoryId"
+        ]
+      }
+    },
+    {
+      "name": "TIERS",
+      "description": "Records describing tiers in the ott rulebook domain. Each row is one tier.",
+      "base_table": {
+        "database": "CALIBO_CSL_QA",
+        "schema": "OTT_RULEBOOK",
+        "table": "TIERS"
+      },
+      "dimensions": [
+        {
+          "name": "tierId",
+          "description": "The tier id of a tier record.",
+          "expr": "tierId",
+          "data_type": "TEXT",
+          "sample_values": [
+            "TIER-001",
+            "TIER-002",
+            "TIER-003"
+          ]
+        },
+        {
+          "name": "tierName",
+          "description": "The tier name of a tier record.",
+          "expr": "tierName",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Standard",
+            "HD",
+            "4K"
+          ]
+        },
+        {
+          "name": "maxResolution",
+          "description": "The max resolution of a tier record.",
+          "expr": "maxResolution",
+          "data_type": "TEXT",
+          "sample_values": [
+            "480p",
+            "1080p",
+            "4K"
+          ]
+        },
+        {
+          "name": "maxAudio",
+          "description": "The max audio of a tier record.",
+          "expr": "maxAudio",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Stereo",
+            "5.1",
+            "Atmos"
+          ]
+        },
+        {
+          "name": "monthlyPrice",
+          "description": "The monthly price of a tier record.",
+          "expr": "monthlyPrice",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "99",
+            "199",
+            "299"
+          ]
+        },
+        {
+          "name": "maxDevices",
+          "description": "The max devices of a tier record.",
+          "expr": "maxDevices",
+          "data_type": "NUMBER",
+          "sample_values": [
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "primary_key": {
+        "columns": [
+          "tierId"
+        ]
+      }
+    }
+  ],
+  "relationships": [],
+  "sample_queries": [
+    {
+      "text": "How many records are there per content_rules?",
+      "sql": "select count(*) from CONTENT_RULES"
+    }
+  ]
+}

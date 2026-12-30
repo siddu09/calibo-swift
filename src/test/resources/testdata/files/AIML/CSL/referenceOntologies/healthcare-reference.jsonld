@@ -1,0 +1,104 @@
+{
+  "@context": {
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "ann": "https://calibo.com/ontology/annotations/",
+    "rel": "https://calibo.com/ontology/relations/"
+  },
+  "@graph": [
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Patient",
+      "@type": "owl:Class",
+      "rdfs:label": "Patient",
+      "rdfs:comment": "A person receiving healthcare services",
+      "ann:semanticRole": "Core",
+      "ann:primaryDomain": "Healthcare",
+      "ann:owner": "Healthcare Semantic"
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Doctor",
+      "@type": "owl:Class",
+      "rdfs:label": "Doctor",
+      "rdfs:comment": "A medical professional providing healthcare",
+      "ann:semanticRole": "Core",
+      "ann:primaryDomain": "Healthcare",
+      "ann:owner": "Healthcare Semantic"
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Appointment",
+      "@type": "owl:Class",
+      "rdfs:label": "Appointment",
+      "rdfs:comment": "A scheduled meeting between patient and healthcare provider",
+      "ann:semanticRole": "Core",
+      "ann:primaryDomain": "Healthcare",
+      "ann:owner": "Healthcare Semantic"
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/MedicalRecord",
+      "@type": "owl:Class",
+      "rdfs:label": "MedicalRecord",
+      "rdfs:comment": "A document containing patient health information",
+      "ann:semanticRole": "Reference",
+      "ann:primaryDomain": "Healthcare",
+      "ann:owner": "Healthcare Semantic"
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Prescription",
+      "@type": "owl:Class",
+      "rdfs:label": "Prescription",
+      "rdfs:comment": "A medical prescription for medication",
+      "ann:semanticRole": "Reference",
+      "ann:primaryDomain": "Healthcare",
+      "ann:owner": "Healthcare Semantic"
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Medication",
+      "@type": "owl:Class",
+      "rdfs:label": "Medication",
+      "rdfs:comment": "A pharmaceutical drug or medicinal substance",
+      "ann:semanticRole": "Reference",
+      "ann:primaryDomain": "Healthcare",
+      "ann:owner": "Healthcare Semantic"
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Diagnosis",
+      "@type": "owl:Class",
+      "rdfs:label": "Diagnosis",
+      "rdfs:comment": "Identification of a medical condition",
+      "ann:semanticRole": "Reference",
+      "ann:primaryDomain": "Healthcare",
+      "ann:owner": "Healthcare Semantic"
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/Hospital",
+      "@type": "owl:Class",
+      "rdfs:label": "Hospital",
+      "rdfs:comment": "A medical facility providing healthcare services",
+      "ann:semanticRole": "Reference",
+      "ann:primaryDomain": "Healthcare",
+      "ann:owner": "Healthcare Semantic"
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/hasPatient",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "has patient",
+      "rdfs:domain": "https://calibo.com/ontology/healthcare/Doctor",
+      "rdfs:range": "https://calibo.com/ontology/healthcare/Patient"
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/hasDoctor",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "has doctor",
+      "rdfs:domain": "https://calibo.com/ontology/healthcare/Patient",
+      "rdfs:range": "https://calibo.com/ontology/healthcare/Doctor"
+    },
+    {
+      "@id": "https://calibo.com/ontology/healthcare/scheduledAppointment",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "scheduled appointment",
+      "rdfs:domain": "https://calibo.com/ontology/healthcare/Patient",
+      "rdfs:range": "https://calibo.com/ontology/healthcare/Appointment"
+    }
+  ]
+}

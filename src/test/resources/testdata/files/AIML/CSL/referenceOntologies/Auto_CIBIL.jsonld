@@ -1,0 +1,750 @@
+{
+  "@context": {
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "ann": "urn:ontology-management:annotations:",
+    "rel": "urn:ontology-management:relations:",
+    "ann:semanticRole": "ann:semanticRole",
+    "ann:primaryDomain": "ann:primaryDomain",
+    "ann:owner": "ann:owner",
+    "ann:sourceSystem": "ann:sourceSystem",
+    "ann:sourceCode": "ann:sourceCode",
+    "ann:sourceVersion": "ann:sourceVersion",
+    "ann:classificationConfidence": "ann:classificationConfidence",
+    "ann:needsHITL": "ann:needsHITL",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "ann:probability": "ann:probability",
+    "ann:confidenceBand": "ann:confidenceBand",
+    "ann:probabilitySource": "ann:probabilitySource",
+    "ann:domainIdentifier": "ann:domainIdentifier",
+    "ann:inputDocuments": "ann:inputDocuments",
+    "ann:s3Location": "ann:s3Location",
+    "ann:fileType": "ann:fileType",
+    "ann:fileHash": "ann:fileHash",
+    "ann:backendName": "ann:backendName"
+  },
+  "@graph": [
+    {
+      "@id": "account",
+      "@type": "owl:Class",
+      "rdfs:label": "Account",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Account",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.952,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Record type containing consumer credit information",
+      "rel:HAS_ACCOUNT_STATUS": {
+        "@id": "concept",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_ACCOUNT_TYPE": {
+        "@id": "concept",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_ATTRIBUTE": [
+        {
+          "@id": "identifier",
+          "ann:probability": 0.95,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "customeridentifier",
+          "ann:probability": 0.95,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        }
+      ],
+      "rel:HAS_CONSUMER_ID": {
+        "@id": "customeridentifier",
+        "ann:probability": 0.98,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_CREDITOR_NAME": {
+        "@id": "concept",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_CREDIT_LIMIT": {
+        "@id": "creditlimit",
+        "ann:probability": 0.98,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_CURRENT_BALANCE": {
+        "@id": "quantitativevalue",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_LAST_PAYMENT_DATE": {
+        "@id": "concept",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_OPEN_DATE": {
+        "@id": "concept",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:IDENTIFIED_BY": {
+        "@id": "identifier",
+        "ann:probability": 0.98,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      }
+    },
+    {
+      "@id": "accountreference",
+      "@type": "owl:Class",
+      "rdfs:label": "Account Reference",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "AccountReference",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9566666666666668,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Example account id"
+    },
+    {
+      "@id": "bank",
+      "@type": "owl:Class",
+      "rdfs:label": "Bank",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Bank",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9333333333333332,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Example creditor name in credit_account record"
+    },
+    {
+      "@id": "category",
+      "@type": "owl:Class",
+      "rdfs:label": "Category",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Category",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9307692307692309,
+      "ann:needsHITL": false,
+      "rdfs:comment": "An inquiry type value",
+      "rel:ATTRIBUTE_OF": {
+        "@id": "default",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      }
+    },
+    {
+      "@id": "concept",
+      "@type": "owl:Class",
+      "rdfs:label": "Concept",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Concept",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9517647058823527,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Example status value for a default record"
+    },
+    {
+      "@id": "creditbureau",
+      "@type": "owl:Class",
+      "rdfs:label": "Credit Bureau",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "CreditBureau",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.982,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Credit bureau providing credit information and scores",
+      "rel:CATEGORIZED_AS": {
+        "@id": "creditbureau",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:ORGANIZED_AROUND": [
+        {
+          "@id": "account",
+          "ann:probability": 0.98,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "default",
+          "ann:probability": 0.98,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "concept",
+          "ann:probability": 0.98,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "creditscore",
+          "ann:probability": 0.98,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        }
+      ],
+      "rel:PART_OF": {
+        "@id": "platform",
+        "ann:probability": 0.93,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      }
+    },
+    {
+      "@id": "creditcard",
+      "@type": "owl:Class",
+      "rdfs:label": "Credit Card",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "CreditCard",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.97,
+      "ann:needsHITL": false,
+      "rdfs:comment": "A purpose value for an inquiry"
+    },
+    {
+      "@id": "creditlimit",
+      "@type": "owl:Class",
+      "rdfs:label": "Credit Limit",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "CreditLimit",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.965,
+      "ann:needsHITL": false,
+      "rdfs:comment": "The credit limit of a credit_account record"
+    },
+    {
+      "@id": "creditscore",
+      "@type": "owl:Class",
+      "rdfs:label": "Credit Score",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "CreditScore",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.96,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Domain context for default records"
+    },
+    {
+      "@id": "customeridentifier",
+      "@type": "owl:Class",
+      "rdfs:label": "Customer Identifier",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "CustomerIdentifier",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9485714285714284,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Example consumer id value",
+      "rel:HAS_VALUE": {
+        "@id": "customeridentifier",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      }
+    },
+    {
+      "@id": "dataset",
+      "@type": "owl:Class",
+      "rdfs:label": "Dataset",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Dataset",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9725000000000001,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Source from which the document content was derived",
+      "rel:DESCRIBES": {
+        "@id": "account",
+        "ann:probability": 0.98,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_ACCOUNT_ID": {
+        "@id": "accountreference",
+        "ann:probability": 0.98,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_AMOUNT_DUE": {
+        "@id": "monetaryamount",
+        "ann:probability": 0.97,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_AMOUNT_PAID": {
+        "@id": "monetaryamount",
+        "ann:probability": 0.97,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_ATTRIBUTE": [
+        {
+          "@id": "identifier",
+          "ann:probability": 0.938,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "customeridentifier",
+          "ann:probability": 0.936667,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "category",
+          "ann:probability": 0.938,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "creditlimit",
+          "ann:probability": 0.95,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "entity",
+          "ann:probability": 0.93,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "accountreference",
+          "ann:probability": 0.93,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "monetaryamount",
+          "ann:probability": 0.93,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "quantitativevalue",
+          "ann:probability": 0.93,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        }
+      ],
+      "rel:HAS_DAYS_OVERDUE": {
+        "@id": "quantitativevalue",
+        "ann:probability": 0.97,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_PAYMENT_DATE": {
+        "@id": "quantitativevalue",
+        "ann:probability": 0.97,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_PAYMENT_ID": {
+        "@id": "identifier",
+        "ann:probability": 0.98,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_PAYMENT_STATUS": {
+        "@id": "concept",
+        "ann:probability": 0.96,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HELD_IN": {
+        "@id": "dataset",
+        "ann:probability": 0.96,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:IDENTIFIED_BY": {
+        "@id": "identifier",
+        "ann:probability": 0.97,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:PART_OF": [
+        {
+          "@id": "creditscore",
+          "ann:probability": 0.95,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        }
+      ]
+    },
+    {
+      "@id": "default",
+      "@type": "owl:Class",
+      "rdfs:label": "Default",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Default",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.95,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Record that refers to exactly one credit_account matched on accountId",
+      "rel:REFERS_TO": {
+        "@id": "account",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      }
+    },
+    {
+      "@id": "entity",
+      "@type": "owl:Class",
+      "rdfs:label": "Entity",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Entity",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9714285714285715,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Records describing defaults in the cibil score domain",
+      "rel:CONTAINS": {
+        "@id": "account",
+        "ann:probability": 0.96,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_ACCOUNT_ID": {
+        "@id": "accountreference",
+        "ann:probability": 1.0,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_DEFAULT_AMOUNT": {
+        "@id": "monetaryamount",
+        "ann:probability": 1.0,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_DEFAULT_DATE": {
+        "@id": "concept",
+        "ann:probability": 1.0,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_STATUS": {
+        "@id": "concept",
+        "ann:probability": 1.0,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HELD_IN": {
+        "@id": "dataset",
+        "ann:probability": 0.99,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:IDENTIFIED_BY": {
+        "@id": "identifier",
+        "ann:probability": 1.0,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:JOINED_ON": [
+        {
+          "@id": "identifier",
+          "ann:probability": 1.0,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        }
+      ],
+      "rel:JOINED_TO": [
+        {
+          "@id": "account",
+          "ann:probability": 0.98,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        }
+      ],
+      "rel:PART_OF": [
+        {
+          "@id": "creditscore",
+          "ann:probability": 0.95,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "creditbureau",
+          "ann:probability": 0.94,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        }
+      ],
+      "rel:STORED_IN": {
+        "@id": "dataset",
+        "ann:probability": 0.99,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:UNIQUELY_IDENTIFIED_BY": {
+        "@id": "identifier",
+        "ann:probability": 0.98,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      }
+    },
+    {
+      "@id": "event",
+      "@type": "owl:Class",
+      "rdfs:label": "Event",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Event",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.95,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Records describing defaults in the cibil score domain",
+      "rel:PART_OF": {
+        "@id": "creditscore",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      }
+    },
+    {
+      "@id": "identifier",
+      "@type": "owl:Class",
+      "rdfs:label": "Identifier",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Identifier",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9608000000000001,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Example default id",
+      "rel:ATTRIBUTE_OF": {
+        "@id": "default",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_VALUE": {
+        "@id": "identifier",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      }
+    },
+    {
+      "@id": "loanaccount",
+      "@type": "owl:Class",
+      "rdfs:label": "Loan Account",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "LoanAccount",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.98,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Account type example for credit_account record"
+    },
+    {
+      "@id": "loanapplication",
+      "@type": "owl:Class",
+      "rdfs:label": "Loan Application",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "LoanApplication",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.96,
+      "ann:needsHITL": false,
+      "rdfs:comment": "A purpose value for an inquiry"
+    },
+    {
+      "@id": "metric",
+      "@type": "owl:Class",
+      "rdfs:label": "Metric",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Metric",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9800000000000002,
+      "ann:needsHITL": false,
+      "rdfs:comment": "The score range of a score record",
+      "rel:HAS_VALUE": {
+        "@id": "category",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      }
+    },
+    {
+      "@id": "monetaryamount",
+      "@type": "owl:Class",
+      "rdfs:label": "Monetary Amount",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "MonetaryAmount",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9616666666666666,
+      "ann:needsHITL": false,
+      "rdfs:comment": "The default amount of a default record",
+      "rel:ATTRIBUTE_OF": {
+        "@id": "default",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      }
+    },
+    {
+      "@id": "nonbankfinancialinstitution",
+      "@type": "owl:Class",
+      "rdfs:label": "Non Bank Financial Institution",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "NonBankFinancialInstitution",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.96,
+      "ann:needsHITL": false,
+      "rdfs:comment": "An inquiring entity type"
+    },
+    {
+      "@id": "organization",
+      "@type": "owl:Class",
+      "rdfs:label": "Organization",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Organization",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.92,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Organization for which ontology-generation testing document was generated",
+      "rel:PARTICIPATED_IN": {
+        "@id": "process",
+        "ann:probability": 0.9,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      }
+    },
+    {
+      "@id": "platform",
+      "@type": "owl:Class",
+      "rdfs:label": "Platform",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Platform",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.92,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Platform containing the CIBIL Credit Bureau domain data"
+    },
+    {
+      "@id": "process",
+      "@type": "owl:Class",
+      "rdfs:label": "Process",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Process",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.88,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Testing process for which the document was generated",
+      "rel:DERIVED_FROM": {
+        "@id": "dataset",
+        "ann:probability": 0.92,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      }
+    },
+    {
+      "@id": "quantitativevalue",
+      "@type": "owl:Class",
+      "rdfs:label": "Quantitative Value",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "finance",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "QuantitativeValue",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9422222222222223,
+      "ann:needsHITL": false,
+      "rdfs:comment": "The inquiry date of an inquirie record, with examples 2026-08-30, 2026-08-19"
+    }
+  ],
+  "ann:domainIdentifier": "finance",
+  "ann:inputDocuments": [
+    {
+      "ann:s3Location": "s3://csl-test-10oct/Automation_Ontologies/Automation_pdfs/cibil_score/CIB-DOC-001_CIBIL_Credit_Bureau_Data_Reference.pdf",
+      "ann:fileType": "pdf",
+      "ann:fileHash": "c1aa4f0593e1e201d7e7d988580f2e28870004776b4a7b974f975495e307317a"
+    },
+    {
+      "ann:s3Location": "s3://csl-test-10oct/Automation_Ontologies/Automation_pdfs/cibil_score/CIB-DOC-002_CIBIL_Credit_Bureau_Business_Rules.pdf",
+      "ann:fileType": "pdf",
+      "ann:fileHash": "c87738b5760178062c79d44b7b78b62e9ce7904be53cb403e8e3253f60c68b02"
+    }
+  ],
+  "ann:backendName": "42a1bf7f-a8ff-409b-8584-13d6922f4679",
+  "ann:owner": "Ontology Team",
+  "ann:sourceSystem": "Ontology Management Pipeline",
+  "ann:sourceVersion": "v1.0.0"
+}

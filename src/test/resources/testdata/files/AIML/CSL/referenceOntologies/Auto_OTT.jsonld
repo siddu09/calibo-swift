@@ -1,0 +1,413 @@
+{
+  "@context": {
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "ann": "urn:ontology-management:annotations:",
+    "rel": "urn:ontology-management:relations:",
+    "ann:semanticRole": "ann:semanticRole",
+    "ann:primaryDomain": "ann:primaryDomain",
+    "ann:owner": "ann:owner",
+    "ann:sourceSystem": "ann:sourceSystem",
+    "ann:sourceCode": "ann:sourceCode",
+    "ann:sourceVersion": "ann:sourceVersion",
+    "ann:classificationConfidence": "ann:classificationConfidence",
+    "ann:needsHITL": "ann:needsHITL",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "ann:probability": "ann:probability",
+    "ann:confidenceBand": "ann:confidenceBand",
+    "ann:probabilitySource": "ann:probabilitySource",
+    "ann:domainIdentifier": "ann:domainIdentifier",
+    "ann:inputDocuments": "ann:inputDocuments",
+    "ann:s3Location": "ann:s3Location",
+    "ann:fileType": "ann:fileType",
+    "ann:fileHash": "ann:fileHash",
+    "ann:backendName": "ann:backendName"
+  },
+  "@graph": [
+    {
+      "@id": "category",
+      "@type": "owl:Class",
+      "rdfs:label": "Category",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "Other",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Category",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9226315789473687,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Example tier name value",
+      "rel:EXAMPLE_VALUE_FOR": [
+        {
+          "@id": "concept",
+          "ann:probability": 0.9,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        }
+      ],
+      "rel:HAS_VALUE": [
+        {
+          "@id": "category",
+          "ann:probability": 0.92,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "location",
+          "ann:probability": 0.92,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        }
+      ]
+    },
+    {
+      "@id": "concept",
+      "@type": "owl:Class",
+      "rdfs:label": "Concept",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "Other",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Concept",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9347058823529412,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Example language support code",
+      "rel:EXAMPLE_VALUE_FOR": [
+        {
+          "@id": "concept",
+          "ann:probability": 0.91,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        }
+      ],
+      "rel:HAS_FIELD": [
+        {
+          "@id": "category",
+          "ann:probability": 0.95,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "threshold",
+          "ann:probability": 0.95,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "metric",
+          "ann:probability": 0.95,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "timeperiod",
+          "ann:probability": 0.95,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        }
+      ],
+      "rel:HAS_VALUE": [
+        {
+          "@id": "category",
+          "ann:probability": 0.9,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "quantitativevalue",
+          "ann:probability": 0.9,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        }
+      ],
+      "rel:PART_OF": [
+        {
+          "@id": "system",
+          "ann:probability": 0.95,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "concept",
+          "ann:probability": 0.94,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        }
+      ]
+    },
+    {
+      "@id": "country",
+      "@type": "owl:Class",
+      "rdfs:label": "Country",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "Other",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Country",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.98,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Example region value for territory",
+      "rel:EXAMPLE_VALUE_FOR": [
+        {
+          "@id": "concept",
+          "ann:probability": 0.93,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        }
+      ]
+    },
+    {
+      "@id": "dataset",
+      "@type": "owl:Class",
+      "rdfs:label": "Dataset",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "Other",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Dataset",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.98,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Location where the CONTENT_RULES entity is held"
+    },
+    {
+      "@id": "entity",
+      "@type": "owl:Class",
+      "rdfs:label": "Entity",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "Other",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Entity",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.97,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Entity containing records describing content rules in the ott rulebook domain, where each row is one content_rule",
+      "rel:CONTAINS": {
+        "@id": "entity",
+        "ann:probability": 0.98,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_CONTENT_ID": {
+        "@id": "identifier",
+        "ann:probability": 1.0,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_CONTENT_TYPE": {
+        "@id": "category",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_LICENSE_TYPE": {
+        "@id": "category",
+        "ann:probability": 1.0,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_MAX_STREAMING_HOURS": {
+        "@id": "metric",
+        "ann:probability": 1.0,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_RULE_ID": {
+        "@id": "identifier",
+        "ann:probability": 0.98,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_START_DATE": {
+        "@id": "timeperiod",
+        "ann:probability": 1.0,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_TERRITORIES": {
+        "@id": "location",
+        "ann:probability": 1.0,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HAS_USED_STREAMING_HOURS": {
+        "@id": "metric",
+        "ann:probability": 1.0,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:HELD_IN": {
+        "@id": "dataset",
+        "ann:probability": 0.98,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:IDENTIFIED_BY": {
+        "@id": "identifier",
+        "ann:probability": 1.0,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:PART_OF": [
+        {
+          "@id": "concept",
+          "ann:probability": 0.95,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        },
+        {
+          "@id": "category",
+          "ann:probability": 0.92,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        }
+      ],
+      "rel:STORED_IN": {
+        "@id": "dataset",
+        "ann:probability": 1.0,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      },
+      "rel:UNIQUELY_IDENTIFIED_BY": {
+        "@id": "identifier",
+        "ann:probability": 0.98,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      }
+    },
+    {
+      "@id": "identifier",
+      "@type": "owl:Class",
+      "rdfs:label": "Identifier",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "Other",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Identifier",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9719999999999999,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Example ruleId value for a content_rule record",
+      "rel:EXAMPLE_VALUE_FOR": [
+        {
+          "@id": "identifier",
+          "ann:probability": 0.93,
+          "ann:confidenceBand": "HIGH",
+          "ann:probabilitySource": "relationship_extraction_confidence"
+        }
+      ],
+      "rel:RECORDED_IN": {
+        "@id": "dataset",
+        "ann:probability": 0.95,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      }
+    },
+    {
+      "@id": "location",
+      "@type": "owl:Class",
+      "rdfs:label": "Location",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "Other",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Location",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9500000000000002,
+      "ann:needsHITL": false,
+      "rdfs:comment": "An allowed region value in content_rule records"
+    },
+    {
+      "@id": "metric",
+      "@type": "owl:Class",
+      "rdfs:label": "Metric",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "Other",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Metric",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9640000000000001,
+      "ann:needsHITL": false,
+      "rdfs:comment": "The monthly price of a tier record",
+      "rel:HAS_VALUE": {
+        "@id": "quantitativevalue",
+        "ann:probability": 0.92,
+        "ann:confidenceBand": "HIGH",
+        "ann:probabilitySource": "relationship_extraction_confidence"
+      }
+    },
+    {
+      "@id": "quantitativevalue",
+      "@type": "owl:Class",
+      "rdfs:label": "Quantitative Value",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "Other",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "QuantitativeValue",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Example max resolution value"
+    },
+    {
+      "@id": "system",
+      "@type": "owl:Class",
+      "rdfs:label": "System",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "Other",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "System",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.95,
+      "ann:needsHITL": false,
+      "rdfs:comment": "System containing the OTT Content Licensing domain data"
+    },
+    {
+      "@id": "threshold",
+      "@type": "owl:Class",
+      "rdfs:label": "Threshold",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "Other",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "Threshold",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.93,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Field specifying the minimum age requirement of a content_rule record"
+    },
+    {
+      "@id": "timeperiod",
+      "@type": "owl:Class",
+      "rdfs:label": "Time Period",
+      "ann:semanticRole": "",
+      "ann:primaryDomain": "Other",
+      "ann:owner": "Ontology Team",
+      "ann:sourceSystem": "Ontology Management Pipeline",
+      "ann:sourceCode": "TimePeriod",
+      "ann:sourceVersion": "v1.0.0",
+      "ann:classificationConfidence": 0.9466666666666667,
+      "ann:needsHITL": false,
+      "rdfs:comment": "Start date of a license record"
+    }
+  ],
+  "ann:domainIdentifier": "Other",
+  "ann:inputDocuments": [
+    {
+      "ann:s3Location": "s3://csl-test-10oct/Automation_Ontologies/Automation_pdfs/ott_rulebook/OTT-DOC-001_OTT_Content_Licensing_Data_Reference.pdf",
+      "ann:fileType": "pdf",
+      "ann:fileHash": "15c93b2da05cd1659267786f663a50f2b30eec5970765ed041adb1ad7d1c23c8"
+    }
+  ],
+  "ann:backendName": "555d0dac-eef7-4466-93de-77429d076a99",
+  "ann:owner": "Ontology Team",
+  "ann:sourceSystem": "Ontology Management Pipeline",
+  "ann:sourceVersion": "v1.0.0"
+}

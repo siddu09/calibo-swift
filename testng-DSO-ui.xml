@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="DSO Stage-Wise UI Suite" verbose="1">
+    <parameter name="category" value="ui"/>
+    <listeners>
+        <listener class-name="listeners.AllureListener"/>
+        <listener class-name="listeners.FailureAnalyticsListener"/>
+        <listener class-name="listeners.SuiteListener"/>
+        <listener class-name="listeners.TestListener"/>
+    </listeners>
+    <test name="DSO Stage-Wise Execution">
+        <classes>
+            <class name="tests.ui.DSO.DSO_StageWise_Execution_Test"/>
+        </classes>
+    </test>
+</suite>

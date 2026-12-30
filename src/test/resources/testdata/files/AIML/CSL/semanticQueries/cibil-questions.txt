@@ -1,0 +1,19 @@
+# Semantic query questions - CIBIL Score domain
+# One per line. Blank lines and '#' ignored.
+# Keep to one active question while DeepEval is on local Ollama.
+#
+# CORPUS: CIBIL (Credit Information Bureau India Limited) documents - credit score
+# methodology, credit report interpretation guides, bureau documentation,
+# credit health guidelines.
+# Name something the documents contain - vague questions get a clarifying reply.
+
+What factors affect a CIBIL credit score and how is it calculated?
+
+# --- alternatives, same corpus ---
+# What credit score range is considered good and what does each range indicate?
+# What information is included in a CIBIL credit report?
+# How does loan repayment history impact the credit score?
+# What steps are recommended to improve a low credit score?
+# How long does negative information remain on a credit report?
+# What is the process to dispute an error on a CIBIL report?
+# How does a high credit utilisation ratio affect the credit score?

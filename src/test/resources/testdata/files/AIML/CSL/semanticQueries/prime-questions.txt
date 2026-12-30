@@ -1,0 +1,19 @@
+# Semantic query questions - Prime Memberships domain
+# One per line. Blank lines and '#' ignored.
+# Keep to one active question while DeepEval is on local Ollama.
+#
+# CORPUS: Prime Membership documents - membership tiers, benefits, eligibility,
+# terms of service. This job uses STRUCTURED data from Databricks Unity Catalog
+# (dataCategory = STRUCTURED), so SQL is generated alongside the answer.
+# Questions should reference entities the semantic model defines.
+
+What membership tiers and benefits are available under the Prime programme?
+
+# --- alternatives, same corpus ---
+# What are the eligibility criteria and joining fee for each membership tier?
+# What exclusive discounts and offers are available to Prime members?
+# What are the terms for membership cancellation and renewal?
+# What delivery and shipping benefits are included in the membership?
+# What entertainment and streaming benefits are included in the membership?
+# How are membership points or rewards earned and redeemed?
+# What are the conditions for membership suspension or termination?

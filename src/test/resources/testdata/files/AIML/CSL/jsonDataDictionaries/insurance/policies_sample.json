@@ -1,0 +1,112 @@
+[
+  {
+    "policyId": "POL-2026-001",
+    "type": "Auto",
+    "holder": "John Doe",
+    "premium": 120.50,
+    "coverage": 500000,
+    "startDate": "2026-01-01",
+    "endDate": "2027-01-01",
+    "status": "Active",
+    "riskLevel": "Low"
+  },
+  {
+    "policyId": "POL-2026-002",
+    "type": "Home",
+    "holder": "Jane Smith",
+    "premium": 250.00,
+    "coverage": 1000000,
+    "startDate": "2025-06-15",
+    "endDate": "2026-06-15",
+    "status": "Active",
+    "riskLevel": "Medium"
+  },
+  {
+    "policyId": "POL-2026-003",
+    "type": "Life",
+    "holder": "Robert Johnson",
+    "premium": 75.25,
+    "coverage": 2000000,
+    "startDate": "2024-03-10",
+    "endDate": "2027-03-10",
+    "status": "Active",
+    "riskLevel": "Low"
+  },
+  {
+    "policyId": "POL-2026-004",
+    "type": "Health",
+    "holder": "Sarah Williams",
+    "premium": 180.75,
+    "coverage": 500000,
+    "startDate": "2026-02-15",
+    "endDate": "2027-02-15",
+    "status": "Lapsed",
+    "riskLevel": "High"
+  },
+  {
+    "policyId": "POL-2026-005",
+    "type": "Auto",
+    "holder": "Michael Brown",
+    "premium": 95.00,
+    "coverage": 250000,
+    "startDate": "2026-05-01",
+    "endDate": "2027-05-01",
+    "status": "Active",
+    "riskLevel": "Medium"
+  },
+  {
+    "policyId": "POL-2026-006",
+    "type": "Home",
+    "holder": "Emily Davis",
+    "premium": 310.50,
+    "coverage": 1500000,
+    "startDate": "2025-11-20",
+    "endDate": "2026-11-20",
+    "status": "Active",
+    "riskLevel": "Low"
+  },
+  {
+    "policyId": "POL-2026-007",
+    "type": "Life",
+    "holder": "David Miller",
+    "premium": 65.00,
+    "coverage": 1000000,
+    "startDate": "2025-08-01",
+    "endDate": "2028-08-01",
+    "status": "Active",
+    "riskLevel": "Low"
+  },
+  {
+    "policyId": "POL-2026-008",
+    "type": "Health",
+    "holder": "Jessica Wilson",
+    "premium": 220.00,
+    "coverage": 750000,
+    "startDate": "2026-04-10",
+    "endDate": "2027-04-10",
+    "status": "Active",
+    "riskLevel": "Medium"
+  },
+  {
+    "policyId": "POL-2026-009",
+    "type": "Auto",
+    "holder": "James Taylor",
+    "premium": 140.25,
+    "coverage": 400000,
+    "startDate": "2025-12-05",
+    "endDate": "2026-12-05",
+    "status": "Terminated",
+    "riskLevel": "High"
+  },
+  {
+    "policyId": "POL-2026-010",
+    "type": "Home",
+    "holder": "Lisa Anderson",
+    "premium": 275.00,
+    "coverage": 900000,
+    "startDate": "2026-03-15",
+    "endDate": "2027-03-15",
+    "status": "Active",
+    "riskLevel": "Low"
+  }
+]

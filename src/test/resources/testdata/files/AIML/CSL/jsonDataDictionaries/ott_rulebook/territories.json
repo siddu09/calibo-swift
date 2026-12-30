@@ -1,0 +1,117 @@
+[
+  {
+    "territoryId": "TERR-00001",
+    "region": "India",
+    "languageSupport": "HI",
+    "contentRestrictions": []
+  },
+  {
+    "territoryId": "TERR-00002",
+    "region": "UK",
+    "languageSupport": "DE",
+    "contentRestrictions": [
+      "Language"
+    ]
+  },
+  {
+    "territoryId": "TERR-00003",
+    "region": "France",
+    "languageSupport": "FR",
+    "contentRestrictions": []
+  },
+  {
+    "territoryId": "TERR-00004",
+    "region": "Australia",
+    "languageSupport": "ES",
+    "contentRestrictions": []
+  },
+  {
+    "territoryId": "TERR-00005",
+    "region": "France",
+    "languageSupport": "HI",
+    "contentRestrictions": []
+  },
+  {
+    "territoryId": "TERR-00006",
+    "region": "UK",
+    "languageSupport": "FR",
+    "contentRestrictions": [
+      "Adult"
+    ]
+  },
+  {
+    "territoryId": "TERR-00007",
+    "region": "US",
+    "languageSupport": "FR",
+    "contentRestrictions": [
+      "Language",
+      "Adult"
+    ]
+  },
+  {
+    "territoryId": "TERR-00008",
+    "region": "UK",
+    "languageSupport": "FR",
+    "contentRestrictions": [
+      "Language"
+    ]
+  },
+  {
+    "territoryId": "TERR-00009",
+    "region": "France",
+    "languageSupport": "ES",
+    "contentRestrictions": [
+      "Adult"
+    ]
+  },
+  {
+    "territoryId": "TERR-00010",
+    "region": "US",
+    "languageSupport": "HI",
+    "contentRestrictions": [
+      "Language"
+    ]
+  },
+  {
+    "territoryId": "TERR-00011",
+    "region": "Canada",
+    "languageSupport": "DE",
+    "contentRestrictions": [
+      "Adult"
+    ]
+  },
+  {
+    "territoryId": "TERR-00012",
+    "region": "Canada",
+    "languageSupport": "EN",
+    "contentRestrictions": [
+      "Language"
+    ]
+  },
+  {
+    "territoryId": "TERR-00013",
+    "region": "UK",
+    "languageSupport": "EN",
+    "contentRestrictions": [
+      "Adult"
+    ]
+  },
+  {
+    "territoryId": "TERR-00014",
+    "region": "UK",
+    "languageSupport": "FR",
+    "contentRestrictions": [
+      "Violence",
+      "Adult"
+    ]
+  },
+  {
+    "territoryId": "TERR-00015",
+    "region": "Canada",
+    "languageSupport": "FR",
+    "contentRestrictions": [
+      "Language",
+      "Adult"
+    ]
+  }
+]

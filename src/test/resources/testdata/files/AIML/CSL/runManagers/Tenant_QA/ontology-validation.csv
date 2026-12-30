@@ -1,0 +1,8 @@
+testCaseId,testCaseName,expectedResult,check,domain,ontologyName,referenceOntology,threshold,sessionGroup,sequenceNo
+# Ontology quality checks (CSL_AIML_013-015) run by OntologyValidationTest: it opens the published ontology,
+# downloads its JSON-LD and runs the check. JSONLD_STRUCTURE asserts
+# @context and @graph; COVERAGE compares entities / relationships with the reference file (entity
+# threshold 90 - relationship 85 - same as qa.properties).
+CSL_AIML_013,Validate Finance ontology JSON-LD structure and format,JSON-LD format valid with correct @context and @graph,JSONLD_STRUCTURE,Finance,Auto_Finanace_Ontology_DO_NOT_DELETE,referenceOntologies/Auto_Finance.jsonld,,csl-ont-validation,1
+CSL_AIML_014,Validate Retail ontology JSON-LD structure and format,JSON-LD format valid with correct @context and @graph,JSONLD_STRUCTURE,Retail,Auto_Retail_Ontology_DO_NOT_DELETE,referenceOntologies/Auto_Retail.jsonld,,csl-ont-validation,2
+CSL_AIML_015,Verify generated entities meet 90% and relationships 85% of reference coverage,Entity coverage 90% and relationship coverage 85% of the reference ontology,COVERAGE,Finance,Auto_Finanace_Ontology_DO_NOT_DELETE,referenceOntologies/Auto_Finance.jsonld,90/85,csl-ont-validation,3

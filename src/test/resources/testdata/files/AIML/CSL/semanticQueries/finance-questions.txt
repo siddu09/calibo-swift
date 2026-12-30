@@ -1,0 +1,41 @@
+# Semantic query questions - Finance domain
+# One per line. Blank lines and '#' ignored. Commas are fine here (unlike the CSV).
+# Every question runs against every model/retriever combo pointing at this file,
+# so keep it to one while DeepEval is on local Ollama - 21 rows x ~80s each.
+#
+# WHAT THE JOB ACTUALLY HOLDS: HDFC Bank credit card terms and conditions.
+# Card variants seen in answers: Pixel Play, Pixel Go, Pixel Times, Infinia,
+# Infinia Metal Edition, IRCTC, PhonePe Ultimo/Uno. Entities: bank, accounts,
+# cards, fees, charges.
+#
+# It is NOT customer or claim data. "List the customers and their policies"
+# came back with "I cannot provide..." because no customer records exist here,
+# even though the ontology (System Defined Finance) models Policy/Claim/Customer.
+#
+# Pick questions that name something the documents contain. Anything vague gets
+# a clarifying question back and there is nothing to score.
+
+What fees and charges apply to the HDFC credit card variants such as Pixel Play, Infinia, and IRCTC?
+
+# Previous question "What fees and charges apply to the credit card?" returned CIBIL/Prime/OTT
+# chunks instead of Finance on mixed-corpus corpus (Automation_Ontologies contains all domains).
+# Added HDFC brand name and card variant names to force retrieval of Finance-specific chunks.
+#
+# Proven to work: returned joining/annual fees per variant, cash advance, finance,
+# late payment, over limit, foreign currency, fuel surcharge, railway, payment
+# return and service charges, with 15 citations.
+
+# --- alternatives, same corpus ---
+# What fees and charges apply to the HDFC Pixel Play credit card?
+# What is the interest rate charged on outstanding HDFC credit card balances?
+# What are the reward points terms for HDFC Infinia or Pixel card holders?
+# What happens if an HDFC credit card payment is made after the due date?
+# What are the eligibility criteria for the HDFC Pixel Play credit card?
+# What is the billing cycle described in the HDFC card terms and conditions?
+# What is the cash advance fee for HDFC credit cards and how is it calculated?
+# Which HDFC credit card variants are described in the documents?
+
+# --- do NOT use: no customer-level data in this corpus ---
+# List the customers and the policies they hold.
+# What is the customer count?
+# Which customers have filed claims?

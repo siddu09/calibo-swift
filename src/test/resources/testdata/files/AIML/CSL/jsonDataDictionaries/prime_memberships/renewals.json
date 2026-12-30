@@ -1,0 +1,82 @@
+[
+  {
+    "renewalId": "REN-00001",
+    "memberId": "MEM-00008",
+    "lastRenewalDate": "2026-08-25",
+    "nextRenewalDate": "2026-09-24",
+    "autoRenew": true,
+    "paymentMethod": "UPI"
+  },
+  {
+    "renewalId": "REN-00002",
+    "memberId": "MEM-00019",
+    "lastRenewalDate": "2026-08-04",
+    "nextRenewalDate": "2026-09-03",
+    "autoRenew": false,
+    "paymentMethod": "Card"
+  },
+  {
+    "renewalId": "REN-00003",
+    "memberId": "MEM-00008",
+    "lastRenewalDate": "2026-08-13",
+    "nextRenewalDate": "2026-09-12",
+    "autoRenew": true,
+    "paymentMethod": "UPI"
+  },
+  {
+    "renewalId": "REN-00004",
+    "memberId": "MEM-00005",
+    "lastRenewalDate": "2026-08-10",
+    "nextRenewalDate": "2026-09-09",
+    "autoRenew": false,
+    "paymentMethod": "UPI"
+  },
+  {
+    "renewalId": "REN-00005",
+    "memberId": "MEM-00016",
+    "lastRenewalDate": "2026-08-06",
+    "nextRenewalDate": "2026-09-05",
+    "autoRenew": true,
+    "paymentMethod": "Bank Transfer"
+  },
+  {
+    "renewalId": "REN-00006",
+    "memberId": "MEM-00002",
+    "lastRenewalDate": "2026-08-09",
+    "nextRenewalDate": "2026-09-08",
+    "autoRenew": false,
+    "paymentMethod": "Card"
+  },
+  {
+    "renewalId": "REN-00007",
+    "memberId": "MEM-00007",
+    "lastRenewalDate": "2026-08-15",
+    "nextRenewalDate": "2026-09-14",
+    "autoRenew": true,
+    "paymentMethod": "Card"
+  },
+  {
+    "renewalId": "REN-00008",
+    "memberId": "MEM-00013",
+    "lastRenewalDate": "2026-08-05",
+    "nextRenewalDate": "2026-09-04",
+    "autoRenew": false,
+    "paymentMethod": "Card"
+  },
+  {
+    "renewalId": "REN-00009",
+    "memberId": "MEM-00012",
+    "lastRenewalDate": "2026-08-17",
+    "nextRenewalDate": "2026-09-16",
+    "autoRenew": false,
+    "paymentMethod": "Bank Transfer"
+  },
+  {
+    "renewalId": "REN-00010",
+    "memberId": "MEM-00018",
+    "lastRenewalDate": "2026-08-04",
+    "nextRenewalDate": "2026-09-03",
+    "autoRenew": true,
+    "paymentMethod": "UPI"
+  }
+]

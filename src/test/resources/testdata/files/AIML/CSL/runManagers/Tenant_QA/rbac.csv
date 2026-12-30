@@ -1,0 +1,70 @@
+testCaseId,testCaseName,expectedResult,role,area,action,access,target,control,sessionGroup,sequenceNo
+# One QA account per role: -Dcsl.rbac.<role>.user / -Dcsl.rbac.<role>.pass (role lower-case,
+# e.g. csl.rbac.knowledge_modeller.user) or env CSL_RBAC_<ROLE>_USER / _PASS. A role without
+# an account is skipped. TENANT_ADMIN falls back to -DCALIBO_USER / -DCALIBO_PASS.
+# A control is ALLOWED when visible and enabled - nothing is clicked except the row menu
+# that lists the actions. PUBLISH (target = domain) walks Create to the Review page and
+# reads Publish Ontology without clicking it, leaving an unpublished AutoTest-RBAC-* ontology.
+# 004/022/024 follow the sheet's Comment column (list visible), not its Expected Result.
+# Ontology EDIT targets a Generation Failed ontology - a published one keeps Edit disabled for every role.
+# --- SEMANTIC_JOB_OPERATOR ---
+# v1.29: Semantic Job Operator can only VIEW ontologies - create / edit / review / publish are DENIED (functional team note)
+CSL_RBAC_001,Verify whether Semantic Job Operator (was Data Ops) is able to view the Ontology Management list,List page loads with its table,SEMANTIC_JOB_OPERATOR,ONTOLOGY,VIEW,ALLOWED,,,csl-rbac-sjo,1
+CSL_RBAC_005,Verify whether Semantic Job Operator (was Data Ops) is able to create an Ontology,Control is hidden or disabled - or the page is not reachable,SEMANTIC_JOB_OPERATOR,ONTOLOGY,CREATE,DENIED,,,csl-rbac-sjo,2
+CSL_RBAC_009,Verify whether Semantic Job Operator (was Data Ops) is able to edit an Ontology,Control is hidden or disabled - or the page is not reachable,SEMANTIC_JOB_OPERATOR,ONTOLOGY,EDIT,DENIED,Auto_Healthcare_Ontology,Edit,csl-rbac-sjo,3
+CSL_RBAC_013,Verify whether Semantic Job Operator (was Data Ops) is able to review an Ontology,Control is hidden or disabled - or the page is not reachable,SEMANTIC_JOB_OPERATOR,ONTOLOGY,REVIEW,DENIED,Auto_Finanace_Ontology_DO_NOT_DELETE,Review,csl-rbac-sjo,4
+CSL_RBAC_017,Verify whether Semantic Job Operator (was Data Ops) is able to publish an Ontology,Control is hidden or disabled - or the page is not reachable,SEMANTIC_JOB_OPERATOR,ONTOLOGY,PUBLISH,DENIED,Finance,,csl-rbac-sjo,5
+CSL_RBAC_021,Verify whether Semantic Job Operator (was Data Ops) is able to view the Semantic Job list,List page loads with its table,SEMANTIC_JOB_OPERATOR,SEMANTIC_JOB,VIEW,ALLOWED,,,csl-rbac-sjo,6
+CSL_RBAC_025,Verify whether Semantic Job Operator (was Data Ops) is able to create a Semantic Job,Control is visible and enabled,SEMANTIC_JOB_OPERATOR,SEMANTIC_JOB,CREATE,ALLOWED,,,csl-rbac-sjo,7
+CSL_RBAC_029,Verify whether Semantic Job Operator (was Data Ops) is able to edit a Semantic Job,Control is visible and enabled,SEMANTIC_JOB_OPERATOR,SEMANTIC_JOB,EDIT,ALLOWED,AutomationJobDoNotDelete1,Edit,csl-rbac-sjo,8
+CSL_RBAC_033,Verify whether Semantic Job Operator (was Data Ops) is able to delete a Semantic Job,Control is visible and enabled,SEMANTIC_JOB_OPERATOR,SEMANTIC_JOB,DELETE,ALLOWED,AutomationJobDoNotDelete1,Delete,csl-rbac-sjo,9
+CSL_RBAC_037,Verify whether Semantic Job Operator (was Data Ops) is able to disable a Semantic Job,Control is visible and enabled,SEMANTIC_JOB_OPERATOR,SEMANTIC_JOB,DISABLE,ALLOWED,AutomationJobDoNotDelete1,Disable,csl-rbac-sjo,10
+CSL_RBAC_041,Verify whether Semantic Job Operator (was Data Ops) is able to change the wheel package of a Semantic Job,Control is visible and enabled,SEMANTIC_JOB_OPERATOR,SEMANTIC_JOB,MANAGE_WHEEL_PACKAGE,ALLOWED,AutomationJobDoNotDelete1,Manage Wheel Package|Manage Wheel package,csl-rbac-sjo,11
+CSL_RBAC_045,Verify whether Semantic Job Operator (was Data Ops) is able to run a Semantic Job,Control is visible and enabled,SEMANTIC_JOB_OPERATOR,SEMANTIC_JOB,RUN,ALLOWED,AutomationJobDoNotDelete1,,csl-rbac-sjo,12
+CSL_RBAC_049,Verify whether Semantic Job Operator (was Data Ops) is able to schedule a Semantic Job run,Control is visible and enabled,SEMANTIC_JOB_OPERATOR,SEMANTIC_JOB,SCHEDULE_RUN,ALLOWED,AutomationJobDoNotDelete1,Schedule Run|Schedule,csl-rbac-sjo,13
+CSL_RBAC_053,Verify whether Semantic Job Operator (was Data Ops) is able to run a Semantic Query on a job,Control is hidden or disabled - or the page is not reachable,SEMANTIC_JOB_OPERATOR,SEMANTIC_JOB,SEMANTIC_QUERY,DENIED,AutomationJobDoNotDelete1,Semantic Query,csl-rbac-sjo,14
+# --- KNOWLEDGE_MODELLER ---
+CSL_RBAC_002,Verify whether Knowledge Modeller is able to view the Ontology Management list,List page loads with its table,KNOWLEDGE_MODELLER,ONTOLOGY,VIEW,ALLOWED,,,csl-rbac-km,1
+CSL_RBAC_006,Verify whether Knowledge Modeller is able to create an Ontology,Control is visible and enabled,KNOWLEDGE_MODELLER,ONTOLOGY,CREATE,ALLOWED,,,csl-rbac-km,2
+CSL_RBAC_010,Verify whether Knowledge Modeller is able to edit an Ontology,Control is visible and enabled,KNOWLEDGE_MODELLER,ONTOLOGY,EDIT,ALLOWED,Auto_Healthcare_Ontology,Edit,csl-rbac-km,3
+CSL_RBAC_014,Verify whether Knowledge Modeller is able to review an Ontology,Control is visible and enabled,KNOWLEDGE_MODELLER,ONTOLOGY,REVIEW,ALLOWED,Auto_Finanace_Ontology_DO_NOT_DELETE,Review,csl-rbac-km,4
+CSL_RBAC_018,Verify whether Knowledge Modeller is able to publish an Ontology,Control is visible and enabled,KNOWLEDGE_MODELLER,ONTOLOGY,PUBLISH,ALLOWED,Finance,,csl-rbac-km,5
+CSL_RBAC_022,Verify whether Knowledge Modeller is able to view the Semantic Job list,List page is not reachable or shows no list,KNOWLEDGE_MODELLER,SEMANTIC_JOB,VIEW,DENIED,,,csl-rbac-km,6
+CSL_RBAC_026,Verify whether Knowledge Modeller is able to create a Semantic Job,Control is hidden or disabled - or the page is not reachable,KNOWLEDGE_MODELLER,SEMANTIC_JOB,CREATE,DENIED,,,csl-rbac-km,7
+CSL_RBAC_030,Verify whether Knowledge Modeller is able to edit a Semantic Job,Control is hidden or disabled - or the page is not reachable,KNOWLEDGE_MODELLER,SEMANTIC_JOB,EDIT,DENIED,AutomationJobDoNotDelete1,Edit,csl-rbac-km,8
+CSL_RBAC_034,Verify whether Knowledge Modeller is able to delete a Semantic Job,Control is hidden or disabled - or the page is not reachable,KNOWLEDGE_MODELLER,SEMANTIC_JOB,DELETE,DENIED,AutomationJobDoNotDelete1,Delete,csl-rbac-km,9
+CSL_RBAC_038,Verify whether Knowledge Modeller is able to disable a Semantic Job,Control is hidden or disabled - or the page is not reachable,KNOWLEDGE_MODELLER,SEMANTIC_JOB,DISABLE,DENIED,AutomationJobDoNotDelete1,Disable,csl-rbac-km,10
+CSL_RBAC_042,Verify whether Knowledge Modeller is able to change the wheel package of a Semantic Job,Control is hidden or disabled - or the page is not reachable,KNOWLEDGE_MODELLER,SEMANTIC_JOB,MANAGE_WHEEL_PACKAGE,DENIED,AutomationJobDoNotDelete1,Manage Wheel Package|Manage Wheel package,csl-rbac-km,11
+CSL_RBAC_046,Verify whether Knowledge Modeller is able to run a Semantic Job,Control is hidden or disabled - or the page is not reachable,KNOWLEDGE_MODELLER,SEMANTIC_JOB,RUN,DENIED,AutomationJobDoNotDelete1,,csl-rbac-km,12
+CSL_RBAC_050,Verify whether Knowledge Modeller is able to schedule a Semantic Job run,Control is hidden or disabled - or the page is not reachable,KNOWLEDGE_MODELLER,SEMANTIC_JOB,SCHEDULE_RUN,DENIED,AutomationJobDoNotDelete1,Schedule Run|Schedule,csl-rbac-km,13
+CSL_RBAC_054,Verify whether Knowledge Modeller is able to run a Semantic Query on a job,Control is hidden or disabled - or the page is not reachable,KNOWLEDGE_MODELLER,SEMANTIC_JOB,SEMANTIC_QUERY,DENIED,AutomationJobDoNotDelete1,Semantic Query,csl-rbac-km,14
+# --- TENANT_ADMIN ---
+CSL_RBAC_003,Verify whether Tenant Admin is able to view the Ontology Management list,List page loads with its table,TENANT_ADMIN,ONTOLOGY,VIEW,ALLOWED,,,csl-rbac-ta,1
+CSL_RBAC_007,Verify whether Tenant Admin is able to create an Ontology,Control is visible and enabled,TENANT_ADMIN,ONTOLOGY,CREATE,ALLOWED,,,csl-rbac-ta,2
+CSL_RBAC_011,Verify whether Tenant Admin is able to edit an Ontology,Control is visible and enabled,TENANT_ADMIN,ONTOLOGY,EDIT,ALLOWED,Auto_Healthcare_Ontology,Edit,csl-rbac-ta,3
+CSL_RBAC_015,Verify whether Tenant Admin is able to review an Ontology,Control is visible and enabled,TENANT_ADMIN,ONTOLOGY,REVIEW,ALLOWED,Auto_Finanace_Ontology_DO_NOT_DELETE,Review,csl-rbac-ta,4
+CSL_RBAC_019,Verify whether Tenant Admin is able to publish an Ontology,Control is visible and enabled,TENANT_ADMIN,ONTOLOGY,PUBLISH,ALLOWED,Finance,,csl-rbac-ta,5
+CSL_RBAC_023,Verify whether Tenant Admin is able to view the Semantic Job list,List page loads with its table,TENANT_ADMIN,SEMANTIC_JOB,VIEW,ALLOWED,,,csl-rbac-ta,6
+CSL_RBAC_027,Verify whether Tenant Admin is able to create a Semantic Job,Control is visible and enabled,TENANT_ADMIN,SEMANTIC_JOB,CREATE,ALLOWED,,,csl-rbac-ta,7
+CSL_RBAC_031,Verify whether Tenant Admin is able to edit a Semantic Job,Control is visible and enabled,TENANT_ADMIN,SEMANTIC_JOB,EDIT,ALLOWED,AutomationJobDoNotDelete1,Edit,csl-rbac-ta,8
+CSL_RBAC_035,Verify whether Tenant Admin is able to delete a Semantic Job,Control is visible and enabled,TENANT_ADMIN,SEMANTIC_JOB,DELETE,ALLOWED,AutomationJobDoNotDelete1,Delete,csl-rbac-ta,9
+CSL_RBAC_039,Verify whether Tenant Admin is able to disable a Semantic Job,Control is visible and enabled,TENANT_ADMIN,SEMANTIC_JOB,DISABLE,ALLOWED,AutomationJobDoNotDelete1,Disable,csl-rbac-ta,10
+CSL_RBAC_043,Verify whether Tenant Admin is able to change the wheel package of a Semantic Job,Control is visible and enabled,TENANT_ADMIN,SEMANTIC_JOB,MANAGE_WHEEL_PACKAGE,ALLOWED,AutomationJobDoNotDelete1,Manage Wheel Package|Manage Wheel package,csl-rbac-ta,11
+CSL_RBAC_047,Verify whether Tenant Admin is able to run a Semantic Job,Control is visible and enabled,TENANT_ADMIN,SEMANTIC_JOB,RUN,ALLOWED,AutomationJobDoNotDelete1,,csl-rbac-ta,12
+CSL_RBAC_051,Verify whether Tenant Admin is able to schedule a Semantic Job run,Control is visible and enabled,TENANT_ADMIN,SEMANTIC_JOB,SCHEDULE_RUN,ALLOWED,AutomationJobDoNotDelete1,Schedule Run|Schedule,csl-rbac-ta,13
+CSL_RBAC_055,Verify whether Tenant Admin is able to run a Semantic Query on a job,Control is visible and enabled,TENANT_ADMIN,SEMANTIC_JOB,SEMANTIC_QUERY,ALLOWED,AutomationJobDoNotDelete1,Semantic Query,csl-rbac-ta,14
+# --- BUSINESS_USER ---
+CSL_RBAC_004,Verify whether Business User is able to view the Ontology Management list,List page is not reachable or shows no list,BUSINESS_USER,ONTOLOGY,VIEW,DENIED,,,csl-rbac-bu,1
+CSL_RBAC_008,Verify whether Business User is able to create an Ontology,Control is hidden or disabled - or the page is not reachable,BUSINESS_USER,ONTOLOGY,CREATE,DENIED,,,csl-rbac-bu,2
+CSL_RBAC_012,Verify whether Business User is able to edit an Ontology,Control is hidden or disabled - or the page is not reachable,BUSINESS_USER,ONTOLOGY,EDIT,DENIED,Auto_Healthcare_Ontology,Edit,csl-rbac-bu,3
+CSL_RBAC_016,Verify whether Business User is able to review an Ontology,Control is hidden or disabled - or the page is not reachable,BUSINESS_USER,ONTOLOGY,REVIEW,DENIED,Auto_Finanace_Ontology_DO_NOT_DELETE,Review,csl-rbac-bu,4
+CSL_RBAC_020,Verify whether Business User is able to publish an Ontology,Control is hidden or disabled - or the page is not reachable,BUSINESS_USER,ONTOLOGY,PUBLISH,DENIED,Finance,,csl-rbac-bu,5
+CSL_RBAC_024,Verify whether Business User is able to view the Semantic Job list,List page loads with its table,BUSINESS_USER,SEMANTIC_JOB,VIEW,ALLOWED,,,csl-rbac-bu,6
+CSL_RBAC_028,Verify whether Business User is able to create a Semantic Job,Control is hidden or disabled - or the page is not reachable,BUSINESS_USER,SEMANTIC_JOB,CREATE,DENIED,,,csl-rbac-bu,7
+CSL_RBAC_032,Verify whether Business User is able to edit a Semantic Job,Control is hidden or disabled - or the page is not reachable,BUSINESS_USER,SEMANTIC_JOB,EDIT,DENIED,AutomationJobDoNotDelete1,Edit,csl-rbac-bu,8
+CSL_RBAC_036,Verify whether Business User is able to delete a Semantic Job,Control is hidden or disabled - or the page is not reachable,BUSINESS_USER,SEMANTIC_JOB,DELETE,DENIED,AutomationJobDoNotDelete1,Delete,csl-rbac-bu,9
+CSL_RBAC_040,Verify whether Business User is able to disable a Semantic Job,Control is hidden or disabled - or the page is not reachable,BUSINESS_USER,SEMANTIC_JOB,DISABLE,DENIED,AutomationJobDoNotDelete1,Disable,csl-rbac-bu,10
+CSL_RBAC_044,Verify whether Business User is able to change the wheel package of a Semantic Job,Control is hidden or disabled - or the page is not reachable,BUSINESS_USER,SEMANTIC_JOB,MANAGE_WHEEL_PACKAGE,DENIED,AutomationJobDoNotDelete1,Manage Wheel Package|Manage Wheel package,csl-rbac-bu,11
+CSL_RBAC_048,Verify whether Business User is able to run a Semantic Job,Control is hidden or disabled - or the page is not reachable,BUSINESS_USER,SEMANTIC_JOB,RUN,DENIED,AutomationJobDoNotDelete1,,csl-rbac-bu,12
+CSL_RBAC_052,Verify whether Business User is able to schedule a Semantic Job run,Control is hidden or disabled - or the page is not reachable,BUSINESS_USER,SEMANTIC_JOB,SCHEDULE_RUN,DENIED,AutomationJobDoNotDelete1,Schedule Run|Schedule,csl-rbac-bu,13
+CSL_RBAC_056,Verify whether Business User is able to run a Semantic Query on a job,Control is visible and enabled,BUSINESS_USER,SEMANTIC_JOB,SEMANTIC_QUERY,ALLOWED,AutomationJobDoNotDelete1,Semantic Query,csl-rbac-bu,14
