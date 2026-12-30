@@ -47,6 +47,21 @@ public final class DataTransformationValidationUtil {
         return computeJavaExpected(data);
     }
 
+    public static Expected snowflakeOutput(Expected seed, Expected source, String operation) {
+        if (!seed.columns().equals(source.columns()) || seed.rows().size() != 10 || source.rows().size() != 10) {
+            throw new IllegalArgumentException("Expected compatible ten-row Snowflake fixtures");
+        }
+        if ("Overwrite".equals(operation)) {
+            return source;
+        }
+        if (!"Append".equals(operation)) {
+            throw new IllegalArgumentException("Unsupported Snowflake operation " + operation);
+        }
+        List<Map<String, String>> rows = new ArrayList<>(seed.rows());
+        rows.addAll(source.rows());
+        return new Expected(source.columns(), rows);
+    }
+
     private static Expected computeJavaExpected(UI.DPS.dataHelper.DataTransformationData data) {
         String type = data.getTransformation() == null ? "" : data.getTransformation().toLowerCase();
         if (type.contains("join") || type.contains("advanced")) {

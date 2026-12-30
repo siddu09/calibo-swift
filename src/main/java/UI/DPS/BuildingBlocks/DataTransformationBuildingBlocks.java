@@ -1,6 +1,9 @@
 package UI.DPS.BuildingBlocks;
 
 import UI.DPS.dataHelper.DataTransformationData;
+import UI.DPS.helpers.DataPipeline.DataLakeNodeConfiguration.SnowflakeNodeConfigurationHelper;
+import pages.DPS.DataPipeline.DataTransformationNodeConfiguration.SnowflakeTransformationPage;
+import UI.DPS.utils.DataTransformationValidationUtil.Expected;
 import UI.DPS.dataHelper.PartitionConfig;
 import UI.DPS.helpers.DataPipeline.DataPipelineBuilder;
 import UI.DPS.helpers.DataPipeline.DataLakeNodeConfiguration.AwsS3NodeConfigurationHelper;
@@ -49,6 +52,11 @@ public class DataTransformationBuildingBlocks {
 
     @Step("Add data lake node: {data.dataLakeNodeName}")
     public void addDataLakeNode(DataTransformationData data) {
+        if (!data.getDataSourceNodeName().equals(data.getDataLakeNodeName())) {
+            Allure.parameter("Data Source Node", data.getDataSourceNodeName());
+            dataPipelineBuilder.addNode(data.getDataLakeStageName(), data.getDataSourceNodeName());
+            dataPipelineBuilder.addSnowflakeNodeDetails(data.getDataSourceNodeName());
+        }
         Allure.parameter("Data Lake Node", data.getDataLakeNodeName());
         dataPipelineBuilder.addNode(data.getDataLakeStageName(), data.getDataLakeNodeName());
         // Amazon S3 asks for a Technology Title the first time it is added (title = node name).
@@ -69,16 +77,16 @@ public class DataTransformationBuildingBlocks {
                 data.getDataTransformationNodeName(), data.getDatabricksInstanceName());
     }
 
-    /** Data flows S3 -> Databricks (source) and Databricks -> S3 (target); both are required before the job can be created. */
-    @Step("Connect {data.dataLakeNodeName} <-> {data.dataTransformationNodeName}")
+    /** A single lake node can serve both roles when the source and destination match. */
+    @Step("Connect {data.dataSourceNodeName} -> {data.dataTransformationNodeName} -> {data.dataLakeNodeName}")
     public void connectNodes(DataTransformationData data) {
-        dataPipelineBuilder.connectNodes(data.getDataLakeNodeName(), data.getDataTransformationNodeName());
+        dataPipelineBuilder.connectNodes(data.getDataSourceNodeName(), data.getDataTransformationNodeName());
         dataPipelineBuilder.connectNodes(data.getDataTransformationNodeName(), data.getDataLakeNodeName());
     }
 
     @Step("Configure data lake node with the first base path")
     public void configureDataLakeNode(DataTransformationData data) {
-        dataPipelineBuilder.clickOnNodeInPipeline(data.getDataLakeNodeName());
+        dataPipelineBuilder.clickOnNodeInPipeline(data.getDataSourceNodeName());
         awsS3NodeConfigurationHelper.waitForAwsS3NodeConfigurationPageLoaded();
         // S3 Browse selects a physical object. The Databricks source step selects the Delta table root.
         if (data.getBasePaths().isEmpty()) {
@@ -91,6 +99,13 @@ public class DataTransformationBuildingBlocks {
                 : folder + "/" + data.getSourceFileName().split("[,;]")[0].trim();
         awsS3NodeConfigurationHelper.addAwsS3FileWhenListed(
                 ConfigManager.getDPSProperty("dps.aws.storage.instance"), file);
+        if (data.isSnowflakeTarget()) {
+            dataPipelineBuilder.clickOnNodeInPipeline(data.getDataLakeNodeName());
+            SnowflakeNodeConfigurationHelper snowflake = new SnowflakeNodeConfigurationHelper(page);
+            snowflake.waitForSnowflakeNodeConfigurationPageLoaded();
+            snowflake.configureSnowflakeNodeWithConfiguredDatastore(
+                    ConfigManager.getDPSProperty("dps.snowflake.datastore.name"));
+        }
     }
 
     @Step("Configure Databricks transformation job")
@@ -199,6 +214,34 @@ public class DataTransformationBuildingBlocks {
         dataPipelineBuilder.publishDataPipelineConfirmation();
         dataPipelineBuilder.runDataPipeline();
         dataPipelineBuilder.waitForPipelineSuccess();
+    }
+
+    @Step("Compare Snowflake table with the expected fixture rows")
+    public void validateSnowflake(DataTransformationData data, Expected expected) {
+        SnowflakeTransformationPage browser = new SnowflakeTransformationPage(page);
+        SnowflakeNodeConfigurationHelper snowflake = new SnowflakeNodeConfigurationHelper(page);
+        for (int attempt = 1; ; attempt++) {
+            dataPipelineBuilder.clickOnNodeInPipeline(data.getDataLakeNodeName());
+            Locator search = browser.tableSearch();
+            search.click();
+            search.fill(data.getTargetTable());
+            if (browser.tableListed(data.getTargetTable())) {
+                browser.selectTable(data.getTargetTable()).click();
+                break;
+            }
+            if (attempt == 3) {
+                throw new IllegalStateException("Snowflake table unavailable: " + data.getTargetTable());
+            }
+            LoggerUtil.LOGGER.warn("Refreshing Snowflake browser for {}", data.getTargetTable());
+            browser.closeConfig().click();
+            search.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+        }
+        snowflake.selectItemsPerPage(50);
+        List<Map<String, String>> rows = TableValidationUtil.readAllRowsFromCurrentView(page, expected.columns());
+        Allure.parameter("Snowflake rows", rows.size());
+        DataTransformationValidationUtil.assertRowsMatch(expected, rows);
+        browser.closeConfig().click();
+        data.setOutputFolderPath(data.getTargetTable());
     }
 
     /** Reads the job's output folder through the S3 node and compares it with the output computed from the local source files. */

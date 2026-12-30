@@ -17,6 +17,7 @@ MATRIX = DPS / "runManager/DPSDataTransformationMatrix.xlsx"
 WORKFLOW = "Data_Transformation_Workflow"
 NAME = "Test Case Name"
 S3 = "S3 -> Databricks -> S3"
+SNOWFLAKE = "S3 -> Databricks -> Snowflake"
 CONFIG = ("Join_Config", "Union_Config", "Aggregation_Config", "Partition_Config", "Custom_Column_Config")
 
 
@@ -68,20 +69,29 @@ def select(text, rows):
 def inspect(row, cfg):
     issues, gaps = [], []
     flow, operation = row["DPS Flow"], row["Transformation"].lower()
-    if "DT_Manual" in {tag.strip() for tag in row["Group"].split(",")}:
+    snowflake = flow == SNOWFLAKE and operation == "none"
+    if not snowflake and "DT_Manual" in {tag.strip() for tag in row["Group"].split(",")}:
         issues.append("manual scope")
-    if flow != S3:
+    if flow != S3 and not snowflake:
         issues.append("flow adapter")
     if "custom" in operation:
         issues.append("repository/contract")
-    if flow == S3:
+    if flow == S3 or snowflake:
         files = [name.strip() for name in re.split("[;,]", row["Source File Name"]) if name.strip()]
         if not row["Source Files"] or not files:
             issues.append("source mapping")
         delta = row["Source Format"].lower() == "delta table"
         if not delta and row["Source Format"].lower() != "parquet":
             issues.append("unverified source format")
-        if row["Target Format"].lower() not in {"parquet", "delta table"}:
+        if snowflake:
+            if (row.get("Data Source") != "Amazon S3" or row["Data Transformation"] != "Databricks"
+                    or row["Data Lake"] != "Snowflake" or row["Target Format"] != "Table"
+                    or len(files) != 1 or not row.get("Seed Dataset")
+                    or row["Operation Type"] not in {"Append", "Overwrite"}
+                    or row["Custom Column"] != "NA" or row["Partitioning"] != "NA"):
+                issues.append("Snowflake setup")
+            files.append(row.get("Seed Dataset", ""))
+        elif row["Target Format"].lower() not in {"parquet", "delta table"}:
             issues.append("target reader")
         for name in files:
             fixture = DPS / "DataTransformation/parquetTestData" / name
@@ -89,6 +99,8 @@ def inspect(row, cfg):
                 fixture = DPS / "DataTransformation/deltaTestData" / name / "_delta_log/00000000000000000000.json"
             if not fixture.is_file():
                 issues.append("missing fixture " + name)
+        if snowflake:
+            return issues, gaps
         if "join" in operation or "advanced" in operation:
             sheet, keys = "Join_Config", ("Left Partition/File", "Right Partition/File")
         elif "union" in operation:

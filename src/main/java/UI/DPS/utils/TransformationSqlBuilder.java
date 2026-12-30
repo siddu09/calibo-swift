@@ -25,6 +25,16 @@ final class TransformationSqlBuilder {
 
     String build(DataTransformationData data) {
         String type = data.getTransformation().toLowerCase(Locale.ROOT);
+        if ("none".equals(type) && schemas.size() == 1) {
+            String table = schemas.keySet().iterator().next();
+            String excluded = data.getExcludedColumn();
+            if (excluded != null && !columns(table).contains(excluded)) {
+                throw new IllegalArgumentException("Missing column " + excluded + " in " + table);
+            }
+            String projection = columns(table).stream().filter(column -> !column.equals(excluded))
+                    .map(TransformationSqlBuilder::identifier).collect(Collectors.joining(", "));
+            return "SELECT " + projection + " FROM " + identifier(table);
+        }
         // The configured advanced scenario switches mode without editing the join.
         if (type.contains("join") || type.contains("advanced")) {
             return join(data.getJoinConfigs().getFirst());

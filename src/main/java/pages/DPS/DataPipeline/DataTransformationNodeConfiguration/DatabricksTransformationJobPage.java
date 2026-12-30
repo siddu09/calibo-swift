@@ -390,6 +390,78 @@ public class DatabricksTransformationJobPage extends DatabricksNodeConfiguration
                 .resolve();
     }
 
+    public Locator snowflakeMapping(String sourcePath) {
+        return new ResilientLocator(page, "Snowflake mapping for " + sourcePath)
+                .withFirstStrategyTimeout(60_000)
+                .custom("source path row", () -> page.locator("div.d-flex.my-2.pt-2.flex-row")
+                        .filter(new Locator.FilterOptions().setHasText(sourcePath)))
+                .byXPath("//*[normalize-space(text())=" + xpathLiteral(sourcePath)
+                        + "]/ancestor::div[count(.//input[@type='text'])=2][1]")
+                .resolve();
+    }
+
+    public Locator snowflakeControl(Locator row, boolean target) {
+        String column = target ? ".col-7" : ".col-5";
+        return new ResilientLocator(page, target ? "Snowflake target table" : "Snowflake operation")
+                .custom("mapping column", () -> row.locator(column + " .react-select__control"))
+                .custom("mapping dropdown order", () -> row.locator(".searchable-dropdown").nth(target ? 0 : 1)
+                        .locator("div[class*='-control']"))
+                .resolve();
+    }
+
+    public Locator targetTableOption(String name, boolean create) {
+        String label = create ? "Click to create \"" + name + "\"" : name;
+        if (!name.matches("[A-Z0-9_]+")) {
+            throw new IllegalArgumentException("Expected a generated Snowflake identifier");
+        }
+        Pattern exact = Pattern.compile("^" + label + "$", Pattern.CASE_INSENSITIVE);
+        return new ResilientLocator(page, "Snowflake table option " + label)
+                .withFirstStrategyTimeout(30_000)
+                .custom("exact open menu label", () -> page.locator(".react-select__menu:visible")
+                        .getByText(label, new Locator.GetByTextOptions().setExact(true)))
+                .custom("table option", () -> page.locator("[id*='-option-']:visible")
+                        .filter(new Locator.FilterOptions().setHasText(exact)))
+                .resolve();
+    }
+
+    public void waitForSnowflakeTarget() {
+        page.getByText("Warehouse", new Page.GetByTextOptions().setExact(true)).waitFor();
+        page.getByText("Schema", new Page.GetByTextOptions().setExact(true)).waitFor();
+    }
+
+    public void waitForTransformationOptions() {
+        page.locator("input[name=operationsType]").first().waitFor(new Locator.WaitForOptions()
+                .setState(com.microsoft.playwright.options.WaitForSelectorState.ATTACHED).setTimeout(90_000));
+    }
+
+    public boolean noneSelected() {
+        return page.locator("input[name=operationsType][value=NONE]:checked").count() == 1;
+    }
+
+    public java.util.List<String> operationOptions() {
+        Locator options = page.locator(".react-select__menu:visible .react-select__option");
+        options.first().waitFor();
+        return options.allInnerTexts().stream().map(String::trim).toList();
+    }
+
+    public Locator mappedColumns() {
+        return page.locator("table tbody tr:visible");
+    }
+
+    public Locator mappingCheckbox(Locator row, String column) {
+        return new ResilientLocator(page, "Map source column " + column)
+                .custom("row checkbox", () -> row.getByRole(AriaRole.CHECKBOX))
+                .custom("selection cell", () -> row.locator("td:first-child input[type=checkbox]"))
+                .custom("checkbox beside source name", () -> row.locator("xpath=.//td[normalize-space()="
+                        + xpathLiteral(column) + "]/preceding-sibling::td//input"))
+                .resolve();
+    }
+
+    public boolean mappedWithoutChanges(Locator row) {
+        return row.locator("input[type=checkbox]").isChecked()
+                && row.innerText().trim().equalsIgnoreCase(row.locator("input[name=targetColumName]").inputValue());
+    }
+
     public Locator selectOption(String option) {
         return new ResilientLocator(page, "Dropdown option: " + option)
                 .custom("exact label inside open menu", () -> page.locator("div.react-select__menu:visible")

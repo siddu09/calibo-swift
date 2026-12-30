@@ -3,6 +3,7 @@ package UI.DPS.Flows;
 import UI.DPS.BuildingBlocks.CrawlerBuildingBlocks;
 import UI.DPS.BuildingBlocks.DataTransformationBuildingBlocks;
 import UI.DPS.dataHelper.DataTransformationData;
+import UI.DPS.utils.DataTransformationValidationUtil.Expected;
 import com.microsoft.playwright.Page;
 import io.qameta.allure.Step;
 
@@ -40,6 +41,12 @@ public class DataTransformationFlows {
         buildingBlocks.connectNodes(data);
         buildingBlocks.configureDataLakeNode(data);
         buildingBlocks.configureDatabricksJob(data);
+    }
+
+    @Step("Publish and verify Snowflake output")
+    public void publishRunAndValidateSnowflake(Expected expected) {
+        buildingBlocks.publishAndRunPipeline();
+        buildingBlocks.validateSnowflake(data, expected);
     }
 
     @Step("Publish, run and validate the output")

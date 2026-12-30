@@ -61,12 +61,63 @@ public class DatabricksTransformationHelper {
         String jobName = jobHelper.configureDatabricksJobName();
         configureSource(data);
         configureTransformation(data);
-        configureCustomColumn(data);
-        jobPage.next().click(); // Schema Mapping: accept as proposed
-        jobHelper.configureTarget(null, data.getUniqueKeyColumn());
-        jobHelper.configureMetadataStore();
+        if (data.isSnowflakeTarget()) {
+            configureSnowflake(data);
+        } else {
+            configureCustomColumn(data);
+            jobPage.next().click(); // Schema Mapping: accept as proposed
+            jobHelper.configureTarget(null, data.getUniqueKeyColumn());
+            jobHelper.configureMetadataStore();
+        }
         jobHelper.configureNotifications(); // last step: Complete
         return jobName;
+    }
+
+    private void configureSnowflake(DataTransformationData data) {
+        jobPage.waitForSnowflakeTarget();
+        jobHelper.configureTarget(data.getTargetTable());
+        String path = data.getSourceFilePath() + "/" + data.getSourceFileName().replaceFirst("[.]parquet$", "");
+        Locator row = jobPage.snowflakeMapping(path);
+        Locator target = jobPage.snowflakeControl(row, true);
+        target.click();
+        page.keyboard().insertText(data.getTargetTable());
+        jobPage.targetTableOption(data.getTargetTable(), data.isCreateTargetTable()).click();
+        page.waitForCondition(() -> target.innerText().toUpperCase(java.util.Locale.ROOT)
+                .contains(data.getTargetTable()), new Page.WaitForConditionOptions().setTimeout(20_000));
+        CommonMethods.waitForLoaderToDisappear(page, 60_000);
+        Locator operation = jobPage.snowflakeControl(row, false);
+        operation.click();
+        List<String> options = jobPage.operationOptions();
+        if (!options.contains(data.getOperationType())) {
+            throw new IllegalStateException("Snowflake does not offer " + data.getOperationType()
+                    + " for " + path + ". Available operations: " + options);
+        }
+        jobPage.selectOption(data.getOperationType()).click();
+        page.waitForCondition(() -> operation.innerText().contains(data.getOperationType()),
+                new Page.WaitForConditionOptions().setTimeout(10_000));
+        jobPage.next().click();
+        Locator columns = jobPage.mappedColumns();
+        columns.first().waitFor();
+        String excluded = data.getExcludedColumn();
+        boolean found = false;
+        for (Locator column : columns.all()) {
+            if (column.innerText().trim().equalsIgnoreCase(excluded)) {
+                Locator checkbox = jobPage.mappingCheckbox(column, excluded);
+                if (checkbox.isChecked()) {
+                    checkbox.click();
+                }
+                page.waitForCondition(() -> !checkbox.isChecked(),
+                        new Page.WaitForConditionOptions().setTimeout(10_000));
+                Allure.parameter("Excluded Snowflake column", excluded);
+                found = true;
+            } else if (!jobPage.mappedWithoutChanges(column)) {
+                throw new IllegalStateException("Expected unchanged column mapping for " + path);
+            }
+        }
+        if (excluded != null && !found) {
+            throw new IllegalStateException("Missing source column " + excluded + " for " + path);
+        }
+        jobPage.next().click();
     }
 
     /** Schema mapping supports multiple static or system columns on the same output. */
@@ -202,7 +253,13 @@ public class DatabricksTransformationHelper {
     /** Chooses the form by the matrix "Transformation" value; every form ends with Add (registers it) and Next. */
     private void configureTransformation(DataTransformationData data) {
         String type = data.getTransformation() == null ? "" : data.getTransformation().toLowerCase();
-        if (type.contains("advanced")) {
+        if (data.isSnowflakeTarget() && "none".equals(type)) {
+            jobPage.waitForTransformationOptions();
+            jobPage.operationRadio("None").click();
+            // Loading the Delta schema can temporarily replace the radio group with a skeleton.
+            page.waitForCondition(jobPage::noneSelected, new Page.WaitForConditionOptions().setTimeout(90_000));
+            jobPage.next().click();
+        } else if (type.contains("advanced")) {
             configureJoin(data, true);
         } else if (type.contains("join")) {
             configureJoin(data, false);

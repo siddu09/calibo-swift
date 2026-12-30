@@ -23,6 +23,8 @@ import tests.base.BaseUITest;
 import tests.dataProviders.DPS.DPSDataTransformationMatrixDataProvider;
 import tests.dataProviders.DPS.DPSDataTransformationMatrixReader;
 import UI.DPS.utils.DataTransformationSourceResolver;
+import UI.DPS.utils.DataTransformationValidationUtil;
+import UI.DPS.utils.DataTransformationValidationUtil.Expected;
 import UI.DPS.utils.SourceDataAttachmentUtil;
 import testdatamanager.dps.DpsTransformationExecutionWriter;
 import utils.LoggerUtil;
@@ -42,7 +44,7 @@ import java.util.UUID;
  * <p>Run: mvn test -Dtest=DPStransformationMatrixTest -Ddps.group=DT_Smoke -Denv=qa -Dheadless=false -DthreadCount=1
  * (-Ddps.testCase=DT-001 selects by name; -Ddps.group accepts DPS_Data_Transformation, DT_S3_TO_S3, DT_P1 ...).
  *
- * <p>Only the "S3 -> Databricks -> S3" flow is implemented; other flows are skipped.
+ * <p>Supports S3 through Databricks to S3 or isolated QA Snowflake tables.
  */
 public class DPStransformationMatrixTest extends BaseUITest {
 
@@ -159,6 +161,48 @@ public class DPStransformationMatrixTest extends BaseUITest {
         dataPipelineStudioBuildingBlocks = new DataPipelineStudioBuildingBlocks(page);
     }
 
+    private static void attachSources(DataTransformationData data) {
+        var files = DataTransformationSourceResolver.resolveLocalFiles(data);
+        SourceDataAttachmentUtil.attachSourceFiles(String.join(";", files.stream().map(Path::toString).toList()));
+        if (data.isSnowflakeTarget() && data.isDeltaSource()) {
+            SourceDataAttachmentUtil.attachSourceFiles(files.getFirst().getParent()
+                    .resolve("_delta_log/00000000000000000000.json").toString());
+        }
+    }
+
+    private void runPipeline(DataTransformationData data, Expected expected) {
+        DataTransformationFlows flows = new DataTransformationFlows(page, data);
+        flows.navigateToDataPipelineStudio();
+        flows.addDataLakeAndTransformationNodes();
+        flows.connectAndConfigure();
+        if (data.isSnowflakeTarget()) {
+            flows.publishRunAndValidateSnowflake(expected);
+        } else {
+            flows.publishRunAndValidate();
+        }
+    }
+
+    private record SnowflakeSetup(String feature, String studioUrl, Expected expected) {}
+
+    @Step("Load and verify the isolated Snowflake table before the tested operation")
+    private SnowflakeSetup seedSnowflake(DataTransformationData data) {
+        DataTransformationData seed = DPSDataTransformationMatrixReader.snowflakeSeed(row, data);
+        Expected initial = DataTransformationValidationUtil.computeExpected(seed);
+        Expected output = DataTransformationValidationUtil.snowflakeOutput(initial,
+                DataTransformationValidationUtil.computeExpected(data), data.getOperationType());
+        Allure.parameter("Snowflake target", data.getTargetTable());
+        LoggerUtil.LOGGER.info("[DPS-DT] Seeding {} from {}", data.getTargetTable(), seed.getSourceFileName());
+        attachSources(seed);
+        String feature = featureFlows.createFeatureOnSharedProduct(
+                executionData.getPrimaryProduct().getProductName(), true, () -> {}, "Develop");
+        LoggerUtil.LOGGER.info("[DPS-DT] Seed feature created: {}", feature);
+        runPipeline(seed, initial);
+        String studioUrl = page.url();
+        // The execution writer must see only the feature for the actual operation.
+        prepareRow();
+        return new SnowflakeSetup(feature, studioUrl, output);
+    }
+
     @Test
     @Description("Run DPS Data Transformation flow from the transformation matrix")
     public void runDpsTransformationFromMatrix() {
@@ -173,7 +217,7 @@ public class DPStransformationMatrixTest extends BaseUITest {
         row.forEach((k, v) -> Allure.parameter(k, v == null ? "" : v));
 
         DataTransformationData data = DPSDataTransformationMatrixReader.fromRow(row);
-        if (!SUPPORTED_FLOW.equals(data.getDpsFlow())) {
+        if (!SUPPORTED_FLOW.equals(data.getDpsFlow()) && !data.isSnowflakeTarget()) {
             // Never reaches recordRowFinished: counts then never match, so the shared Product/Portfolio are kept.
             throw new SkipException("Flow not automated yet: " + data.getDpsFlow() + " (" + currentTestCaseName + ")");
         }
@@ -183,21 +227,15 @@ public class DPStransformationMatrixTest extends BaseUITest {
         String featureName = null;
         boolean flowSucceeded = false;
         try {
+            SnowflakeSetup setup = data.isSnowflakeTarget() ? seedSnowflake(data) : null;
             featureName = featureFlows.createFeatureOnSharedProduct(
                     executionData.getPrimaryProduct().getProductName(), true, () -> {},
                     data.isPromoteToUat() ? "Deploy" : "Develop");
             LoggerUtil.LOGGER.info("[DPS-DT] Feature created: {}", featureName);
 
-            // same pickup as ingestion: "Source File Name" is resolved to the local copy and attached to the report
-            SourceDataAttachmentUtil.attachSourceFiles(String.join(";",
-                    DataTransformationSourceResolver.resolveLocalFiles(data).stream()
-                            .map(Path::toString).toList()));
+            attachSources(data);
 
-            DataTransformationFlows flows = new DataTransformationFlows(page, data);
-            flows.navigateToDataPipelineStudio();
-            flows.addDataLakeAndTransformationNodes();
-            flows.connectAndConfigure();
-            flows.publishRunAndValidate();
+            runPipeline(data, setup == null ? null : setup.expected());
             DpsTransformationExecutionWriter.write(currentTestCaseName, executionData, data);
             flowSucceeded = true;
 
@@ -206,6 +244,12 @@ public class DPStransformationMatrixTest extends BaseUITest {
                 runCleanup("Feature " + createdFeatureName,
                         () -> dataPipelineStudioBuildingBlocks.deleteDpsFeature(
                                 createdFeatureName, "Automated cleanup after successful DPS transformation flow"));
+            }
+            if (setup != null) {
+                runCleanup("Seed feature " + setup.feature(), () -> {
+                    page.navigate(setup.studioUrl());
+                    dataPipelineStudioBuildingBlocks.deleteDpsFeature(setup.feature(), "Verified Snowflake seed");
+                });
             }
         } catch (Exception e) {
             LoggerUtil.LOGGER.error("DPS transformation flow failed for {}: {}", currentTestCaseName, e.getMessage(), e);

@@ -12,6 +12,7 @@ public class DataTransformationData {
     // stage/node names come from the run manager (Data Lake / Data Transformation columns), see DPSDataTransformationMatrixReader
     private String dataLakeStageName;
     private String dataLakeNodeName;
+    private String dataSourceNodeName;
     private String dataTransformationStageName;
     private String dataTransformationNodeName;
     private String databricksInstanceName;
@@ -25,6 +26,10 @@ public class DataTransformationData {
     private String targetFormat;
     private String operationType;
     private String uniqueKeyColumn;
+    private String targetTable;
+    private boolean createTargetTable;
+    private String excludedColumn;
+
     /** Matrix setting describing whether and how custom columns are enabled. */
     private String customColumn;
 
@@ -45,8 +50,12 @@ public class DataTransformationData {
     /** "Source Files" cell: local test-data file(s)/folder(s), separated by ; (same meaning as ingestion). */
     private String sourceFilePath;
     private String sourceFileName;
-    /** S3 folder the job wrote its output to; set while validating, recorded in the execution data xlsx. */
+    /** Validated S3 folder or Snowflake table recorded in the execution workbook. */
     private String outputFolderPath;
+
+    public boolean isSnowflakeTarget() {
+        return "S3 -> Databricks -> Snowflake".equals(dpsFlow);
+    }
 
     public boolean isDeltaSource() {
         return sourceFormat != null && "Delta Table".equalsIgnoreCase(sourceFormat.trim());
